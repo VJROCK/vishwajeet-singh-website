@@ -17,10 +17,12 @@
 
   const articles = S.articles.map((a) => ({ t: a.short, u: a.url }));
   // Topics menu: every technology topic by area, then the article topics.
+  // Topics menu: main topics in A to Z order, and the subtopics in each one too.
+  const az = (a, b) => a.t.localeCompare(b.t, 'en', { sensitivity: 'base', numeric: true });
   const topicGroups = [
-    ...S.technologies.map((g) => ({ t: g.title, items: g.topics.map((x) => ({ t: x.t, u: g.u + '#' + x.id })) })),
-    { t: 'Article topics', items: S.topics.map((t) => ({ t, u: 'articles.html?topic=' + encodeURIComponent(t) })) },
-  ];
+    ...S.technologies.map((g) => ({ t: g.title, items: g.topics.map((x) => ({ t: x.t, u: g.u + '#' + x.id })).sort(az) })),
+    { t: 'Article topics', art: true, items: S.topics.map((t) => ({ t, u: 'articles.html?topic=' + encodeURIComponent(t) })).sort(az) },
+  ].sort(az);
   const technologies = [{ t: 'All technologies', u: 'technologies.html' }, ...S.technologies];
   const architectures = [{ t: 'All architectures', u: 'architecture.html' }, ...S.architectures];
   // Architecture menu: one column per cloud.
@@ -171,7 +173,7 @@
     // The All technologies page lists every topic from every area instead.
     const all = here === 'technologies.html';
     const marks = all ? [] : $$('[data-topic]', $('main'));
-    const entries = all ? topicGroups.slice(0, -1).flatMap((g) => g.items).map((i) => ({ t: i.t, h: href(i.u) })) : marks.map((m) => ({ t: m.dataset.topic, h: '#' + m.id }));
+    const entries = all ? topicGroups.filter((g) => !g.art).flatMap((g) => g.items).map((i) => ({ t: i.t, h: href(i.u) })) : marks.map((m) => ({ t: m.dataset.topic, h: '#' + m.id }));
     if (all) toggle.firstChild.textContent = 'All topics';
     list.innerHTML = entries.map((e) => '<a class="topic" href="' + esc(e.h) + '">' + esc(e.t) + '</a>').join('') + '<p class="count" hidden>No topics match.</p>';
     const links = $$('.topic', list);
