@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CI/CD Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Designs and maintains the pipelines that build, test and deliver software.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#devops-and-site-reliability">DevOps &amp; Site Reliability</a><span>11 questions</span></div>
+<h1>CI/CD Engineer</h1>
+<p class="lede">Designs and maintains the pipelines that build, test and deliver software.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-ci-cd-engineer-what-is-the-difference-between-continuous-delivery" aria-label="Mark as ready: What is the difference between continuous delivery and continuous deployment?"><details open><summary>What is the difference between continuous delivery and continuous deployment?</summary><div class="a"><p>With continuous delivery each change is ready for production, and a person decides when. With continuous deployment it goes live automatically after all checks. Both need good automatic tests.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-ci-cd-engineer-how-do-you-make-a-slow-pipeline-faster" aria-label="Mark as ready: How do you make a slow pipeline faster?"><details open><summary>How do you make a slow pipeline faster?</summary><div class="a"><p>I measure each step. Then I cache dependencies, run tests in parallel, build only what changed and put quick checks first. Unstable tests are fixed or taken out, because repeated runs cost the most time.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-ci-cd-engineer-why-should-you-build-only-once" aria-label="Mark as ready: Why should you build only once?"><details open><summary>Why should you build only once?</summary><div class="a"><p>The same artifact goes through test, staging and production, and only the settings change. If I build again for each stage, the version in production is not the one I tested. The artifact has a fixed version and a checksum or signature.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-ci-cd-engineer-how-do-you-secure-the-software-supply-chain" aria-label="Mark as ready: How do you secure the software supply chain?"><details open><summary>How do you secure the software supply chain?</summary><div class="a"><p>Fixed versions of dependencies and actions, scans, a list of components called SBOM, signed artifacts and proof of where they were built. Build machines are short-lived with few rights. Only the pipeline can write to the registry.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-ci-cd-engineer-how-do-you-offer-pipelines-to-many-teams" aria-label="Mark as ready: How do you offer pipelines to many teams?"><details open><summary>How do you offer pipelines to many teams?</summary><div class="a"><p>Shared templates with versions, sensible defaults and few settings. Teams update when they are ready, and security steps are included. I treat it as a product with documentation, support and change notes.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-ci-cd-engineer-a-deployment-failed-halfway-what-happens-now" aria-label="Mark as ready: A deployment failed halfway. What happens now?"><details open><summary>A deployment failed halfway. What happens now?</summary><div class="a"><p>The pipeline stops, keeps the old version running and reports what failed. It goes back automatically when health checks fail. Steps are safe to repeat. I do not repair by hand without writing the fix back into the pipeline.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most DevOps and reliability roles">
+<h2>Questions for most DevOps and reliability roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-ops-what-is-the-difference-between-monitoring-and-obse" aria-label="Mark as ready: What is the difference between monitoring and observability?"><details open><summary>What is the difference between monitoring and observability?</summary><div class="a"><p>Monitoring tells me that a known thing is wrong. Observability lets me ask new questions about why, with logs, metrics and traces that fit together. I need both, and an ID that follows the request through all services.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-how-do-you-find-the-cause-when-everything-looks-fi" aria-label="Mark as ready: How do you find the cause when everything looks fine but users complain?"><details open><summary>How do you find the cause when everything looks fine but users complain?</summary><div class="a"><p>I look from the user's side: region, device, version and time. I follow one real request with traces and check what is not measured, such as DNS, CDN or a third party. Averages can hide it, so I look at the slowest 1%.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-what-is-gitops" aria-label="Mark as ready: What is GitOps?"><details open><summary>What is GitOps?</summary><div class="a"><p>Git holds the wanted state, and a tool such as Argo CD or Flux in the cluster brings reality in line with it. Every change is a reviewed commit, and going back means reverting it. Drift is seen automatically.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-how-do-you-handle-being-on-call" aria-label="Mark as ready: How do you handle being on call?"><details open><summary>How do you handle being on call?</summary><div class="a"><p>Clear rotation, runbooks, alerts that need action and time to recover after a hard night. I hand over open topics. If the same alert wakes us twice, fixing the cause has priority over new work.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-tell-me-about-a-failure-you-caused" aria-label="Mark as ready: Tell me about a failure you caused."><details open><summary>Tell me about a failure you caused.</summary><div class="a"><p>Choose a real one. Say what happened, how you told people at once, how you fixed it and what you changed so that it cannot happen again. Interviewers look for honesty and for a better system afterward.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Pipeline design</li><li>build speed</li><li>supply chain security</li><li>release methods</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in DevOps &amp; Site Reliability</h2>
+<div class="tags"><a class="small" href="../interview/devops-engineer.html">DevOps Engineer</a><a class="small" href="../interview/site-reliability-engineer.html">Site Reliability Engineer (SRE)</a><a class="small" href="../interview/kubernetes-engineer.html">Kubernetes Engineer</a><a class="small" href="../interview/release-manager.html">Release Manager</a><a class="small" href="../interview/automation-engineer.html">Automation Engineer</a><a class="small" href="../interview/infrastructure-as-code-engineer.html">Infrastructure as Code Engineer</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/release-manager.html">Release Manager</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

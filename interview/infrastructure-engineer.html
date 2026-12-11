@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrastructure Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Plans and runs servers, networks, storage and virtualization, on site and in the cloud.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#cloud-and-infrastructure">Cloud &amp; Infrastructure</a><span>11 questions</span></div>
+<h1>Infrastructure Engineer</h1>
+<p class="lede">Plans and runs servers, networks, storage and virtualization, on site and in the cloud.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-infrastructure-engineer-what-happens-when-you-type-a-web-address-in-a-brow" aria-label="Mark as ready: What happens when you type a web address in a browser?"><details open><summary>What happens when you type a web address in a browser?</summary><div class="a"><p>The name is resolved by DNS, the browser opens a TCP connection, or QUIC for HTTP/3, and agrees on encryption with TLS. Then it sends the request, often to a load balancer, and a server answers. I use the same steps to find faults.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-infrastructure-engineer-explain-raid-1-5-6-and-10" aria-label="Mark as ready: Explain RAID 1, 5, 6 and 10."><details open><summary>Explain RAID 1, 5, 6 and 10.</summary><div class="a"><p>RAID 1 is a mirror. RAID 5 can lose one disk, and RAID 6 can lose two, both with parity. RAID 10 joins mirrors and stripes for good speed and safety at a higher cost. RAID is not a backup, because deletion and ransomware reach all disks.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-infrastructure-engineer-how-do-you-plan-a-network-with-vlans" aria-label="Mark as ready: How do you plan a network with VLANs?"><details open><summary>How do you plan a network with VLANs?</summary><div class="a"><p>I separate users, servers, management and guests, each with its own address range. Traffic between them goes through a firewall with only the needed rules. I document the ranges and leave space for growth.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-infrastructure-engineer-how-do-you-patch-hundreds-of-servers" aria-label="Mark as ready: How do you patch hundreds of servers?"><details open><summary>How do you patch hundreds of servers?</summary><div class="a"><p>In groups: test, less important, then critical, with a check after each group. A tool does the work, snapshots or backups are ready, and clusters move the load first. I report what is not patched and why. Urgent holes get a faster process.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-infrastructure-engineer-how-do-you-plan-capacity" aria-label="Mark as ready: How do you plan capacity?"><details open><summary>How do you plan capacity?</summary><div class="a"><p>I look at the trend of CPU, memory, storage and network, add known projects and keep a reserve. I set alerts that leave enough time for buying or for a change. I also look for machines that are too large.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-infrastructure-engineer-a-critical-server-fails-what-do-you-do" aria-label="Mark as ready: A critical server fails. What do you do?"><details open><summary>A critical server fails. What do you do?</summary><div class="a"><p>Inform users, check if failover worked, and restore the service by the shortest safe way, which may be a new server from code or backup. I save logs for the analysis. After that we fix the cause and test the recovery plan.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most cloud and infrastructure roles">
+<h2>Questions for most cloud and infrastructure roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-cloud-what-is-the-shared-responsibility-model" aria-label="Mark as ready: What is the shared responsibility model?"><details open><summary>What is the shared responsibility model?</summary><div class="a"><p>The provider secures the buildings, hardware and base services. The customer secures data, identities, settings and code. The border moves: with virtual machines I patch the system, and with serverless the provider does. Most cloud incidents come from settings on the customer side.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-what-is-the-difference-between-high-availability-a" aria-label="Mark as ready: What is the difference between high availability and disaster recovery?"><details open><summary>What is the difference between high availability and disaster recovery?</summary><div class="a"><p>High availability keeps the service running when one part fails, usually across zones and automatically. Disaster recovery brings it back after a large event, often in another region and with a plan. A system may need both.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-what-do-you-monitor-first" aria-label="Mark as ready: What do you monitor first?"><details open><summary>What do you monitor first?</summary><div class="a"><p>What users feel: availability, errors and response time. Then the resources that limit the system, such as CPU, memory, disk and connections. An alert should need an action, and the rest belongs on a dashboard.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-tell-me-about-an-outage-you-handled" aria-label="Mark as ready: Tell me about an outage you handled."><details open><summary>Tell me about an outage you handled.</summary><div class="a"><p>Give the effect on users, how you found it, the first action and the time to recovery. Then the cause and the lasting fix. Show that you kept people informed. Choose a case where you can explain every step.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-how-do-you-keep-documentation-useful" aria-label="Mark as ready: How do you keep documentation useful?"><details open><summary>How do you keep documentation useful?</summary><div class="a"><p>Short, close to the code and written for someone at 3 AM. I keep a diagram, a list of owners and runbooks for common faults. I update it as part of the change, and I test a runbook with a person who did not write it.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Servers and storage</li><li>networking</li><li>automation</li><li>recovery</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/azure-infrastructure.html">Azure infrastructure and networking</a><a class="small" href="../technologies/linux.html">Linux and systems troubleshooting</a><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Cloud &amp; Infrastructure</h2>
+<div class="tags"><a class="small" href="../interview/cloud-engineer.html">Cloud Engineer</a><a class="small" href="../interview/cloud-architect.html">Cloud Architect (Azure/AWS)</a><a class="small" href="../interview/solutions-architect.html">Solutions Architect</a><a class="small" href="../interview/enterprise-architect.html">Enterprise Architect</a><a class="small" href="../interview/aws-engineer.html">AWS Engineer</a><a class="small" href="../interview/azure-engineer.html">Azure Engineer</a><a class="small" href="../interview/gcp-engineer.html">GCP Engineer</a><a class="small" href="../interview/platform-engineer.html">Platform Engineer</a><a class="small" href="../interview/systems-administrator.html">Systems Administrator</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/systems-administrator.html">Systems Administrator</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

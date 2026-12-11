@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau Developer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Designs and maintains interactive dashboards in Tableau.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#data-and-analytics">Data &amp; Analytics</a><span>11 questions</span></div>
+<h1>Tableau Developer</h1>
+<p class="lede">Designs and maintains interactive dashboards in Tableau.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-tableau-developer-what-is-the-difference-between-a-live-connection-a" aria-label="Mark as ready: What is the difference between a live connection and an extract?"><details open><summary>What is the difference between a live connection and an extract?</summary><div class="a"><p>A live connection asks the database each time. An extract is a compressed copy that is fast and reduces load on the source, but needs a refresh schedule. I use extracts by default and live data only when minutes matter.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-tableau-developer-explain-lod-expressions" aria-label="Mark as ready: Explain LOD expressions."><details open><summary>Explain LOD expressions.</summary><div class="a"><p>They calculate at a level that is different from the view. <code>FIXED</code> uses exactly the named dimensions, <code>INCLUDE</code> adds one, and <code>EXCLUDE</code> removes one. Example: <code>{FIXED [Customer]: MIN([Order Date])}</code> gives the first order of each customer.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-tableau-developer-in-which-order-does-tableau-apply-filters" aria-label="Mark as ready: In which order does Tableau apply filters?"><details open><summary>In which order does Tableau apply filters?</summary><div class="a"><p>Extract filters, data source filters, context filters, FIXED calculations, dimension filters, INCLUDE and EXCLUDE calculations, measure filters, and then table calculations. So a FIXED value ignores a normal dimension filter unless I make it a context filter.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-tableau-developer-joins-blending-or-relationships" aria-label="Mark as ready: Joins, blending or relationships?"><details open><summary>Joins, blending or relationships?</summary><div class="a"><p>Relationships are the default, because they keep each table at its own level and join only what a view needs. Joins give one fixed table and can duplicate rows. Blending combines separate sources in a view and is my last choice.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-tableau-developer-a-dashboard-is-slow-how-do-you-find-the-reason" aria-label="Mark as ready: A dashboard is slow. How do you find the reason?"><details open><summary>A dashboard is slow. How do you find the reason?</summary><div class="a"><p>I use the performance recording to see if queries, calculations or drawing take the time. Then I use an extract, reduce marks, quick filters and sheets, and simplify calculations. Filters that show only relevant values are often expensive.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-tableau-developer-how-do-you-organize-content-on-tableau-server-or-c" aria-label="Mark as ready: How do you organize content on Tableau Server or Cloud?"><details open><summary>How do you organize content on Tableau Server or Cloud?</summary><div class="a"><p>Projects by area with clear rights through groups, certified data sources that many workbooks share, and a schedule for refresh. I watch usage, remove old content and inform owners when a refresh fails.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most data roles">
+<h2>Questions for most data roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-check-that-a-number-is-right" aria-label="Mark as ready: How do you check that a number is right?"><details open><summary>How do you check that a number is right?</summary><div class="a"><p>I compare it with a second source, test a small example by hand, look at totals and check for missing or duplicate rows. I ask someone who knows the business if it looks plausible. I do this before I share it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-find-duplicate-rows-in-sql" aria-label="Mark as ready: How do you find duplicate rows in SQL?"><details open><summary>How do you find duplicate rows in SQL?</summary><div class="a"><p>I group by the columns that should be unique and use <code>HAVING COUNT(*) &gt; 1</code>. To keep only one row, I use <code>ROW_NUMBER()</code> over those columns, ordered by date, and keep number 1. Then I look for the reason the duplicates appear.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-what-do-you-do-with-missing-values" aria-label="Mark as ready: What do you do with missing values?"><details open><summary>What do you do with missing values?</summary><div class="a"><p>First I ask why they are missing, because the reason matters. Then I leave them, remove the rows, fill in a value or mark them as unknown. I write down the choice, since it can change the result.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-what-is-the-difference-between-oltp-and-olap" aria-label="Mark as ready: What is the difference between OLTP and OLAP?"><details open><summary>What is the difference between OLTP and OLAP?</summary><div class="a"><p>OLTP systems handle many small changes, such as orders, and use normalized tables. OLAP systems answer questions over a lot of history and use models such as a star schema with columnar storage. I avoid heavy reports on the OLTP database.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-handle-a-request-that-is-not-clear" aria-label="Mark as ready: How do you handle a request that is not clear?"><details open><summary>How do you handle a request that is not clear?</summary><div class="a"><p>I ask which decision it supports and what the person would do with each possible result. I show a quick first version and adjust it. This saves more time than a perfect answer to the wrong question.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Calculations</li><li>data sources</li><li>performance</li><li>Tableau Server or Cloud</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/data.html">Databases</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/interview-questions.html">Interview Questions</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Data &amp; Analytics</h2>
+<div class="tags"><a class="small" href="../interview/data-analyst.html">Data Analyst</a><a class="small" href="../interview/business-analyst.html">Business Analyst</a><a class="small" href="../interview/data-engineer.html">Data Engineer</a><a class="small" href="../interview/analytics-engineer.html">Analytics Engineer</a><a class="small" href="../interview/data-scientist.html">Data Scientist</a><a class="small" href="../interview/bi-developer.html">BI Developer</a><a class="small" href="../interview/power-bi-developer.html">Power BI Developer</a><a class="small" href="../interview/data-architect.html">Data Architect</a><a class="small" href="../interview/director-of-analytics.html">Director of Analytics</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/data-architect.html">Data Architect</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

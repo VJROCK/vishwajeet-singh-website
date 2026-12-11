@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Builds and operates workloads on Microsoft Azure.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#cloud-and-infrastructure">Cloud &amp; Infrastructure</a><span>11 questions</span></div>
+<h1>Azure Engineer</h1>
+<p class="lede">Builds and operates workloads on Microsoft Azure.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-azure-engineer-explain-management-groups-subscriptions-and-resour" aria-label="Mark as ready: Explain management groups, subscriptions and resource groups."><details open><summary>Explain management groups, subscriptions and resource groups.</summary><div class="a"><p>Management groups hold subscriptions, so policies flow down. A subscription is a border for billing, limits and access. A resource group holds resources with the same life cycle. I separate production and test by subscription.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-azure-engineer-what-is-the-difference-between-azure-policy-and-rb" aria-label="Mark as ready: What is the difference between Azure Policy and RBAC?"><details open><summary>What is the difference between Azure Policy and RBAC?</summary><div class="a"><p>RBAC says who may do something. Policy says what a resource may look like, such as allowed regions or required tags. A person with full rights can still be stopped by a policy. I begin new policies in audit mode.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-azure-engineer-app-service-container-apps-or-aks" aria-label="Mark as ready: App Service, Container Apps or AKS?"><details open><summary>App Service, Container Apps or AKS?</summary><div class="a"><p>App Service for normal web applications with little operation. Container Apps for containers and events without managing a cluster. AKS when I need Kubernetes itself, its tools or special control. I choose the simplest one that meets the needs.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-azure-engineer-private-endpoint-or-service-endpoint" aria-label="Mark as ready: Private endpoint or service endpoint?"><details open><summary>Private endpoint or service endpoint?</summary><div class="a"><p>A private endpoint gives the service a private address in my network, and public access can be closed. A service endpoint keeps the public address but allows traffic from my subnet. I prefer private endpoints for data, and I plan private DNS with them.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-azure-engineer-how-do-you-handle-secrets-in-azure" aria-label="Mark as ready: How do you handle secrets in Azure?"><details open><summary>How do you handle secrets in Azure?</summary><div class="a"><p>Best is no secret at all, with managed identities. For the rest I use Key Vault with RBAC, private access, expiry dates and logs. The application reads from the vault, so no secret is in code, settings files or pipelines.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-azure-engineer-a-web-app-returns-errors-after-a-release-how-do-yo" aria-label="Mark as ready: A web app returns errors after a release. How do you react?"><details open><summary>A web app returns errors after a release. How do you react?</summary><div class="a"><p>I swap back to the previous slot to help users. Then I read Application Insights for failed requests and exceptions, and compare settings between the slots. I fix it in test, add a check that would have found it, and release again.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most cloud and infrastructure roles">
+<h2>Questions for most cloud and infrastructure roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-cloud-what-is-the-shared-responsibility-model" aria-label="Mark as ready: What is the shared responsibility model?"><details open><summary>What is the shared responsibility model?</summary><div class="a"><p>The provider secures the buildings, hardware and base services. The customer secures data, identities, settings and code. The border moves: with virtual machines I patch the system, and with serverless the provider does. Most cloud incidents come from settings on the customer side.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-what-is-the-difference-between-high-availability-a" aria-label="Mark as ready: What is the difference between high availability and disaster recovery?"><details open><summary>What is the difference between high availability and disaster recovery?</summary><div class="a"><p>High availability keeps the service running when one part fails, usually across zones and automatically. Disaster recovery brings it back after a large event, often in another region and with a plan. A system may need both.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-what-do-you-monitor-first" aria-label="Mark as ready: What do you monitor first?"><details open><summary>What do you monitor first?</summary><div class="a"><p>What users feel: availability, errors and response time. Then the resources that limit the system, such as CPU, memory, disk and connections. An alert should need an action, and the rest belongs on a dashboard.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-tell-me-about-an-outage-you-handled" aria-label="Mark as ready: Tell me about an outage you handled."><details open><summary>Tell me about an outage you handled.</summary><div class="a"><p>Give the effect on users, how you found it, the first action and the time to recovery. Then the cause and the lasting fix. Show that you kept people informed. Choose a case where you can explain every step.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-how-do-you-keep-documentation-useful" aria-label="Mark as ready: How do you keep documentation useful?"><details open><summary>How do you keep documentation useful?</summary><div class="a"><p>Short, close to the code and written for someone at 3 AM. I keep a diagram, a list of owners and runbooks for common faults. I update it as part of the change, and I test a runbook with a person who did not write it.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Entra ID and RBAC</li><li>networking</li><li>compute and data services</li><li>Bicep or Terraform</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/azure.html">Microsoft Azure</a><a class="small" href="../technologies/azure-infrastructure.html">Azure infrastructure and networking</a><a class="small" href="../technologies/identity-security.html">Identity and security</a><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Cloud &amp; Infrastructure</h2>
+<div class="tags"><a class="small" href="../interview/cloud-engineer.html">Cloud Engineer</a><a class="small" href="../interview/cloud-architect.html">Cloud Architect (Azure/AWS)</a><a class="small" href="../interview/solutions-architect.html">Solutions Architect</a><a class="small" href="../interview/enterprise-architect.html">Enterprise Architect</a><a class="small" href="../interview/aws-engineer.html">AWS Engineer</a><a class="small" href="../interview/gcp-engineer.html">GCP Engineer</a><a class="small" href="../interview/platform-engineer.html">Platform Engineer</a><a class="small" href="../interview/infrastructure-engineer.html">Infrastructure Engineer</a><a class="small" href="../interview/systems-administrator.html">Systems Administrator</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/gcp-engineer.html">GCP Engineer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

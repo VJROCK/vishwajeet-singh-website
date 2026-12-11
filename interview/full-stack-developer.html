@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Stack Developer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Builds complete features, from the screen to the database.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#software-development">Software Development</a><span>11 questions</span></div>
+<h1>Full Stack Developer</h1>
+<p class="lede">Builds complete features, from the screen to the database.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-full-stack-developer-how-do-you-build-a-feature-from-start-to-finish" aria-label="Mark as ready: How do you build a feature from start to finish?"><details open><summary>How do you build a feature from start to finish?</summary><div class="a"><p>I clarify the user's goal, sketch the screen, define the API contract and the data model, then build a thin version through all layers. I add tests, error states and monitoring, and release behind a flag if it is risky.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-full-stack-developer-where-do-you-validate-input" aria-label="Mark as ready: Where do you validate input?"><details open><summary>Where do you validate input?</summary><div class="a"><p>On both sides. The browser gives quick help to the user. The server makes the real decision, because anyone can call the API directly. The database protects the last rules with keys and constraints.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-full-stack-developer-how-do-you-handle-sign-in-in-a-web-application" aria-label="Mark as ready: How do you handle sign-in in a web application?"><details open><summary>How do you handle sign-in in a web application?</summary><div class="a"><p>I use a proven identity provider with OpenID Connect. The session is in a secure, HttpOnly cookie with SameSite, and the server checks the rights for every request. I avoid tokens in local storage, because a script attack can read them.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-full-stack-developer-what-is-cors" aria-label="Mark as ready: What is CORS?"><details open><summary>What is CORS?</summary><div class="a"><p>A browser rule that controls whether a page from one origin may read answers from another. The server allows certain origins with headers. It protects users in browsers and does not replace sign-in, because other programs ignore it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-full-stack-developer-a-page-loads-slowly-where-do-you-look" aria-label="Mark as ready: A page loads slowly. Where do you look?"><details open><summary>A page loads slowly. Where do you look?</summary><div class="a"><p>The network panel shows if the server, the size or the number of requests is the problem. Then I check slow queries, missing indexes, large images and scripts. I fix the largest part first and measure again with real user data.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-full-stack-developer-how-do-you-keep-types-the-same-in-the-front-end-an" aria-label="Mark as ready: How do you keep types the same in the front end and the back end?"><details open><summary>How do you keep types the same in the front end and the back end?</summary><div class="a"><p>I generate them from one contract, such as OpenAPI, or share them in a TypeScript project. The pipeline fails if the contract changes without the other side. I still check data at run time at the borders.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most software development roles">
+<h2>Questions for most software development roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-soft-explain-big-o-with-an-example" aria-label="Mark as ready: Explain Big O with an example."><details open><summary>Explain Big O with an example.</summary><div class="a"><p>It describes how work grows with the input. Searching an unsorted list is O(n), and binary search in a sorted list is O(log n). Two nested loops over the same list are O(n²). For small inputs, simple code matters more.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-what-kinds-of-tests-do-you-write" aria-label="Mark as ready: What kinds of tests do you write?"><details open><summary>What kinds of tests do you write?</summary><div class="a"><p>Many fast unit tests for logic, fewer integration tests for database and APIs, and a few end-to-end tests for the main user paths. I test behavior and not internal details, so that I can change the code safely.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-how-do-you-work-with-git-in-a-team" aria-label="Mark as ready: How do you work with Git in a team?"><details open><summary>How do you work with Git in a team?</summary><div class="a"><p>Short branches, small pull requests, clear messages and automatic checks before merge. I update often from the main branch to avoid large conflicts. Unfinished work can be merged behind a flag.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-sql-or-nosql" aria-label="Mark as ready: SQL or NoSQL?"><details open><summary>SQL or NoSQL?</summary><div class="a"><p>SQL is my default, because data has relations and rules, and queries change. NoSQL fits very large scale with known access patterns, flexible documents or simple keys. I choose by how the data will be read and which consistency is needed.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-tell-me-about-a-project-you-are-proud-of" aria-label="Mark as ready: Tell me about a project you are proud of."><details open><summary>Tell me about a project you are proud of.</summary><div class="a"><p>Give the problem, your own part, one hard decision and the result. Keep it under two minutes and be ready to go deep into any part, because the next question will come from your answer.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Front end</li><li>API</li><li>database</li><li>deployment</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/frontend.html">Frontend engineering</a><a class="small" href="../technologies/backend.html">Backend engineering</a><a class="small" href="../technologies/data.html">Databases</a><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/dsa-problems.html">DSA Problems</a><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Software Development</h2>
+<div class="tags"><a class="small" href="../interview/software-engineer.html">Software Engineer</a><a class="small" href="../interview/front-end-developer.html">Front-End Developer</a><a class="small" href="../interview/back-end-developer.html">Back-End Developer</a><a class="small" href="../interview/mobile-app-developer.html">Mobile App Developer</a><a class="small" href="../interview/api-developer.html">API Developer</a><a class="small" href="../interview/software-architect.html">Software Architect</a><a class="small" href="../interview/technical-lead.html">Technical Lead</a><a class="small" href="../interview/engineering-manager.html">Engineering Manager</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/front-end-developer.html">Front-End Developer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

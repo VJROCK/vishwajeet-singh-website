@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC Analyst interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Watches for attacks, checks alerts and starts the response.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#cybersecurity">Cybersecurity</a><span>11 questions</span></div>
+<h1>SOC Analyst</h1>
+<p class="lede">Watches for attacks, checks alerts and starts the response.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-soc-analyst-how-do-you-check-a-new-alert" aria-label="Mark as ready: How do you check a new alert?"><details open><summary>How do you check a new alert?</summary><div class="a"><p>I ask what triggered it, which user and device are involved, and whether this is normal for them. I look at events before and after and at threat information. Then I close it with a reason, watch it or escalate. I write down the steps, so that another person can follow.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-soc-analyst-a-user-reports-a-phishing-email-what-do-you-do" aria-label="Mark as ready: A user reports a phishing email. What do you do?"><details open><summary>A user reports a phishing email. What do you do?</summary><div class="a"><p>I thank the user, check sender, links and attachments in a safe environment, and search who else received it. I remove the email and block the sender and link. If somebody entered a password, I reset it, end the sessions and check the sign-ins and mailbox rules.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-soc-analyst-what-is-mitre-att-ck" aria-label="Mark as ready: What is MITRE ATT&amp;CK?"><details open><summary>What is MITRE ATT&amp;CK?</summary><div class="a"><p>A public collection of what attackers do, ordered by goals such as first access or moving to other machines, with the techniques for each. I use it to describe an attack, to see what we cannot detect and to plan new rules.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-soc-analyst-how-do-you-find-an-attack-on-an-account" aria-label="Mark as ready: How do you find an attack on an account?"><details open><summary>How do you find an attack on an account?</summary><div class="a"><p>Many failed sign-ins followed by a success, a new country or device, impossible travel, repeated multi-factor requests, or a new mailbox rule. I compare with the normal behavior of the user and ask them over a known channel.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-soc-analyst-you-get-too-many-false-alarms-what-do-you-do" aria-label="Mark as ready: You get too many false alarms. What do you do?"><details open><summary>You get too many false alarms. What do you do?</summary><div class="a"><p>I find the rules with the most noise, look at why they fire and adjust them with context, such as known scanners. I document each exception and check that a real attack would still be seen. I do not simply turn a rule off.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-soc-analyst-what-are-the-steps-of-incident-response" aria-label="Mark as ready: What are the steps of incident response?"><details open><summary>What are the steps of incident response?</summary><div class="a"><p>Prepare, detect and analyze, contain, remove, recover and learn. During containment I think about evidence, so I do not delete or restart without need. Communication and decisions are written with the time.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most cybersecurity roles">
+<h2>Questions for most cybersecurity roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-sec-what-is-the-difference-between-a-threat-a-vulnerab" aria-label="Mark as ready: What is the difference between a threat, a vulnerability and a risk?"><details open><summary>What is the difference between a threat, a vulnerability and a risk?</summary><div class="a"><p>A vulnerability is a weakness. A threat is something that can use it. Risk joins both with the effect on the business. An old server without network access has a weakness, but the risk may be small.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-what-is-defense-in-depth" aria-label="Mark as ready: What is defense in depth?"><details open><summary>What is defense in depth?</summary><div class="a"><p>Several layers protect the same thing, so one failure is not enough: training, email filter, multi-factor, endpoint protection, separate networks and backups. I also plan to detect and recover, not only to prevent.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-what-happens-during-a-tls-connection" aria-label="Mark as ready: What happens during a TLS connection?"><details open><summary>What happens during a TLS connection?</summary><div class="a"><p>The client and the server agree on a version and method, the server shows its certificate, and both create shared keys. After that the traffic is encrypted with a fast symmetric key. TLS 1.3 needs fewer steps and removed weak methods.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-how-do-you-stay-up-to-date-in-security" aria-label="Mark as ready: How do you stay up to date in security?"><details open><summary>How do you stay up to date in security?</summary><div class="a"><p>I follow vendor and government warnings, such as the CISA list of known exploited vulnerabilities, read reports of real incidents and practice in a lab. For each serious news item I ask: do we have this, and would we see it?</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-how-do-you-explain-a-security-risk-to-a-person-wit" aria-label="Mark as ready: How do you explain a security risk to a person without technical knowledge?"><details open><summary>How do you explain a security risk to a person without technical knowledge?</summary><div class="a"><p>I tell a short story: what could happen, to whom, and what it would cost. I compare with something from daily life and give one clear next step. I avoid fear and abbreviations.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Alert triage</li><li>SIEM</li><li>attack techniques</li><li>incident steps</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/observability.html">Observability and reliability</a><a class="small" href="../technologies/identity-security.html">Identity and security</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/interview-questions.html">Interview Questions</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Cybersecurity</h2>
+<div class="tags"><a class="small" href="../interview/cybersecurity-engineer.html">Cybersecurity Engineer</a><a class="small" href="../interview/security-architect.html">Security Architect</a><a class="small" href="../interview/information-security-analyst.html">Information Security Analyst</a><a class="small" href="../interview/cloud-security-engineer.html">Cloud Security Engineer</a><a class="small" href="../interview/iam-engineer.html">IAM Engineer</a><a class="small" href="../interview/security-consultant.html">Security Consultant</a><a class="small" href="../interview/grc-analyst.html">GRC Analyst</a><a class="small" href="../interview/penetration-tester.html">Penetration Tester</a><a class="small" href="../interview/ciso.html">CISO (Leadership)</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/information-security-analyst.html">Information Security Analyst</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

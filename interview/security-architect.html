@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Architect interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Designs security into systems and the whole company, and balances protection with cost and use.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#cybersecurity">Cybersecurity</a><span>11 questions</span></div>
+<h1>Security Architect</h1>
+<p class="lede">Designs security into systems and the whole company, and balances protection with cost and use.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-security-architect-how-do-you-run-a-threat-model" aria-label="Mark as ready: How do you run a threat model?"><details open><summary>How do you run a threat model?</summary><div class="a"><p>We draw the data flow with trust borders and ask what can go wrong, often with STRIDE. We rank the threats, choose a control for each important one and give it an owner. I do it with the team while the design can still change.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-security-architect-how-do-you-choose-security-controls" aria-label="Mark as ready: How do you choose security controls?"><details open><summary>How do you choose security controls?</summary><div class="a"><p>I start from the asset, the threat and the law. I combine controls that prevent, detect and recover, so that one failure is not enough. Then I compare cost and effect on users. A control that people work around is weak.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-security-architect-how-do-you-plan-a-move-to-zero-trust" aria-label="Mark as ready: How do you plan a move to zero trust?"><details open><summary>How do you plan a move to zero trust?</summary><div class="a"><p>In steps: strong identity and multi-factor first, then device state, access per application, separated networks and data protection. I begin with the most sensitive systems and old VPN access. Each step has a visible benefit, because the whole way takes years.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-security-architect-how-do-you-protect-an-api" aria-label="Mark as ready: How do you protect an API?"><details open><summary>How do you protect an API?</summary><div class="a"><p>A gateway with token checks, rate limits and schema validation. Each service also checks that this user may see this object, because broken object access is a very common API weakness. I add logs, an inventory and a process for old versions.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-security-architect-how-do-you-review-a-saas-product-before-purchase" aria-label="Mark as ready: How do you review a SaaS product before purchase?"><details open><summary>How do you review a SaaS product before purchase?</summary><div class="a"><p>Which data goes there, single sign-on and account removal, encryption, logs, location, subcontractors and reports such as SOC 2. I ask how we get our data back. The depth of the review follows the risk of the data.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-security-architect-the-business-wants-to-accept-a-high-risk-what-do-y" aria-label="Mark as ready: The business wants to accept a high risk. What do you do?"><details open><summary>The business wants to accept a high risk. What do you do?</summary><div class="a"><p>I explain in business words what could happen, how likely it is and what it would cost to reduce. I offer a cheaper partial control. If they accept it, the right level signs, with a date for review. I do not hide or block it alone.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most cybersecurity roles">
+<h2>Questions for most cybersecurity roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-sec-what-is-the-difference-between-a-threat-a-vulnerab" aria-label="Mark as ready: What is the difference between a threat, a vulnerability and a risk?"><details open><summary>What is the difference between a threat, a vulnerability and a risk?</summary><div class="a"><p>A vulnerability is a weakness. A threat is something that can use it. Risk joins both with the effect on the business. An old server without network access has a weakness, but the risk may be small.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-what-is-defense-in-depth" aria-label="Mark as ready: What is defense in depth?"><details open><summary>What is defense in depth?</summary><div class="a"><p>Several layers protect the same thing, so one failure is not enough: training, email filter, multi-factor, endpoint protection, separate networks and backups. I also plan to detect and recover, not only to prevent.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-what-happens-during-a-tls-connection" aria-label="Mark as ready: What happens during a TLS connection?"><details open><summary>What happens during a TLS connection?</summary><div class="a"><p>The client and the server agree on a version and method, the server shows its certificate, and both create shared keys. After that the traffic is encrypted with a fast symmetric key. TLS 1.3 needs fewer steps and removed weak methods.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-how-do-you-stay-up-to-date-in-security" aria-label="Mark as ready: How do you stay up to date in security?"><details open><summary>How do you stay up to date in security?</summary><div class="a"><p>I follow vendor and government warnings, such as the CISA list of known exploited vulnerabilities, read reports of real incidents and practice in a lab. For each serious news item I ask: do we have this, and would we see it?</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-how-do-you-explain-a-security-risk-to-a-person-wit" aria-label="Mark as ready: How do you explain a security risk to a person without technical knowledge?"><details open><summary>How do you explain a security risk to a person without technical knowledge?</summary><div class="a"><p>I tell a short story: what could happen, to whom, and what it would cost. I compare with something from daily life and give one clear next step. I avoid fear and abbreviations.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Threat modeling</li><li>identity</li><li>reference architectures</li><li>risk</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/identity-security.html">Identity and security</a><a class="small" href="../technologies/enterprise-architecture.html">Architecture and enterprise technologies</a><a class="small" href="../technologies/azure-infrastructure.html">Azure infrastructure and networking</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/interview-questions.html">Interview Questions</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Cybersecurity</h2>
+<div class="tags"><a class="small" href="../interview/cybersecurity-engineer.html">Cybersecurity Engineer</a><a class="small" href="../interview/soc-analyst.html">SOC Analyst</a><a class="small" href="../interview/information-security-analyst.html">Information Security Analyst</a><a class="small" href="../interview/cloud-security-engineer.html">Cloud Security Engineer</a><a class="small" href="../interview/iam-engineer.html">IAM Engineer</a><a class="small" href="../interview/security-consultant.html">Security Consultant</a><a class="small" href="../interview/grc-analyst.html">GRC Analyst</a><a class="small" href="../interview/penetration-tester.html">Penetration Tester</a><a class="small" href="../interview/ciso.html">CISO (Leadership)</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/soc-analyst.html">SOC Analyst</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

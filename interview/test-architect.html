@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Architect interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Designs the test approach, tools and environments for large or complex systems.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#qa-and-testing">QA &amp; Testing</a><span>11 questions</span></div>
+<h1>Test Architect</h1>
+<p class="lede">Designs the test approach, tools and environments for large or complex systems.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-test-architect-what-does-a-test-architect-deliver" aria-label="Mark as ready: What does a test architect deliver?"><details open><summary>What does a test architect deliver?</summary><div class="a"><p>A picture of how quality is proven across systems: levels, tools, environments, data and responsibilities, with working examples. I also remove duplicate frameworks and advise on how to design systems that can be tested.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-test-architect-how-do-you-test-a-system-with-many-microservices" aria-label="Mark as ready: How do you test a system with many microservices?"><details open><summary>How do you test a system with many microservices?</summary><div class="a"><p>Each service has unit and component tests, contracts protect the interfaces, and only a few end-to-end tests cover key paths. Outside systems are simulated. Monitoring and small releases in production complete it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-test-architect-how-do-you-plan-test-environments" aria-label="Mark as ready: How do you plan test environments?"><details open><summary>How do you plan test environments?</summary><div class="a"><p>Short-lived environments for each change where possible, created from code, and one shared stable environment for integration. I write down who owns them and which versions run. Waiting for an environment is often the largest delay.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-test-architect-how-do-you-provide-test-data-for-complex-systems" aria-label="Mark as ready: How do you provide test data for complex systems?"><details open><summary>How do you provide test data for complex systems?</summary><div class="a"><p>A mix: generated data for most tests, a small masked set for special cases, and an API to create a known state. Data stays consistent between systems through common keys. Privacy rules apply to copies too.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-test-architect-how-do-you-select-a-test-tool" aria-label="Mark as ready: How do you select a test tool?"><details open><summary>How do you select a test tool?</summary><div class="a"><p>I list needs, skills, existing tools and cost, and test two candidates on our hardest case. I check how it fits the pipeline and how we could leave it. A tool that only one person understands is a risk.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-test-architect-how-do-you-test-an-ai-feature" aria-label="Mark as ready: How do you test an AI feature?"><details open><summary>How do you test an AI feature?</summary><div class="a"><p>Normal parts get normal tests. The AI part gets a set of real cases with scores, because the answer can vary. I add tests for unsafe input, missing data and cost, and check quality in production on samples.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most QA and testing roles">
+<h2>Questions for most QA and testing roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-qa-what-is-the-test-pyramid" aria-label="Mark as ready: What is the test pyramid?"><details open><summary>What is the test pyramid?</summary><div class="a"><p>Many quick unit tests at the base, fewer integration and API tests in the middle, and a small number of end-to-end tests on top. Higher tests are slower and break more easily. The exact shape depends on the product.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-what-is-the-difference-between-smoke-sanity-and-re" aria-label="Mark as ready: What is the difference between smoke, sanity and regression tests?"><details open><summary>What is the difference between smoke, sanity and regression tests?</summary><div class="a"><p>Smoke tests check that the build basically works. Sanity tests look quickly at a changed area. Regression tests check that existing functions still work. The first runs on each build, and the last is mostly automated.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-how-do-you-test-an-api" aria-label="Mark as ready: How do you test an API?"><details open><summary>How do you test an API?</summary><div class="a"><p>I check status, body and schema, then wrong input, missing rights, limits, repeated calls and response time. I also confirm the effect in the database or next system. Postman is good for exploring, and code in the pipeline for repeating.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-when-do-you-stop-testing" aria-label="Mark as ready: When do you stop testing?"><details open><summary>When do you stop testing?</summary><div class="a"><p>When the agreed criteria are met and the remaining risk is acceptable for the business. New defects become rare and small, and the main risks are covered. Time alone is also a limit, and then I say what is open.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-tell-me-about-the-best-bug-you-found" aria-label="Mark as ready: Tell me about the best bug you found."><details open><summary>Tell me about the best bug you found.</summary><div class="a"><p>Choose one with a real effect. Explain what made you suspicious, how you narrowed it down and what it would have cost. Finish with what the team changed afterward.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Test architecture</li><li>integration</li><li>environments and data</li><li>tool choice</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/architecture.html">Architecture and distributed systems</a><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a><a class="small" href="../technologies/enterprise-architecture.html">Architecture and enterprise technologies</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/dsa-problems.html">DSA Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in QA &amp; Testing</h2>
+<div class="tags"><a class="small" href="../interview/qa-engineer.html">QA Engineer</a><a class="small" href="../interview/automation-test-engineer.html">Automation Test Engineer</a><a class="small" href="../interview/sdet.html">SDET</a><a class="small" href="../interview/performance-test-engineer.html">Performance Test Engineer</a><a class="small" href="../interview/quality-engineering-lead.html">Quality Engineering Lead</a><a class="small" href="../interview/qa-manager.html">QA Manager</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/qa-manager.html">QA Manager</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

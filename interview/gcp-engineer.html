@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCP Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Builds and operates workloads on Google Cloud.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#cloud-and-infrastructure">Cloud &amp; Infrastructure</a><span>11 questions</span></div>
+<h1>GCP Engineer</h1>
+<p class="lede">Builds and operates workloads on Google Cloud.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-gcp-engineer-how-is-google-cloud-organized" aria-label="Mark as ready: How is Google Cloud organized?"><details open><summary>How is Google Cloud organized?</summary><div class="a"><p>Organization, folders, projects and resources. The project is the border for billing, APIs and access. IAM rights are inherited from top to bottom, so I give them at the lowest useful level.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-gcp-engineer-what-is-special-about-networks-in-google-cloud" aria-label="Mark as ready: What is special about networks in Google Cloud?"><details open><summary>What is special about networks in Google Cloud?</summary><div class="a"><p>A VPC is global, and subnets belong to a region. Machines in different regions can talk inside one VPC. With Shared VPC, a central project owns the network and other projects use it. Firewall rules can use tags or service accounts.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-gcp-engineer-cloud-run-or-gke" aria-label="Mark as ready: Cloud Run or GKE?"><details open><summary>Cloud Run or GKE?</summary><div class="a"><p>Cloud Run starts containers on request, scales to zero and needs no cluster. GKE gives full Kubernetes for complex systems, and Autopilot manages the nodes. I start with Cloud Run unless I need special networking, hardware control or Kubernetes tools.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-gcp-engineer-how-do-you-reduce-bigquery-cost" aria-label="Mark as ready: How do you reduce BigQuery cost?"><details open><summary>How do you reduce BigQuery cost?</summary><div class="a"><p>I partition by date, cluster by common filters, select only needed columns and avoid <code>SELECT *</code>. A dry run shows how much data a query reads. For steady heavy use I compare on-demand prices with reserved capacity, and I set limits per user.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-gcp-engineer-how-do-you-avoid-service-account-keys" aria-label="Mark as ready: How do you avoid service account keys?"><details open><summary>How do you avoid service account keys?</summary><div class="a"><p>Inside Google Cloud I attach a service account to the resource. For GKE and for outside systems such as GitHub Actions I use workload identity federation, which gives short-lived tokens. An organization policy can block new keys.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-gcp-engineer-how-do-you-monitor-a-service-in-google-cloud" aria-label="Mark as ready: How do you monitor a service in Google Cloud?"><details open><summary>How do you monitor a service in Google Cloud?</summary><div class="a"><p>Cloud Logging, Cloud Monitoring and Cloud Trace collect the signals. I define an SLO with an alert on fast use of the error budget, and an uptime check from outside. Important logs are exported to BigQuery for analysis.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most cloud and infrastructure roles">
+<h2>Questions for most cloud and infrastructure roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-cloud-what-is-the-shared-responsibility-model" aria-label="Mark as ready: What is the shared responsibility model?"><details open><summary>What is the shared responsibility model?</summary><div class="a"><p>The provider secures the buildings, hardware and base services. The customer secures data, identities, settings and code. The border moves: with virtual machines I patch the system, and with serverless the provider does. Most cloud incidents come from settings on the customer side.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-what-is-the-difference-between-high-availability-a" aria-label="Mark as ready: What is the difference between high availability and disaster recovery?"><details open><summary>What is the difference between high availability and disaster recovery?</summary><div class="a"><p>High availability keeps the service running when one part fails, usually across zones and automatically. Disaster recovery brings it back after a large event, often in another region and with a plan. A system may need both.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-what-do-you-monitor-first" aria-label="Mark as ready: What do you monitor first?"><details open><summary>What do you monitor first?</summary><div class="a"><p>What users feel: availability, errors and response time. Then the resources that limit the system, such as CPU, memory, disk and connections. An alert should need an action, and the rest belongs on a dashboard.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-tell-me-about-an-outage-you-handled" aria-label="Mark as ready: Tell me about an outage you handled."><details open><summary>Tell me about an outage you handled.</summary><div class="a"><p>Give the effect on users, how you found it, the first action and the time to recovery. Then the cause and the lasting fix. Show that you kept people informed. Choose a case where you can explain every step.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-how-do-you-keep-documentation-useful" aria-label="Mark as ready: How do you keep documentation useful?"><details open><summary>How do you keep documentation useful?</summary><div class="a"><p>Short, close to the code and written for someone at 3 AM. I keep a diagram, a list of owners and runbooks for common faults. I update it as part of the change, and I test a runbook with a person who did not write it.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Projects and IAM</li><li>GKE and Cloud Run</li><li>BigQuery</li><li>networking</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/gcp.html">Google Cloud Platform (GCP)</a><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Cloud &amp; Infrastructure</h2>
+<div class="tags"><a class="small" href="../interview/cloud-engineer.html">Cloud Engineer</a><a class="small" href="../interview/cloud-architect.html">Cloud Architect (Azure/AWS)</a><a class="small" href="../interview/solutions-architect.html">Solutions Architect</a><a class="small" href="../interview/enterprise-architect.html">Enterprise Architect</a><a class="small" href="../interview/aws-engineer.html">AWS Engineer</a><a class="small" href="../interview/azure-engineer.html">Azure Engineer</a><a class="small" href="../interview/platform-engineer.html">Platform Engineer</a><a class="small" href="../interview/infrastructure-engineer.html">Infrastructure Engineer</a><a class="small" href="../interview/systems-administrator.html">Systems Administrator</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/platform-engineer.html">Platform Engineer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

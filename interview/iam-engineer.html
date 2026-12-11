@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAM Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Manages who can access what: sign-in, rights, life cycle of accounts and privileged access.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#cybersecurity">Cybersecurity</a><span>11 questions</span></div>
+<h1>IAM Engineer</h1>
+<p class="lede">Manages who can access what: sign-in, rights, life cycle of accounts and privileged access.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-iam-engineer-authentication-or-authorization-what-is-the-differ" aria-label="Mark as ready: Authentication or authorization: what is the difference?"><details open><summary>Authentication or authorization: what is the difference?</summary><div class="a"><p>Authentication proves who you are. Authorization decides what you may do. Single sign-on solves the first, and roles or policies the second. A common mistake is an application that checks the sign-in but not the rights for each action.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-iam-engineer-saml-or-openid-connect" aria-label="Mark as ready: SAML or OpenID Connect?"><details open><summary>SAML or OpenID Connect?</summary><div class="a"><p>SAML uses XML and is common in older company applications. OpenID Connect uses JSON and tokens on top of OAuth 2.0 and fits web, mobile and API use. I choose OpenID Connect for new applications and support SAML where a product needs it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-iam-engineer-how-do-you-automate-joiners-movers-and-leavers" aria-label="Mark as ready: How do you automate joiners, movers and leavers?"><details open><summary>How do you automate joiners, movers and leavers?</summary><div class="a"><p>The HR system is the source. A new person gets basic rights by role, a change of job removes old rights, and leaving closes all access the same day. SCIM sends the changes to applications. The mover case needs the most care, because old rights remain.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-iam-engineer-what-is-privileged-access-management" aria-label="Mark as ready: What is privileged access management?"><details open><summary>What is privileged access management?</summary><div class="a"><p>Admin rights are given only when needed, for a short time, with approval, strong sign-in and a record. Admins use a separate account. Emergency accounts exist, are stored safely and raise an alert when used.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-iam-engineer-rbac-or-abac" aria-label="Mark as ready: RBAC or ABAC?"><details open><summary>RBAC or ABAC?</summary><div class="a"><p>RBAC gives rights by role and is easy to understand and review. ABAC decides with attributes such as department, location or data class. I start with RBAC and add attributes when the number of roles explodes. Rules must stay explainable in an audit.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-iam-engineer-how-do-you-introduce-multi-factor-sign-in-for-ever" aria-label="Mark as ready: How do you introduce multi-factor sign-in for everyone?"><details open><summary>How do you introduce multi-factor sign-in for everyone?</summary><div class="a"><p>Admins first, then groups, with clear help and a second method for lost phones. I prefer methods that resist phishing, such as passkeys or security keys. I close old sign-in methods that avoid it, and watch support numbers in each wave.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most cybersecurity roles">
+<h2>Questions for most cybersecurity roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-sec-what-is-the-difference-between-a-threat-a-vulnerab" aria-label="Mark as ready: What is the difference between a threat, a vulnerability and a risk?"><details open><summary>What is the difference between a threat, a vulnerability and a risk?</summary><div class="a"><p>A vulnerability is a weakness. A threat is something that can use it. Risk joins both with the effect on the business. An old server without network access has a weakness, but the risk may be small.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-what-is-defense-in-depth" aria-label="Mark as ready: What is defense in depth?"><details open><summary>What is defense in depth?</summary><div class="a"><p>Several layers protect the same thing, so one failure is not enough: training, email filter, multi-factor, endpoint protection, separate networks and backups. I also plan to detect and recover, not only to prevent.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-what-happens-during-a-tls-connection" aria-label="Mark as ready: What happens during a TLS connection?"><details open><summary>What happens during a TLS connection?</summary><div class="a"><p>The client and the server agree on a version and method, the server shows its certificate, and both create shared keys. After that the traffic is encrypted with a fast symmetric key. TLS 1.3 needs fewer steps and removed weak methods.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-how-do-you-stay-up-to-date-in-security" aria-label="Mark as ready: How do you stay up to date in security?"><details open><summary>How do you stay up to date in security?</summary><div class="a"><p>I follow vendor and government warnings, such as the CISA list of known exploited vulnerabilities, read reports of real incidents and practice in a lab. For each serious news item I ask: do we have this, and would we see it?</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-how-do-you-explain-a-security-risk-to-a-person-wit" aria-label="Mark as ready: How do you explain a security risk to a person without technical knowledge?"><details open><summary>How do you explain a security risk to a person without technical knowledge?</summary><div class="a"><p>I tell a short story: what could happen, to whom, and what it would cost. I compare with something from daily life and give one clear next step. I avoid fear and abbreviations.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Entra ID and single sign-on</li><li>OAuth and SAML</li><li>provisioning</li><li>PAM</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/identity-security.html">Identity and security</a><a class="small" href="../technologies/azure.html">Microsoft Azure</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/interview-questions.html">Interview Questions</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Cybersecurity</h2>
+<div class="tags"><a class="small" href="../interview/cybersecurity-engineer.html">Cybersecurity Engineer</a><a class="small" href="../interview/security-architect.html">Security Architect</a><a class="small" href="../interview/soc-analyst.html">SOC Analyst</a><a class="small" href="../interview/information-security-analyst.html">Information Security Analyst</a><a class="small" href="../interview/cloud-security-engineer.html">Cloud Security Engineer</a><a class="small" href="../interview/security-consultant.html">Security Consultant</a><a class="small" href="../interview/grc-analyst.html">GRC Analyst</a><a class="small" href="../interview/penetration-tester.html">Penetration Tester</a><a class="small" href="../interview/ciso.html">CISO (Leadership)</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/security-consultant.html">Security Consultant</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

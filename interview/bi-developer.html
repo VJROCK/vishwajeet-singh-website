@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BI Developer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Builds data models, reports and dashboards that a whole company uses.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#data-and-analytics">Data &amp; Analytics</a><span>11 questions</span></div>
+<h1>BI Developer</h1>
+<p class="lede">Builds data models, reports and dashboards that a whole company uses.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-bi-developer-how-do-you-plan-a-new-dashboard" aria-label="Mark as ready: How do you plan a new dashboard?"><details open><summary>How do you plan a new dashboard?</summary><div class="a"><p>I ask who uses it, which decision it supports and how often. I agree on a few measures with exact definitions and show a paper sketch. I build after that. A dashboard without a decision behind it is soon forgotten.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-bi-developer-why-is-a-star-schema-good-for-bi-tools" aria-label="Mark as ready: Why is a star schema good for BI tools?"><details open><summary>Why is a star schema good for BI tools?</summary><div class="a"><p>Filters go from small dimension tables to one fact table, so measures stay simple and queries are fast. Users also understand it: facts are what happened, dimensions describe it. One flat table looks easier but becomes large and unclear.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-bi-developer-a-report-takes-a-minute-to-open-what-do-you-do" aria-label="Mark as ready: A report takes a minute to open. What do you do?"><details open><summary>A report takes a minute to open. What do you do?</summary><div class="a"><p>I find the slow part: source query, model or visuals. Then I reduce columns and rows, aggregate, move calculations closer to the source, and show fewer visuals per page. I measure before and after each change.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-bi-developer-how-do-you-make-sure-each-user-sees-only-their-dat" aria-label="Mark as ready: How do you make sure each user sees only their data?"><details open><summary>How do you make sure each user sees only their data?</summary><div class="a"><p>Row-level security in the model, based on the signed-in user and a table of rights. I do not hide data only with a filter in the report. I test with real roles and check exports too.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-bi-developer-how-do-you-move-old-reports-to-a-new-tool" aria-label="Mark as ready: How do you move old reports to a new tool?"><details open><summary>How do you move old reports to a new tool?</summary><div class="a"><p>I list them with usage, and retire those nobody opens. I join duplicates, rebuild the important ones on a shared model, and compare numbers with the old report. Old and new run together for a short time, then the old one is closed.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-bi-developer-what-makes-a-chart-easy-to-read" aria-label="Mark as ready: What makes a chart easy to read?"><details open><summary>What makes a chart easy to read?</summary><div class="a"><p>One message, a title that says it, the right chart type and few colors. Bars start at zero, time goes from left to right, and labels are close to the data. I avoid pie charts with many parts and 3D effects.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most data roles">
+<h2>Questions for most data roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-check-that-a-number-is-right" aria-label="Mark as ready: How do you check that a number is right?"><details open><summary>How do you check that a number is right?</summary><div class="a"><p>I compare it with a second source, test a small example by hand, look at totals and check for missing or duplicate rows. I ask someone who knows the business if it looks plausible. I do this before I share it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-find-duplicate-rows-in-sql" aria-label="Mark as ready: How do you find duplicate rows in SQL?"><details open><summary>How do you find duplicate rows in SQL?</summary><div class="a"><p>I group by the columns that should be unique and use <code>HAVING COUNT(*) &gt; 1</code>. To keep only one row, I use <code>ROW_NUMBER()</code> over those columns, ordered by date, and keep number 1. Then I look for the reason the duplicates appear.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-what-do-you-do-with-missing-values" aria-label="Mark as ready: What do you do with missing values?"><details open><summary>What do you do with missing values?</summary><div class="a"><p>First I ask why they are missing, because the reason matters. Then I leave them, remove the rows, fill in a value or mark them as unknown. I write down the choice, since it can change the result.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-what-is-the-difference-between-oltp-and-olap" aria-label="Mark as ready: What is the difference between OLTP and OLAP?"><details open><summary>What is the difference between OLTP and OLAP?</summary><div class="a"><p>OLTP systems handle many small changes, such as orders, and use normalized tables. OLAP systems answer questions over a lot of history and use models such as a star schema with columnar storage. I avoid heavy reports on the OLTP database.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-handle-a-request-that-is-not-clear" aria-label="Mark as ready: How do you handle a request that is not clear?"><details open><summary>How do you handle a request that is not clear?</summary><div class="a"><p>I ask which decision it supports and what the person would do with each possible result. I show a quick first version and adjust it. This saves more time than a perfect answer to the wrong question.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Data modeling</li><li>report design</li><li>performance</li><li>security</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/data.html">Databases</a><a class="small" href="../technologies/azure-data.html">Azure data and analytics</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/interview-questions.html">Interview Questions</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Data &amp; Analytics</h2>
+<div class="tags"><a class="small" href="../interview/data-analyst.html">Data Analyst</a><a class="small" href="../interview/business-analyst.html">Business Analyst</a><a class="small" href="../interview/data-engineer.html">Data Engineer</a><a class="small" href="../interview/analytics-engineer.html">Analytics Engineer</a><a class="small" href="../interview/data-scientist.html">Data Scientist</a><a class="small" href="../interview/power-bi-developer.html">Power BI Developer</a><a class="small" href="../interview/tableau-developer.html">Tableau Developer</a><a class="small" href="../interview/data-architect.html">Data Architect</a><a class="small" href="../interview/director-of-analytics.html">Director of Analytics</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/power-bi-developer.html">Power BI Developer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

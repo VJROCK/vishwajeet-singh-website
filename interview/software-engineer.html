@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Designs, writes, tests and maintains software as part of a team.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#software-development">Software Development</a><span>11 questions</span></div>
+<h1>Software Engineer</h1>
+<p class="lede">Designs, writes, tests and maintains software as part of a team.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-software-engineer-how-do-you-approach-a-coding-problem-in-an-intervi" aria-label="Mark as ready: How do you approach a coding problem in an interview?"><details open><summary>How do you approach a coding problem in an interview?</summary><div class="a"><p>I repeat the problem, ask about limits and give one example. I say the simple solution and its cost, then improve it. I write clear code while I talk, and test it with an empty input, one item and a large case.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-software-engineer-array-linked-list-or-hash-map" aria-label="Mark as ready: Array, linked list or hash map?"><details open><summary>Array, linked list or hash map?</summary><div class="a"><p>An array gives fast access by position. A linked list inserts quickly when I already have the place, but it is slow to search. A hash map finds by key in constant time on average. Most problems about "have I seen this?" need a hash map.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-software-engineer-what-makes-code-easy-to-maintain" aria-label="Mark as ready: What makes code easy to maintain?"><details open><summary>What makes code easy to maintain?</summary><div class="a"><p>Clear names, small parts with one job, few dependencies and tests that explain the behavior. I prefer simple code over clever code. I write a comment for the reason and not for what the line does.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-software-engineer-how-do-you-find-a-difficult-bug" aria-label="Mark as ready: How do you find a difficult bug?"><details open><summary>How do you find a difficult bug?</summary><div class="a"><p>I reproduce it, make the case smaller, read the logs and form one idea at a time. Comparing with the last good version often helps. I write a test that fails, fix the cause and look for the same mistake in other places.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-software-engineer-what-do-you-look-for-in-a-code-review" aria-label="Mark as ready: What do you look for in a code review?"><details open><summary>What do you look for in a code review?</summary><div class="a"><p>Is it correct, safe and easy to understand, and do the tests cover the risky part? I ask questions, explain the reason and mark small wishes as optional. Style is a job for tools.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-software-engineer-what-is-technical-debt" aria-label="Mark as ready: What is technical debt?"><details open><summary>What is technical debt?</summary><div class="a"><p>A shortcut that makes later changes slower. Sometimes it is a good choice to reach a date, if we know it and plan to repay it. I show its price with examples, such as how long a small change takes today.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most software development roles">
+<h2>Questions for most software development roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-soft-explain-big-o-with-an-example" aria-label="Mark as ready: Explain Big O with an example."><details open><summary>Explain Big O with an example.</summary><div class="a"><p>It describes how work grows with the input. Searching an unsorted list is O(n), and binary search in a sorted list is O(log n). Two nested loops over the same list are O(n²). For small inputs, simple code matters more.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-what-kinds-of-tests-do-you-write" aria-label="Mark as ready: What kinds of tests do you write?"><details open><summary>What kinds of tests do you write?</summary><div class="a"><p>Many fast unit tests for logic, fewer integration tests for database and APIs, and a few end-to-end tests for the main user paths. I test behavior and not internal details, so that I can change the code safely.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-how-do-you-work-with-git-in-a-team" aria-label="Mark as ready: How do you work with Git in a team?"><details open><summary>How do you work with Git in a team?</summary><div class="a"><p>Short branches, small pull requests, clear messages and automatic checks before merge. I update often from the main branch to avoid large conflicts. Unfinished work can be merged behind a flag.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-sql-or-nosql" aria-label="Mark as ready: SQL or NoSQL?"><details open><summary>SQL or NoSQL?</summary><div class="a"><p>SQL is my default, because data has relations and rules, and queries change. NoSQL fits very large scale with known access patterns, flexible documents or simple keys. I choose by how the data will be read and which consistency is needed.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-tell-me-about-a-project-you-are-proud-of" aria-label="Mark as ready: Tell me about a project you are proud of."><details open><summary>Tell me about a project you are proud of.</summary><div class="a"><p>Give the problem, your own part, one hard decision and the result. Keep it under two minutes and be ready to go deep into any part, because the next question will come from your answer.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Data structures</li><li>clean code</li><li>testing</li><li>problem solving</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/backend.html">Backend engineering</a><a class="small" href="../technologies/cs-fundamentals.html">Computer science fundamentals</a><a class="small" href="../technologies/architecture.html">Architecture and distributed systems</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/dsa-problems.html">DSA Problems</a><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Software Development</h2>
+<div class="tags"><a class="small" href="../interview/full-stack-developer.html">Full Stack Developer</a><a class="small" href="../interview/front-end-developer.html">Front-End Developer</a><a class="small" href="../interview/back-end-developer.html">Back-End Developer</a><a class="small" href="../interview/mobile-app-developer.html">Mobile App Developer</a><a class="small" href="../interview/api-developer.html">API Developer</a><a class="small" href="../interview/software-architect.html">Software Architect</a><a class="small" href="../interview/technical-lead.html">Technical Lead</a><a class="small" href="../interview/engineering-manager.html">Engineering Manager</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/full-stack-developer.html">Full Stack Developer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

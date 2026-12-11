@@ -43,6 +43,7 @@ window.SITE = {
   ],
   "starred": [
     "career/create-resume.html",
+    "career/ai-engineer.html",
     "career/interview-questions.html",
     "career/dsa-problems.html",
     "career/todos.html",
@@ -276,6 +277,77 @@ window.SITE = {
     {
       "t": "Interview practice",
       "items": [
+        {
+          "t": "AI Engineer",
+          "u": "career/ai-engineer.html",
+          "d": "Interview preparation built from two AI Engineer job descriptions: 90 questions with answers, four coding tasks and three system designs.",
+          "sections": [
+            {
+              "t": "LLM and prompt questions",
+              "id": "llm-and-prompt-questions"
+            },
+            {
+              "t": "RAG and vector search questions",
+              "id": "rag-and-vector-search-questions"
+            },
+            {
+              "t": "Agent and orchestration questions",
+              "id": "agent-and-orchestration-questions"
+            },
+            {
+              "t": "Quality, safety and evaluation questions",
+              "id": "quality-safety-and-evaluation-questions"
+            },
+            {
+              "t": "Python and API questions",
+              "id": "python-and-api-questions"
+            },
+            {
+              "t": "AWS questions",
+              "id": "aws-questions"
+            },
+            {
+              "t": "Kubernetes, DevOps and support questions",
+              "id": "kubernetes-devops-and-support-questions"
+            },
+            {
+              "t": "Security and cryptography questions",
+              "id": "security-and-cryptography-questions"
+            },
+            {
+              "t": "Behavioral questions",
+              "id": "behavioral-questions"
+            },
+            {
+              "t": "Python coding tasks",
+              "id": "python-coding-tasks"
+            },
+            {
+              "t": "Design: assistant that guides teams to the right security service",
+              "id": "design-assistant-that-guides-teams-to-the-right-security-service"
+            },
+            {
+              "t": "Design: document ingestion for company knowledge",
+              "id": "design-document-ingestion-for-company-knowledge"
+            },
+            {
+              "t": "Design: inference API on Kubernetes",
+              "id": "design-inference-api-on-kubernetes"
+            },
+            {
+              "t": "What the interview tests",
+              "id": "what-the-interview-tests"
+            },
+            {
+              "t": "Practice plan",
+              "id": "practice-plan"
+            },
+            {
+              "t": "Questions to ask them",
+              "id": "questions-to-ask-them"
+            }
+          ]
+        },
         {
           "t": "Interview Questions",
           "u": "career/interview-questions.html",
@@ -1637,6 +1709,576 @@ window.SITE = {
         {
           "t": "Multi-region disaster recovery",
           "id": "disaster-recovery"
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "t": "1. AI & Machine Learning",
+      "id": "ai-and-machine-learning",
+      "items": [
+        {
+          "t": "AI Engineer",
+          "u": "career/ai-engineer.html",
+          "d": "90 questions with answers, coding tasks and system designs",
+          "n": 90
+        },
+        {
+          "t": "Machine Learning Engineer",
+          "u": "interview/machine-learning-engineer.html",
+          "d": "Builds, trains and ships machine learning models that work reliably in real products.",
+          "n": 11
+        },
+        {
+          "t": "Generative AI Engineer",
+          "u": "interview/generative-ai-engineer.html",
+          "d": "Builds products with language, image and speech models, from prompt to production.",
+          "n": 11
+        },
+        {
+          "t": "LLM Engineer",
+          "u": "interview/llm-engineer.html",
+          "d": "Works close to the language model itself: tuning, inference, evaluation and serving.",
+          "n": 11
+        },
+        {
+          "t": "AI Solutions Architect",
+          "u": "interview/ai-solutions-architect.html",
+          "d": "Designs AI systems that fit the business, the data and the rules of a company, and guides teams from idea to production.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "AI Product Manager",
+          "u": "interview/ai-product-manager.html",
+          "d": "Decides which AI products to build, for whom, and how their value and risk are measured.",
+          "n": 11
+        },
+        {
+          "t": "AI Consultant",
+          "u": "interview/ai-consultant.html",
+          "d": "Helps clients find, plan and deliver AI that brings a real result.",
+          "n": 11
+        },
+        {
+          "t": "MLOps Engineer",
+          "u": "interview/mlops-engineer.html",
+          "d": "Makes training, release and monitoring of models repeatable and reliable.",
+          "n": 11
+        },
+        {
+          "t": "AI Research Scientist",
+          "u": "interview/ai-research-scientist.html",
+          "d": "Develops new methods and tests ideas with careful experiments.",
+          "n": 11
+        },
+        {
+          "t": "Prompt Engineer",
+          "u": "interview/prompt-engineer.html",
+          "d": "Designs, tests and maintains prompts so that models give reliable results.",
+          "n": 11
+        }
+      ]
+    },
+    {
+      "t": "2. Data & Analytics",
+      "id": "data-and-analytics",
+      "items": [
+        {
+          "t": "Data Analyst",
+          "u": "interview/data-analyst.html",
+          "d": "Answers business questions with data and explains the result clearly.",
+          "n": 11
+        },
+        {
+          "t": "Business Analyst",
+          "u": "interview/business-analyst.html",
+          "d": "Finds out what the business really needs and turns it into clear requirements.",
+          "n": 11
+        },
+        {
+          "t": "Data Engineer",
+          "u": "interview/data-engineer.html",
+          "d": "Builds the pipelines and platforms that bring clean data to the people who need it.",
+          "n": 11
+        },
+        {
+          "t": "Analytics Engineer",
+          "u": "interview/analytics-engineer.html",
+          "d": "Turns raw tables into clean, tested and documented models that analysts can trust.",
+          "n": 11
+        },
+        {
+          "t": "Data Scientist",
+          "u": "interview/data-scientist.html",
+          "d": "Uses statistics and machine learning to explain and predict, and helps people decide.",
+          "n": 11
+        },
+        {
+          "t": "BI Developer",
+          "u": "interview/bi-developer.html",
+          "d": "Builds data models, reports and dashboards that a whole company uses.",
+          "n": 11
+        },
+        {
+          "t": "Power BI Developer",
+          "u": "interview/power-bi-developer.html",
+          "d": "Builds semantic models, DAX measures and reports in Power BI and Microsoft Fabric.",
+          "n": 11
+        },
+        {
+          "t": "Tableau Developer",
+          "u": "interview/tableau-developer.html",
+          "d": "Designs and maintains interactive dashboards in Tableau.",
+          "n": 11
+        },
+        {
+          "t": "Data Architect",
+          "u": "interview/data-architect.html",
+          "d": "Designs how data is collected, modeled, governed and delivered, so that the company can trust and use it.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Director of Analytics",
+          "u": "interview/director-of-analytics.html",
+          "d": "Leads the analytics function, turns business questions into decisions, and builds teams and trusted data.",
+          "n": 17,
+          "best": true
+        }
+      ]
+    },
+    {
+      "t": "3. Cloud & Infrastructure",
+      "id": "cloud-and-infrastructure",
+      "items": [
+        {
+          "t": "Cloud Engineer",
+          "u": "interview/cloud-engineer.html",
+          "d": "Builds and runs cloud environments and keeps them secure, stable and affordable.",
+          "n": 11
+        },
+        {
+          "t": "Cloud Architect (Azure/AWS)",
+          "u": "interview/cloud-architect.html",
+          "d": "Designs cloud foundations and workloads on Azure and AWS that are secure, reliable and affordable.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Solutions Architect",
+          "u": "interview/solutions-architect.html",
+          "d": "Turns business needs into a design that teams can build, run and afford, and explains the trade-offs.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Enterprise Architect",
+          "u": "interview/enterprise-architect.html",
+          "d": "Connects business strategy with applications, data and technology for the whole company, and guides change over several years.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "AWS Engineer",
+          "u": "interview/aws-engineer.html",
+          "d": "Builds and operates workloads on Amazon Web Services.",
+          "n": 11
+        },
+        {
+          "t": "Azure Engineer",
+          "u": "interview/azure-engineer.html",
+          "d": "Builds and operates workloads on Microsoft Azure.",
+          "n": 11
+        },
+        {
+          "t": "GCP Engineer",
+          "u": "interview/gcp-engineer.html",
+          "d": "Builds and operates workloads on Google Cloud.",
+          "n": 11
+        },
+        {
+          "t": "Platform Engineer",
+          "u": "interview/platform-engineer.html",
+          "d": "Builds an internal platform so that teams can create, deploy and run services by themselves.",
+          "n": 11
+        },
+        {
+          "t": "Infrastructure Engineer",
+          "u": "interview/infrastructure-engineer.html",
+          "d": "Plans and runs servers, networks, storage and virtualization, on site and in the cloud.",
+          "n": 11
+        },
+        {
+          "t": "Systems Administrator",
+          "u": "interview/systems-administrator.html",
+          "d": "Keeps servers, accounts and daily services running and helps users.",
+          "n": 11
+        }
+      ]
+    },
+    {
+      "t": "4. Cybersecurity",
+      "id": "cybersecurity",
+      "items": [
+        {
+          "t": "Cybersecurity Engineer",
+          "u": "interview/cybersecurity-engineer.html",
+          "d": "Builds and runs the technical protection of systems, networks and data.",
+          "n": 11
+        },
+        {
+          "t": "Security Architect",
+          "u": "interview/security-architect.html",
+          "d": "Designs security into systems and the whole company, and balances protection with cost and use.",
+          "n": 11
+        },
+        {
+          "t": "SOC Analyst",
+          "u": "interview/soc-analyst.html",
+          "d": "Watches for attacks, checks alerts and starts the response.",
+          "n": 11
+        },
+        {
+          "t": "Information Security Analyst",
+          "u": "interview/information-security-analyst.html",
+          "d": "Protects information with controls, checks and training, and follows risks until they are solved.",
+          "n": 11
+        },
+        {
+          "t": "Cloud Security Engineer",
+          "u": "interview/cloud-security-engineer.html",
+          "d": "Secures cloud accounts, workloads and pipelines, mostly through code and automation.",
+          "n": 11
+        },
+        {
+          "t": "IAM Engineer",
+          "u": "interview/iam-engineer.html",
+          "d": "Manages who can access what: sign-in, rights, life cycle of accounts and privileged access.",
+          "n": 11
+        },
+        {
+          "t": "Security Consultant",
+          "u": "interview/security-consultant.html",
+          "d": "Advises clients on security, from assessment to a plan that they can carry out.",
+          "n": 11
+        },
+        {
+          "t": "GRC Analyst",
+          "u": "interview/grc-analyst.html",
+          "d": "Connects laws, policies, risks and controls, and prepares proof for audits.",
+          "n": 11
+        },
+        {
+          "t": "Penetration Tester",
+          "u": "interview/penetration-tester.html",
+          "d": "Tests systems with permission, as an attacker would, and helps to fix what is found.",
+          "n": 11
+        },
+        {
+          "t": "CISO (Leadership)",
+          "u": "interview/ciso.html",
+          "d": "Leads security for the whole company, manages risk with the business and answers to the board.",
+          "n": 11
+        }
+      ]
+    },
+    {
+      "t": "5. Software Development",
+      "id": "software-development",
+      "items": [
+        {
+          "t": "Software Engineer",
+          "u": "interview/software-engineer.html",
+          "d": "Designs, writes, tests and maintains software as part of a team.",
+          "n": 11
+        },
+        {
+          "t": "Full Stack Developer",
+          "u": "interview/full-stack-developer.html",
+          "d": "Builds complete features, from the screen to the database.",
+          "n": 11
+        },
+        {
+          "t": "Front-End Developer",
+          "u": "interview/front-end-developer.html",
+          "d": "Builds fast, accessible and clear user interfaces.",
+          "n": 11
+        },
+        {
+          "t": "Back-End Developer",
+          "u": "interview/back-end-developer.html",
+          "d": "Builds the services, data access and logic behind an application.",
+          "n": 11
+        },
+        {
+          "t": "Mobile App Developer",
+          "u": "interview/mobile-app-developer.html",
+          "d": "Builds apps for iOS and Android that work well on real devices and networks.",
+          "n": 11
+        },
+        {
+          "t": "API Developer",
+          "u": "interview/api-developer.html",
+          "d": "Designs and builds interfaces that other systems and developers rely on.",
+          "n": 11
+        },
+        {
+          "t": "Software Architect",
+          "u": "interview/software-architect.html",
+          "d": "Shapes the structure of software so that teams can change it quickly and safely.",
+          "n": 11
+        },
+        {
+          "t": "Technical Lead",
+          "u": "interview/technical-lead.html",
+          "d": "Guides a team to good technical results while still working on the code.",
+          "n": 11
+        },
+        {
+          "t": "Engineering Manager",
+          "u": "interview/engineering-manager.html",
+          "d": "Leads people and delivery, and builds a team that performs well over time.",
+          "n": 11
+        }
+      ]
+    },
+    {
+      "t": "6. DevOps & Site Reliability",
+      "id": "devops-and-site-reliability",
+      "items": [
+        {
+          "t": "DevOps Engineer",
+          "u": "interview/devops-engineer.html",
+          "d": "Connects development and operations with automation, so that changes reach users quickly and safely.",
+          "n": 11
+        },
+        {
+          "t": "Site Reliability Engineer (SRE)",
+          "u": "interview/site-reliability-engineer.html",
+          "d": "Keeps services reliable with software engineering, clear targets and good incident practice.",
+          "n": 11
+        },
+        {
+          "t": "Kubernetes Engineer",
+          "u": "interview/kubernetes-engineer.html",
+          "d": "Builds and runs Kubernetes clusters and helps teams use them well.",
+          "n": 11
+        },
+        {
+          "t": "CI/CD Engineer",
+          "u": "interview/ci-cd-engineer.html",
+          "d": "Designs and maintains the pipelines that build, test and deliver software.",
+          "n": 11
+        },
+        {
+          "t": "Release Manager",
+          "u": "interview/release-manager.html",
+          "d": "Plans and coordinates releases so that changes go live in a controlled way.",
+          "n": 11
+        },
+        {
+          "t": "Automation Engineer",
+          "u": "interview/automation-engineer.html",
+          "d": "Finds repeated work and replaces it with reliable automation.",
+          "n": 11
+        },
+        {
+          "t": "Infrastructure as Code Engineer",
+          "u": "interview/infrastructure-as-code-engineer.html",
+          "d": "Describes infrastructure in code, so that it is repeatable, reviewed and tested.",
+          "n": 11
+        }
+      ]
+    },
+    {
+      "t": "7. QA & Testing",
+      "id": "qa-and-testing",
+      "items": [
+        {
+          "t": "QA Engineer",
+          "u": "interview/qa-engineer.html",
+          "d": "Finds problems early and helps the team deliver software that users can trust.",
+          "n": 11
+        },
+        {
+          "t": "Automation Test Engineer",
+          "u": "interview/automation-test-engineer.html",
+          "d": "Builds automatic tests that give the team fast and reliable feedback.",
+          "n": 11
+        },
+        {
+          "t": "SDET",
+          "u": "interview/sdet.html",
+          "d": "Develops test tools and frameworks with the skills of a software engineer.",
+          "n": 11
+        },
+        {
+          "t": "Performance Test Engineer",
+          "u": "interview/performance-test-engineer.html",
+          "d": "Measures how systems behave under load and helps to remove bottlenecks.",
+          "n": 11
+        },
+        {
+          "t": "Quality Engineering Lead",
+          "u": "interview/quality-engineering-lead.html",
+          "d": "Leads quality practice across teams and moves testing closer to development.",
+          "n": 11
+        },
+        {
+          "t": "Test Architect",
+          "u": "interview/test-architect.html",
+          "d": "Designs the test approach, tools and environments for large or complex systems.",
+          "n": 11
+        },
+        {
+          "t": "QA Manager",
+          "u": "interview/qa-manager.html",
+          "d": "Leads the test team, plans quality work and informs the business about risk.",
+          "n": 11
+        }
+      ]
+    },
+    {
+      "t": "8. Product & Project Management",
+      "id": "product-and-project-management",
+      "items": [
+        {
+          "t": "Product Owner",
+          "u": "interview/product-owner.html",
+          "d": "Decides what the team builds next, so that each sprint brings the most value.",
+          "n": 11
+        },
+        {
+          "t": "Product Manager",
+          "u": "interview/product-manager.html",
+          "d": "Finds problems worth solving and leads a product to success for users and the business.",
+          "n": 11
+        },
+        {
+          "t": "Senior Product Manager",
+          "u": "interview/senior-product-manager.html",
+          "d": "Leads a larger product area, shapes strategy and guides other product people.",
+          "n": 11
+        },
+        {
+          "t": "Technical Product Manager",
+          "u": "interview/technical-product-manager.html",
+          "d": "Owns products with a technical core, such as APIs, platforms and data services, and works closely with engineers.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Project Manager",
+          "u": "interview/project-manager.html",
+          "d": "Brings a project to its goal within agreed scope, time and budget.",
+          "n": 11
+        },
+        {
+          "t": "Program Manager",
+          "u": "interview/program-manager.html",
+          "d": "Coordinates several connected projects, so that together they reach a business goal.",
+          "n": 11
+        },
+        {
+          "t": "Scrum Master",
+          "u": "interview/scrum-master.html",
+          "d": "Helps the team and the organization to work well with Scrum.",
+          "n": 11
+        },
+        {
+          "t": "Agile Coach",
+          "u": "interview/agile-coach.html",
+          "d": "Helps several teams and leaders to change how the organization works.",
+          "n": 11
+        }
+      ]
+    },
+    {
+      "t": "9. Architecture Roles",
+      "id": "architecture-roles",
+      "items": [
+        {
+          "t": "Enterprise Architect",
+          "u": "interview/enterprise-architect.html",
+          "d": "Connects business strategy with applications, data and technology for the whole company, and guides change over several years.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Solutions Architect",
+          "u": "interview/solutions-architect.html",
+          "d": "Turns business needs into a design that teams can build, run and afford, and explains the trade-offs.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Data Architect",
+          "u": "interview/data-architect.html",
+          "d": "Designs how data is collected, modeled, governed and delivered, so that the company can trust and use it.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Cloud Architect (Azure/AWS)",
+          "u": "interview/cloud-architect.html",
+          "d": "Designs cloud foundations and workloads on Azure and AWS that are secure, reliable and affordable.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "AI Solutions Architect",
+          "u": "interview/ai-solutions-architect.html",
+          "d": "Designs AI systems that fit the business, the data and the rules of a company, and guides teams from idea to production.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Principal Architect",
+          "u": "interview/principal-architect.html",
+          "d": "Sets technical direction across many teams and solves the hardest design problems without direct authority.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Director of Technology",
+          "u": "interview/director-of-technology.html",
+          "d": "Leads technology teams, budgets and delivery, and connects them with business goals.",
+          "n": 11
+        },
+        {
+          "t": "Director of Analytics",
+          "u": "interview/director-of-analytics.html",
+          "d": "Leads the analytics function, turns business questions into decisions, and builds teams and trusted data.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Product Owner (Technical/AI)",
+          "u": "interview/ai-product-owner.html",
+          "d": "Owns the backlog and the value of an AI product, and connects users, data scientists and engineers.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "Head of Data & AI",
+          "u": "interview/head-of-data-and-ai.html",
+          "d": "Leads data and AI for the company: strategy, platform, people, risk and results.",
+          "n": 17,
+          "best": true
+        },
+        {
+          "t": "VP Technology",
+          "u": "interview/vp-technology.html",
+          "d": "Is responsible for the technology of the company: strategy, organization, risk and results.",
+          "n": 11
+        },
+        {
+          "t": "Chief Architect",
+          "u": "interview/chief-architect.html",
+          "d": "Owns the overall architecture of the company and leads the architects.",
+          "n": 11
         }
       ]
     }

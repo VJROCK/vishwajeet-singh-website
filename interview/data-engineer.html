@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Builds the pipelines and platforms that bring clean data to the people who need it.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#data-and-analytics">Data &amp; Analytics</a><span>11 questions</span></div>
+<h1>Data Engineer</h1>
+<p class="lede">Builds the pipelines and platforms that bring clean data to the people who need it.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-data-engineer-etl-or-elt" aria-label="Mark as ready: ETL or ELT?"><details open><summary>ETL or ELT?</summary><div class="a"><p>ETL changes data before loading, ELT loads first and changes it inside the platform. With cloud warehouses and lakehouses I prefer ELT, because raw data stays available and the logic is in SQL with versions. ETL is right when sensitive data must be removed before it is stored.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-data-engineer-how-do-you-make-a-pipeline-safe-to-run-twice" aria-label="Mark as ready: How do you make a pipeline safe to run twice?"><details open><summary>How do you make a pipeline safe to run twice?</summary><div class="a"><p>I write by partition or use <code>MERGE</code> on a stable key, so a repeat replaces data and does not add it. Each run has an id and a defined time window. Then a failed job can simply start again.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-data-engineer-how-do-you-load-only-changes" aria-label="Mark as ready: How do you load only changes?"><details open><summary>How do you load only changes?</summary><div class="a"><p>With a reliable change time, a sequence number or change data capture from the database log. I save the last position only after a successful load. A regular full comparison finds missed changes and deleted rows.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-data-engineer-a-spark-job-is-slow-what-do-you-check" aria-label="Mark as ready: A Spark job is slow. What do you check?"><details open><summary>A Spark job is slow. What do you check?</summary><div class="a"><p>The Spark UI shows the slow stage. Often it is skewed data, too much shuffle, many small files or a missing filter. I filter early, broadcast small tables, fix the partitioning and treat the skewed key separately before I add machines.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-data-engineer-how-do-you-check-data-quality" aria-label="Mark as ready: How do you check data quality?"><details open><summary>How do you check data quality?</summary><div class="a"><p>Tests for unique keys, missing values, allowed values, row counts and freshness run in the pipeline. A serious error stops the load, and a small one sends a message. Rejected rows go to a separate table with the reason, and the owner is informed.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-data-engineer-how-do-you-handle-late-events-in-streaming" aria-label="Mark as ready: How do you handle late events in streaming?"><details open><summary>How do you handle late events in streaming?</summary><div class="a"><p>I use the time of the event and not the time of arrival, with a watermark that says how long to wait. Later events go to a correction process. I agree with the users how long a number may still change.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most data roles">
+<h2>Questions for most data roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-check-that-a-number-is-right" aria-label="Mark as ready: How do you check that a number is right?"><details open><summary>How do you check that a number is right?</summary><div class="a"><p>I compare it with a second source, test a small example by hand, look at totals and check for missing or duplicate rows. I ask someone who knows the business if it looks plausible. I do this before I share it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-find-duplicate-rows-in-sql" aria-label="Mark as ready: How do you find duplicate rows in SQL?"><details open><summary>How do you find duplicate rows in SQL?</summary><div class="a"><p>I group by the columns that should be unique and use <code>HAVING COUNT(*) &gt; 1</code>. To keep only one row, I use <code>ROW_NUMBER()</code> over those columns, ordered by date, and keep number 1. Then I look for the reason the duplicates appear.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-what-do-you-do-with-missing-values" aria-label="Mark as ready: What do you do with missing values?"><details open><summary>What do you do with missing values?</summary><div class="a"><p>First I ask why they are missing, because the reason matters. Then I leave them, remove the rows, fill in a value or mark them as unknown. I write down the choice, since it can change the result.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-what-is-the-difference-between-oltp-and-olap" aria-label="Mark as ready: What is the difference between OLTP and OLAP?"><details open><summary>What is the difference between OLTP and OLAP?</summary><div class="a"><p>OLTP systems handle many small changes, such as orders, and use normalized tables. OLAP systems answer questions over a lot of history and use models such as a star schema with columnar storage. I avoid heavy reports on the OLTP database.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-handle-a-request-that-is-not-clear" aria-label="Mark as ready: How do you handle a request that is not clear?"><details open><summary>How do you handle a request that is not clear?</summary><div class="a"><p>I ask which decision it supports and what the person would do with each possible result. I show a quick first version and adjust it. This saves more time than a perfect answer to the wrong question.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>SQL and Python</li><li>Spark</li><li>pipelines</li><li>data quality</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/data.html">Databases</a><a class="small" href="../technologies/azure-data.html">Azure data and analytics</a><a class="small" href="../technologies/messaging.html">Event-driven architecture and messaging</a><a class="small" href="../technologies/aws.html">Amazon Web Services (AWS)</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/interview-questions.html">Interview Questions</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Data &amp; Analytics</h2>
+<div class="tags"><a class="small" href="../interview/data-analyst.html">Data Analyst</a><a class="small" href="../interview/business-analyst.html">Business Analyst</a><a class="small" href="../interview/analytics-engineer.html">Analytics Engineer</a><a class="small" href="../interview/data-scientist.html">Data Scientist</a><a class="small" href="../interview/bi-developer.html">BI Developer</a><a class="small" href="../interview/power-bi-developer.html">Power BI Developer</a><a class="small" href="../interview/tableau-developer.html">Tableau Developer</a><a class="small" href="../interview/data-architect.html">Data Architect</a><a class="small" href="../interview/director-of-analytics.html">Director of Analytics</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/analytics-engineer.html">Analytics Engineer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

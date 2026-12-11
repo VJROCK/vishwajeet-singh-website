@@ -25,17 +25,25 @@
   const architectures = [{ t: 'All architectures', u: 'architecture.html' }, ...S.architectures];
   // Architecture menu: one column per cloud.
   const archGroups = S.architectures.map((g) => ({ t: g.title, items: [{ t: 'All ' + g.title.replace('architecture', 'designs'), u: g.u }, ...g.topics.map((x) => ({ t: x.t, u: g.u + '#' + x.id, long: x.t + ', ' + g.title.split(' ')[0] }))] }));
-  const careerItems = S.career.flatMap((g) => g.items);
+  // The Interview menu holds the interview pages, and Career holds the rest.
+  const isPrep = (g) => g.t === 'Interview practice';
+  const careerGroups = S.career.filter((g) => !isPrep(g));
+  const prep = S.career.filter(isPrep).flatMap((g) => g.items);
+  // Interview menu: the nine role sections, then the practice pages.
+  const roleUrls = S.roles.flatMap((g) => g.items.map((i) => i.u));
+  const prepGroups = [...S.roles, { t: 'Practice', items: [{ t: 'All roles', u: 'interview.html' }, ...prep.filter((i) => !roleUrls.includes(i.u))] }];
   const menus = [
     { name: 'Profile', items: [...S.profile, { t: 'Contact', u: 'index.html#contact' }] },
-    { name: 'Career', items: careerItems, groups: S.career, narrow: true },
+    { name: 'Career', items: careerGroups.flatMap((g) => g.items), groups: careerGroups, narrow: true },
+    { name: 'Interview', items: prepGroups.flatMap((g) => g.items), groups: prepGroups, on: here.startsWith('interview') },
     { name: 'Expertise', items: S.expertise },
     { name: 'Technologies', items: technologies },
     { name: 'Architecture', items: [architectures[0], ...archGroups.flatMap((g) => g.items)], groups: [{ t: 'Compare', items: [architectures[0]] }, ...archGroups], clouds: true, on: here.startsWith('architecture') },
     { name: 'Articles', items: [{ t: 'All articles', u: 'articles.html' }, ...articles] },
     { name: 'Topics', items: topicGroups.flatMap((g) => g.items), groups: topicGroups },
   ];
-  const everything = menus.flatMap((m) => m.items);
+  // A role can be in two sections, so keep each address once.
+  const everything = [...new Map(menus.flatMap((m) => m.items).map((i) => [i.u, i])).values()];
 
   // ---- Starred items, remembered in this browser ----
   const KEY = 'starred-v2';
@@ -49,7 +57,7 @@
   const saveStars = () => { try { localStorage.setItem(KEY, JSON.stringify(starred)); } catch (e) { /* keep for this page only */ } };
 
   const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>';
-  const itemHTML = (i) => '<div class="item"><a href="' + esc(href(i.u)) + '"' + (isHere(i.u) ? ' aria-current="page"' : '') + '>' + esc(i.t) +
+  const itemHTML = (i) => '<div class="item"><a href="' + esc(href(i.u)) + '"' + (isHere(i.u) ? ' aria-current="page"' : '') + '>' + esc(i.t) + (i.best ? ' <em title="Best match">Best</em>' : '') +
     '</a><button type="button" data-star="' + esc(i.u) + '" aria-pressed="' + starred.includes(i.u) + '" aria-label="Star ' + esc(i.t) + '">' + STAR + '</button></div>';
   const starRank = (u) => { const n = S.starred.indexOf(u); return n < 0 ? S.starred.length : n; };
   const starLabel = (i) => (i.u === 'technologies.html' ? { t: 'Technologies', u: i.u } : i.long ? { t: i.long, u: i.u } : i);
@@ -115,7 +123,10 @@
   const techSide = '<h2>Technologies</h2>' + technologies.map(sideLink).join('');
   const archSide = '<h2>Architecture</h2>' + architectures.map(sideLink).join('');
   const careerSide = S.career.map((g) => '<h2>' + esc(g.t) + '</h2>' + g.items.map(sideLink).join('')).join('');
-  side.innerHTML = here.startsWith('architecture') ? archSide + techSide : here.startsWith('technologies') ? techSide + archSide : here.startsWith('career/') ? careerSide : '<h2>Profile</h2>' + [{ t: 'Home', u: 'index.html' }, ...S.profile, { t: 'Contact', u: 'index.html#contact' }].map(sideLink).join('') +
+  // Role pages: the roles of the same section, then the nine sections.
+  const roleGroup = S.roles.find((g) => g.items.some((i) => isHere(i.u))) || null;
+  const roleSide = (roleGroup ? '<h2>' + esc(roleGroup.t) + '</h2>' + roleGroup.items.map(sideLink).join('') : '') + '<h2>Interview roles</h2>' + [{ t: 'All roles', u: 'interview.html' }, ...S.roles.map((g) => ({ t: g.t, u: 'interview.html#' + g.id }))].map(sideLink).join('') + '<h2>Practice</h2>' + prepGroups[prepGroups.length - 1].items.slice(1).map(sideLink).join('');
+  side.innerHTML = here.startsWith('interview') ? roleSide : here.startsWith('architecture') ? archSide + techSide : here.startsWith('technologies') ? techSide + archSide : here.startsWith('career/') ? careerSide : '<h2>Profile</h2>' + [{ t: 'Home', u: 'index.html' }, ...S.profile, { t: 'Contact', u: 'index.html#contact' }].map(sideLink).join('') +
     '<h2>Articles</h2>' + [{ t: 'All articles', u: 'articles.html' }, ...articles].map(sideLink).join('') + archSide + techSide;
 
   // ---- Right Topics panel ----
@@ -193,6 +204,8 @@
     ...[...S.profile, ...S.expertise, { t: 'Contact', u: 'index.html#contact' }].map((i) => ({ t: i.t, d: 'Profile', u: i.u })),
     ...S.career.flatMap((g) => g.items.flatMap((i) => [{ t: i.t, d: g.t + ' · ' + i.d, u: i.u },
       ...i.sections.map((x) => ({ t: x.t, d: i.t, u: i.u + '#' + x.id }))])),
+    ...everything.filter((i) => i.u.startsWith('interview/')).map((i) => ({ t: i.t, d: 'Interview · ' + i.d, u: i.u })),
+    { t: 'Interview questions by role', d: 'Interview', u: 'interview.html' },
     ...S.technologies.flatMap((g) => [{ t: g.title, d: 'Technologies · ' + g.summary, u: g.u },
       ...g.topics.map((x) => ({ t: x.t, d: 'Technologies · ' + g.title, u: g.u + '#' + x.id }))]),
     ...S.architectures.flatMap((g) => [{ t: g.title, d: 'Architecture · ' + g.summary, u: g.u },

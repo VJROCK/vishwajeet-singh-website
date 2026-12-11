@@ -49,6 +49,14 @@ button{cursor:pointer}
 .wide .item button{width:28px;height:28px}
 .clouds .cols{columns:auto;display:grid;grid-template-columns:.7fr 1fr 1fr 1fr;gap:12px}
 .clouds section{margin:0!important}
+/* Interview roles */
+.item em,.role em{display:inline-block;padding:1px 7px;border-radius:20px;background:#E4F4EA;color:#17603A;font-size:11.5px;font-style:normal;font-weight:600;white-space:nowrap}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.role{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.role:hover{border-color:var(--accent);background:var(--accent-soft)}
+.role b{font-size:15px;line-height:1.35}
+.role small{font-size:13.5px;line-height:1.45;color:var(--muted)}
+.role .n{margin-top:auto;padding-top:4px;font-weight:600;color:var(--accent-dark)}
 .burger,.only-small{display:none}
 
 /* ---------- Three-column shell ---------- */
@@ -101,6 +109,8 @@ h1{margin:0 0 12px;font-size:32px;line-height:1.2;letter-spacing:-.02em;text-wra
 .card h2 a{color:inherit;text-decoration:none}
 .card h2 a:hover{color:var(--accent-dark);text-decoration:underline}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
+pre{margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#F7F8FC;overflow-x:auto;font-size:13.5px;line-height:1.55}
+pre code{padding:0!important;background:none!important;overflow-wrap:normal!important}
 code{padding:1px 5px;border-radius:5px;background:#ECEEF6;font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
 
 /* 1-liner callout */
@@ -251,7 +261,11 @@ dialog::backdrop{background:rgba(22,24,40,.45)}
 .footer{max-width:1480px;margin:0 auto;padding:8px 20px 28px;font-size:14px;color:var(--muted)}
 
 /* Contact is also in the Profile menu, so its button gives way first */
-@media (min-width:1263px) and (max-width:1420px){.topbar .ext:not(.outline){display:none}}
+@media (min-width:1263px) and (max-width:1500px){
+  .topbar .ext:not(.outline),.topbar .kbd,.topbar .ext .badge{display:none}
+  .topbar .menus{gap:5px}
+  .topbar .pill{padding:0 9px;gap:5px;font-size:13.5px}
+}
 /* ---------- Medium: menus fold into one Menu button, left list moves into it ---------- */
 @media (max-width:1180px){
   .shell{grid-template-columns:minmax(0,1fr) 240px}

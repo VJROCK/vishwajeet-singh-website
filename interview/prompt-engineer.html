@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Designs, tests and maintains prompts so that models give reliable results.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#ai-and-machine-learning">AI &amp; Machine Learning</a><span>11 questions</span></div>
+<h1>Prompt Engineer</h1>
+<p class="lede">Designs, tests and maintains prompts so that models give reliable results.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-prompt-engineer-how-do-you-structure-a-prompt" aria-label="Mark as ready: How do you structure a prompt?"><details open><summary>How do you structure a prompt?</summary><div class="a"><p>The goal and the role, the context, the rules, the input in marked sections, examples, and the output format. I say what to do more than what to avoid, and I explain the reason for unusual rules. I remove every sentence that does not change the result.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-prompt-engineer-how-do-you-improve-a-prompt-in-a-systematic-way" aria-label="Mark as ready: How do you improve a prompt in a systematic way?"><details open><summary>How do you improve a prompt in a systematic way?</summary><div class="a"><p>I collect cases, run the prompt and group the errors. I change one thing at a time and compare on the full set, because a fix for one case can break others. The version and the result are saved together.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-prompt-engineer-what-do-you-do-when-the-model-ignores-an-instructi" aria-label="Mark as ready: What do you do when the model ignores an instruction?"><details open><summary>What do you do when the model ignores an instruction?</summary><div class="a"><p>I check for conflicts between rules, move the instruction to a clear place, make it specific and add an example. If it must never fail, I do not depend on the prompt. I enforce it in code or with a fixed output schema.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-prompt-engineer-how-do-you-move-a-prompt-to-another-model" aria-label="Mark as ready: How do you move a prompt to another model?"><details open><summary>How do you move a prompt to another model?</summary><div class="a"><p>I run the test set on the new model first without changes. Then I read its prompting guide and simplify, because old workarounds can hurt on newer models. I compare quality, length, cost and delay before I switch.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-prompt-engineer-how-do-you-protect-a-prompt-against-injection" aria-label="Mark as ready: How do you protect a prompt against injection?"><details open><summary>How do you protect a prompt against injection?</summary><div class="a"><p>I separate instructions from user text and say that the text is data. I keep secrets out of the prompt, since users may get it out. The real protection is outside: limited tools, checks on output and approval for risky actions.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-prompt-engineer-will-prompt-engineering-still-be-a-job" aria-label="Mark as ready: Will prompt engineering still be a job?"><details open><summary>Will prompt engineering still be a job?</summary><div class="a"><p>The title may change, but the skill stays: describe a task clearly, define what is good, and test it. The work moves from clever wording to context, tools and evaluation. I show this with test sets that I built and not with a list of tricks.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most AI roles">
+<h2>Questions for most AI roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-ai-which-ai-project-are-you-most-proud-of" aria-label="Mark as ready: Which AI project are you most proud of?"><details open><summary>Which AI project are you most proud of?</summary><div class="a"><p>Choose one with a result you can measure. Explain the user, your part, the hardest choice and what changed because of it. Add one thing that did not work, because it shows real experience.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ai-how-do-you-keep-your-knowledge-current" aria-label="Mark as ready: How do you keep your knowledge current?"><details open><summary>How do you keep your knowledge current?</summary><div class="a"><p>I follow a few good sources, read the documentation of the tools I use, and test one new idea a month on my own test set. I judge a new model by my cases and not by the announcement.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ai-what-is-the-difference-between-ai-machine-learning" aria-label="Mark as ready: What is the difference between AI, machine learning and deep learning?"><details open><summary>What is the difference between AI, machine learning and deep learning?</summary><div class="a"><p>AI is the wide field. Machine learning is the part where systems learn patterns from data. Deep learning uses neural networks with many layers, and language models belong to it. Many business problems need only simple machine learning.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ai-how-do-you-decide-not-to-use-ai" aria-label="Mark as ready: How do you decide not to use AI?"><details open><summary>How do you decide not to use AI?</summary><div class="a"><p>When a rule is clear, when the result must be exact every time, when there is no data or no way to check the result, or when a mistake is too serious. A simple solution that people trust is a good answer.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ai-how-do-you-find-bias-in-a-model" aria-label="Mark as ready: How do you find bias in a model?"><details open><summary>How do you find bias in a model?</summary><div class="a"><p>I compare error rates for different groups, check whether the training data represents the users, and look for fields that stand in for protected attributes. Then I fix data, threshold or use, document the rest and repeat the check after release.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Clear instructions</li><li>test sets</li><li>output formats</li><li>safety</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/ai.html">AI engineering</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/ai-engineer.html">AI Engineer: 90 questions</a><a class="small" href="../career/ai-system-design.html">AI System Design</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in AI &amp; Machine Learning</h2>
+<div class="tags"><a class="small" href="../career/ai-engineer.html">AI Engineer</a><a class="small" href="../interview/machine-learning-engineer.html">Machine Learning Engineer</a><a class="small" href="../interview/generative-ai-engineer.html">Generative AI Engineer</a><a class="small" href="../interview/llm-engineer.html">LLM Engineer</a><a class="small" href="../interview/ai-solutions-architect.html">AI Solutions Architect</a><a class="small" href="../interview/ai-product-manager.html">AI Product Manager</a><a class="small" href="../interview/ai-consultant.html">AI Consultant</a><a class="small" href="../interview/mlops-engineer.html">MLOps Engineer</a><a class="small" href="../interview/ai-research-scientist.html">AI Research Scientist</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../career/ai-engineer.html">AI Engineer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

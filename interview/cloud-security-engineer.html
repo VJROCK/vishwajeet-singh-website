@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Security Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Secures cloud accounts, workloads and pipelines, mostly through code and automation.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#cybersecurity">Cybersecurity</a><span>11 questions</span></div>
+<h1>Cloud Security Engineer</h1>
+<p class="lede">Secures cloud accounts, workloads and pipelines, mostly through code and automation.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-cloud-security-engineer-what-are-the-most-common-cloud-security-mistakes" aria-label="Mark as ready: What are the most common cloud security mistakes?"><details open><summary>What are the most common cloud security mistakes?</summary><div class="a"><p>Too many rights, public storage, permanent keys, open management ports, missing logs and secrets in code. I prevent them with policies that stop the setting, not only with a report, and scan for what is already there.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-cloud-security-engineer-how-do-you-reduce-rights-that-are-too-broad" aria-label="Mark as ready: How do you reduce rights that are too broad?"><details open><summary>How do you reduce rights that are too broad?</summary><div class="a"><p>I look at what was really used in the last months with the provider's access tools. I create a smaller role, test it in a non-production account and then replace the old one. For rare tasks people get higher rights for a limited time.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-cloud-security-engineer-an-access-key-was-published-on-github-what-do-you-" aria-label="Mark as ready: An access key was published on GitHub. What do you do?"><details open><summary>An access key was published on GitHub. What do you do?</summary><div class="a"><p>Disable the key at once, then check the logs for everything it did: new users, machines, data access. I remove what the attacker created and replace related secrets. Deleting the commit is not enough. Afterward I replace keys with short-lived roles and add secret scanning.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-cloud-security-engineer-what-is-cspm-and-what-is-cnapp" aria-label="Mark as ready: What is CSPM, and what is CNAPP?"><details open><summary>What is CSPM, and what is CNAPP?</summary><div class="a"><p>CSPM checks cloud settings against rules and shows wrong ones. CNAPP is a wider platform that joins this with workload protection, identity rights and code scanning. The value comes from ranking: a public machine with a serious hole and admin rights is first.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-cloud-security-engineer-how-do-you-secure-containers" aria-label="Mark as ready: How do you secure containers?"><details open><summary>How do you secure containers?</summary><div class="a"><p>Small trusted images, scans in the pipeline and registry, signed images, no root user, limited rights and network policies. At run time I watch for unusual processes. Nodes and cluster are updated, and access to the cluster API is private.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-cloud-security-engineer-how-do-you-build-security-into-a-pipeline-without-" aria-label="Mark as ready: How do you build security into a pipeline without slowing teams?"><details open><summary>How do you build security into a pipeline without slowing teams?</summary><div class="a"><p>Fast checks run on every pull request: secrets, dependencies, infrastructure code. Only serious and clear findings stop a merge. Others become tickets. I give the developer the fix and not only the finding.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most cybersecurity roles">
+<h2>Questions for most cybersecurity roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-sec-what-is-the-difference-between-a-threat-a-vulnerab" aria-label="Mark as ready: What is the difference between a threat, a vulnerability and a risk?"><details open><summary>What is the difference between a threat, a vulnerability and a risk?</summary><div class="a"><p>A vulnerability is a weakness. A threat is something that can use it. Risk joins both with the effect on the business. An old server without network access has a weakness, but the risk may be small.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-what-is-defense-in-depth" aria-label="Mark as ready: What is defense in depth?"><details open><summary>What is defense in depth?</summary><div class="a"><p>Several layers protect the same thing, so one failure is not enough: training, email filter, multi-factor, endpoint protection, separate networks and backups. I also plan to detect and recover, not only to prevent.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-what-happens-during-a-tls-connection" aria-label="Mark as ready: What happens during a TLS connection?"><details open><summary>What happens during a TLS connection?</summary><div class="a"><p>The client and the server agree on a version and method, the server shows its certificate, and both create shared keys. After that the traffic is encrypted with a fast symmetric key. TLS 1.3 needs fewer steps and removed weak methods.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-how-do-you-stay-up-to-date-in-security" aria-label="Mark as ready: How do you stay up to date in security?"><details open><summary>How do you stay up to date in security?</summary><div class="a"><p>I follow vendor and government warnings, such as the CISA list of known exploited vulnerabilities, read reports of real incidents and practice in a lab. For each serious news item I ask: do we have this, and would we see it?</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-sec-how-do-you-explain-a-security-risk-to-a-person-wit" aria-label="Mark as ready: How do you explain a security risk to a person without technical knowledge?"><details open><summary>How do you explain a security risk to a person without technical knowledge?</summary><div class="a"><p>I tell a short story: what could happen, to whom, and what it would cost. I compare with something from daily life and give one clear next step. I avoid fear and abbreviations.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Cloud IAM</li><li>posture management</li><li>container security</li><li>detection</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/identity-security.html">Identity and security</a><a class="small" href="../technologies/aws.html">Amazon Web Services (AWS)</a><a class="small" href="../technologies/azure.html">Microsoft Azure</a><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/interview-questions.html">Interview Questions</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Cybersecurity</h2>
+<div class="tags"><a class="small" href="../interview/cybersecurity-engineer.html">Cybersecurity Engineer</a><a class="small" href="../interview/security-architect.html">Security Architect</a><a class="small" href="../interview/soc-analyst.html">SOC Analyst</a><a class="small" href="../interview/information-security-analyst.html">Information Security Analyst</a><a class="small" href="../interview/iam-engineer.html">IAM Engineer</a><a class="small" href="../interview/security-consultant.html">Security Consultant</a><a class="small" href="../interview/grc-analyst.html">GRC Analyst</a><a class="small" href="../interview/penetration-tester.html">Penetration Tester</a><a class="small" href="../interview/ciso.html">CISO (Leadership)</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/iam-engineer.html">IAM Engineer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

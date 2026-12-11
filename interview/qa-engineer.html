@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Finds problems early and helps the team deliver software that users can trust.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#qa-and-testing">QA &amp; Testing</a><span>11 questions</span></div>
+<h1>QA Engineer</h1>
+<p class="lede">Finds problems early and helps the team deliver software that users can trust.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-qa-engineer-how-do-you-test-a-login-page" aria-label="Mark as ready: How do you test a login page?"><details open><summary>How do you test a login page?</summary><div class="a"><p>Valid and wrong data, empty fields, locked account, password reset, multi-factor, time-out and several devices. Then security, such as messages that do not reveal if a user exists, accessibility, languages and slow networks. I start with what is most important for users.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-qa-engineer-how-do-you-write-test-cases-from-a-requirement" aria-label="Mark as ready: How do you write test cases from a requirement?"><details open><summary>How do you write test cases from a requirement?</summary><div class="a"><p>I look for rules, limits and what is not said. I use equivalence classes and boundary values: for ages 18 to 65, I test 17, 18, 65 and 66. I discuss open questions before development, because that is the cheapest moment.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-qa-engineer-what-is-in-a-good-bug-report" aria-label="Mark as ready: What is in a good bug report?"><details open><summary>What is in a good bug report?</summary><div class="a"><p>A clear title, steps, expected and actual result, environment, data, and a picture or log. I add how often it happens and the effect on users. One report describes one problem. The developer should be able to repeat it without asking.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-qa-engineer-severity-or-priority" aria-label="Mark as ready: Severity or priority?"><details open><summary>Severity or priority?</summary><div class="a"><p>Severity is how bad the effect is. Priority is how soon we fix it. A wrong company name on the home page has low severity and high priority. I propose both, and the product owner decides the priority.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-qa-engineer-what-is-exploratory-testing" aria-label="Mark as ready: What is exploratory testing?"><details open><summary>What is exploratory testing?</summary><div class="a"><p>I learn, design and test at the same time, with a goal and a time limit, for example "45 minutes on payments with a bad network". I take notes. It finds what written cases do not expect.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-qa-engineer-a-developer-says-it-works-on-my-machine-what-do-yo" aria-label="Mark as ready: A developer says &quot;it works on my machine&quot;. What do you do?"><details open><summary>A developer says "it works on my machine". What do you do?</summary><div class="a"><p>I show the steps and compare version, data, browser and settings. We look at it together. If I cannot repeat it, I collect logs and keep watching it. I talk about facts and not about fault.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most QA and testing roles">
+<h2>Questions for most QA and testing roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-qa-what-is-the-test-pyramid" aria-label="Mark as ready: What is the test pyramid?"><details open><summary>What is the test pyramid?</summary><div class="a"><p>Many quick unit tests at the base, fewer integration and API tests in the middle, and a small number of end-to-end tests on top. Higher tests are slower and break more easily. The exact shape depends on the product.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-what-is-the-difference-between-smoke-sanity-and-re" aria-label="Mark as ready: What is the difference between smoke, sanity and regression tests?"><details open><summary>What is the difference between smoke, sanity and regression tests?</summary><div class="a"><p>Smoke tests check that the build basically works. Sanity tests look quickly at a changed area. Regression tests check that existing functions still work. The first runs on each build, and the last is mostly automated.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-how-do-you-test-an-api" aria-label="Mark as ready: How do you test an API?"><details open><summary>How do you test an API?</summary><div class="a"><p>I check status, body and schema, then wrong input, missing rights, limits, repeated calls and response time. I also confirm the effect in the database or next system. Postman is good for exploring, and code in the pipeline for repeating.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-when-do-you-stop-testing" aria-label="Mark as ready: When do you stop testing?"><details open><summary>When do you stop testing?</summary><div class="a"><p>When the agreed criteria are met and the remaining risk is acceptable for the business. New defects become rare and small, and the main risks are covered. Time alone is also a limit, and then I say what is open.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-tell-me-about-the-best-bug-you-found" aria-label="Mark as ready: Tell me about the best bug you found."><details open><summary>Tell me about the best bug you found.</summary><div class="a"><p>Choose one with a real effect. Explain what made you suspicious, how you narrowed it down and what it would have cost. Finish with what the team changed afterward.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Test design</li><li>exploratory testing</li><li>defect reports</li><li>agile work</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/backend.html">Backend engineering</a><a class="small" href="../technologies/frontend.html">Frontend engineering</a><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/dsa-problems.html">DSA Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in QA &amp; Testing</h2>
+<div class="tags"><a class="small" href="../interview/automation-test-engineer.html">Automation Test Engineer</a><a class="small" href="../interview/sdet.html">SDET</a><a class="small" href="../interview/performance-test-engineer.html">Performance Test Engineer</a><a class="small" href="../interview/quality-engineering-lead.html">Quality Engineering Lead</a><a class="small" href="../interview/test-architect.html">Test Architect</a><a class="small" href="../interview/qa-manager.html">QA Manager</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/automation-test-engineer.html">Automation Test Engineer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Connects development and operations with automation, so that changes reach users quickly and safely.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#devops-and-site-reliability">DevOps &amp; Site Reliability</a><span>11 questions</span></div>
+<h1>DevOps Engineer</h1>
+<p class="lede">Connects development and operations with automation, so that changes reach users quickly and safely.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-devops-engineer-what-does-devops-mean-to-you" aria-label="Mark as ready: What does DevOps mean to you?"><details open><summary>What does DevOps mean to you?</summary><div class="a"><p>A way of working where one team builds and runs its software, with small changes, automation and shared responsibility. Tools help, but the main change is fast feedback and learning without blame.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-devops-engineer-what-are-the-dora-metrics" aria-label="Mark as ready: What are the DORA metrics?"><details open><summary>What are the DORA metrics?</summary><div class="a"><p>Deployment frequency, lead time for changes, change failure rate and time to restore service. They show speed and stability together. I use them to see the trend of a team and not to compare teams.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-devops-engineer-blue-green-canary-or-rolling-deployment" aria-label="Mark as ready: Blue-green, canary or rolling deployment?"><details open><summary>Blue-green, canary or rolling deployment?</summary><div class="a"><p>Rolling replaces instances step by step and needs little extra capacity. Blue-green keeps two environments and switches, so going back is quick. Canary sends a small share of traffic first and compares. I choose by risk and by how well we can measure.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-devops-engineer-how-do-you-change-a-database-without-downtime" aria-label="Mark as ready: How do you change a database without downtime?"><details open><summary>How do you change a database without downtime?</summary><div class="a"><p>In small steps: add the new column, write to both, copy old data, read from the new one, and remove the old one later. Each step works with the old and the new version of the application, so I can go back.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-devops-engineer-how-do-you-manage-secrets-in-pipelines" aria-label="Mark as ready: How do you manage secrets in pipelines?"><details open><summary>How do you manage secrets in pipelines?</summary><div class="a"><p>The pipeline gets short-lived access through OpenID Connect and not a stored key. Other secrets come from a vault at run time and are hidden in logs. I scan the repository and change a secret at once if it appears there.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-devops-engineer-how-do-you-bring-devops-to-a-team-that-works-by-ha" aria-label="Mark as ready: How do you bring DevOps to a team that works by hand?"><details open><summary>How do you bring DevOps to a team that works by hand?</summary><div class="a"><p>I look at the last releases and find the slowest or most dangerous step. I automate that one with the team and show the gain. Then comes the next. A large tool change at the start usually creates resistance.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most DevOps and reliability roles">
+<h2>Questions for most DevOps and reliability roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-ops-what-is-the-difference-between-monitoring-and-obse" aria-label="Mark as ready: What is the difference between monitoring and observability?"><details open><summary>What is the difference between monitoring and observability?</summary><div class="a"><p>Monitoring tells me that a known thing is wrong. Observability lets me ask new questions about why, with logs, metrics and traces that fit together. I need both, and an ID that follows the request through all services.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-how-do-you-find-the-cause-when-everything-looks-fi" aria-label="Mark as ready: How do you find the cause when everything looks fine but users complain?"><details open><summary>How do you find the cause when everything looks fine but users complain?</summary><div class="a"><p>I look from the user's side: region, device, version and time. I follow one real request with traces and check what is not measured, such as DNS, CDN or a third party. Averages can hide it, so I look at the slowest 1%.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-what-is-gitops" aria-label="Mark as ready: What is GitOps?"><details open><summary>What is GitOps?</summary><div class="a"><p>Git holds the wanted state, and a tool such as Argo CD or Flux in the cluster brings reality in line with it. Every change is a reviewed commit, and going back means reverting it. Drift is seen automatically.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-how-do-you-handle-being-on-call" aria-label="Mark as ready: How do you handle being on call?"><details open><summary>How do you handle being on call?</summary><div class="a"><p>Clear rotation, runbooks, alerts that need action and time to recover after a hard night. I hand over open topics. If the same alert wakes us twice, fixing the cause has priority over new work.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-tell-me-about-a-failure-you-caused" aria-label="Mark as ready: Tell me about a failure you caused."><details open><summary>Tell me about a failure you caused.</summary><div class="a"><p>Choose a real one. Say what happened, how you told people at once, how you fixed it and what you changed so that it cannot happen again. Interviewers look for honesty and for a better system afterward.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>CI/CD</li><li>infrastructure as code</li><li>containers</li><li>monitoring</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a><a class="small" href="../technologies/observability.html">Observability and reliability</a><a class="small" href="../technologies/linux.html">Linux and systems troubleshooting</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in DevOps &amp; Site Reliability</h2>
+<div class="tags"><a class="small" href="../interview/site-reliability-engineer.html">Site Reliability Engineer (SRE)</a><a class="small" href="../interview/kubernetes-engineer.html">Kubernetes Engineer</a><a class="small" href="../interview/ci-cd-engineer.html">CI/CD Engineer</a><a class="small" href="../interview/release-manager.html">Release Manager</a><a class="small" href="../interview/automation-engineer.html">Automation Engineer</a><a class="small" href="../interview/infrastructure-as-code-engineer.html">Infrastructure as Code Engineer</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/site-reliability-engineer.html">Site Reliability Engineer (SRE)</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Scientist interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Uses statistics and machine learning to explain and predict, and helps people decide.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#data-and-analytics">Data &amp; Analytics</a><span>11 questions</span></div>
+<h1>Data Scientist</h1>
+<p class="lede">Uses statistics and machine learning to explain and predict, and helps people decide.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-data-scientist-what-is-a-p-value-in-simple-words" aria-label="Mark as ready: What is a p-value in simple words?"><details open><summary>What is a p-value in simple words?</summary><div class="a"><p>It is the chance of seeing a result at least this extreme if there were no real effect. A small value means that the data fits badly with "no effect". It does not give the chance that my idea is true, and it does not say if the effect is large enough to matter.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-data-scientist-how-do-you-design-an-a-b-test" aria-label="Mark as ready: How do you design an A/B test?"><details open><summary>How do you design an A/B test?</summary><div class="a"><p>I define one main measure, the smallest effect that matters, and calculate the number of users. Users are assigned at random, and I run full weeks. I check that the groups are equal in size and do not stop early because the result looks good.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-data-scientist-explain-bias-and-variance" aria-label="Mark as ready: Explain bias and variance."><details open><summary>Explain bias and variance.</summary><div class="a"><p>High bias means the model is too simple and misses the pattern. High variance means it reacts to noise in the training data. More features or a flexible model reduce bias. More data, regularization or averaging many models reduce variance.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-data-scientist-random-forest-or-gradient-boosting" aria-label="Mark as ready: Random forest or gradient boosting?"><details open><summary>Random forest or gradient boosting?</summary><div class="a"><p>A random forest builds independent trees and averages them, so it is robust and easy to use. Gradient boosting builds trees one after another to fix errors. It is often more accurate on tables but needs more tuning. I start with a linear baseline before both.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-data-scientist-how-do-you-find-out-if-something-is-a-cause-and-no" aria-label="Mark as ready: How do you find out if something is a cause and not only a correlation?"><details open><summary>How do you find out if something is a cause and not only a correlation?</summary><div class="a"><p>The best way is a random experiment. If that is not possible, I look for natural experiments, compare similar groups or use differences over time, and list what else could explain it. I state the assumptions, because the method depends on them.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-data-scientist-how-do-you-explain-a-model-to-a-business-person" aria-label="Mark as ready: How do you explain a model to a business person?"><details open><summary>How do you explain a model to a business person?</summary><div class="a"><p>I show which factors matter most, one or two real cases, and how often it is wrong. SHAP values help for single predictions. I make clear that a factor can be useful for the prediction without being the cause.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most data roles">
+<h2>Questions for most data roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-check-that-a-number-is-right" aria-label="Mark as ready: How do you check that a number is right?"><details open><summary>How do you check that a number is right?</summary><div class="a"><p>I compare it with a second source, test a small example by hand, look at totals and check for missing or duplicate rows. I ask someone who knows the business if it looks plausible. I do this before I share it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-find-duplicate-rows-in-sql" aria-label="Mark as ready: How do you find duplicate rows in SQL?"><details open><summary>How do you find duplicate rows in SQL?</summary><div class="a"><p>I group by the columns that should be unique and use <code>HAVING COUNT(*) &gt; 1</code>. To keep only one row, I use <code>ROW_NUMBER()</code> over those columns, ordered by date, and keep number 1. Then I look for the reason the duplicates appear.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-what-do-you-do-with-missing-values" aria-label="Mark as ready: What do you do with missing values?"><details open><summary>What do you do with missing values?</summary><div class="a"><p>First I ask why they are missing, because the reason matters. Then I leave them, remove the rows, fill in a value or mark them as unknown. I write down the choice, since it can change the result.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-what-is-the-difference-between-oltp-and-olap" aria-label="Mark as ready: What is the difference between OLTP and OLAP?"><details open><summary>What is the difference between OLTP and OLAP?</summary><div class="a"><p>OLTP systems handle many small changes, such as orders, and use normalized tables. OLAP systems answer questions over a lot of history and use models such as a star schema with columnar storage. I avoid heavy reports on the OLTP database.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-handle-a-request-that-is-not-clear" aria-label="Mark as ready: How do you handle a request that is not clear?"><details open><summary>How do you handle a request that is not clear?</summary><div class="a"><p>I ask which decision it supports and what the person would do with each possible result. I show a quick first version and adjust it. This saves more time than a perfect answer to the wrong question.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Statistics</li><li>experiments</li><li>modeling</li><li>communication</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/ai.html">AI engineering</a><a class="small" href="../technologies/data.html">Databases</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/interview-questions.html">Interview Questions</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Data &amp; Analytics</h2>
+<div class="tags"><a class="small" href="../interview/data-analyst.html">Data Analyst</a><a class="small" href="../interview/business-analyst.html">Business Analyst</a><a class="small" href="../interview/data-engineer.html">Data Engineer</a><a class="small" href="../interview/analytics-engineer.html">Analytics Engineer</a><a class="small" href="../interview/bi-developer.html">BI Developer</a><a class="small" href="../interview/power-bi-developer.html">Power BI Developer</a><a class="small" href="../interview/tableau-developer.html">Tableau Developer</a><a class="small" href="../interview/data-architect.html">Data Architect</a><a class="small" href="../interview/director-of-analytics.html">Director of Analytics</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/bi-developer.html">BI Developer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

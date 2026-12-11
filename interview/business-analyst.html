@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Analyst interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Finds out what the business really needs and turns it into clear requirements.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#data-and-analytics">Data &amp; Analytics</a><span>11 questions</span></div>
+<h1>Business Analyst</h1>
+<p class="lede">Finds out what the business really needs and turns it into clear requirements.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-business-analyst-how-do-you-collect-requirements" aria-label="Mark as ready: How do you collect requirements?"><details open><summary>How do you collect requirements?</summary><div class="a"><p>Interviews, watching people at work, reading existing documents and workshops. I ask for examples and exceptions, because these show the real rules. Then I write it down, show it back and let the users correct it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-business-analyst-what-is-the-difference-between-functional-and-non-" aria-label="Mark as ready: What is the difference between functional and non-functional requirements?"><details open><summary>What is the difference between functional and non-functional requirements?</summary><div class="a"><p>Functional requirements say what the system does, such as "create an invoice". Non-functional ones say how well: speed, security, availability, ease of use. I ask for the second group directly, because people seldom mention it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-business-analyst-how-do-you-write-a-good-user-story-with-acceptance" aria-label="Mark as ready: How do you write a good user story with acceptance criteria?"><details open><summary>How do you write a good user story with acceptance criteria?</summary><div class="a"><p>Who, what and why in one sentence, small enough for one sprint. The criteria use clear examples: given a situation, when something happens, then this is the result. I include errors and limits, so that testers can work with it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-business-analyst-two-stakeholders-want-opposite-things-what-do-you-" aria-label="Mark as ready: Two stakeholders want opposite things. What do you do?"><details open><summary>Two stakeholders want opposite things. What do you do?</summary><div class="a"><p>I find the goal behind each wish, because the goals often fit together. I show both options with their effect on cost, time and users. If it stays open, I bring it to the person who owns the decision, with my recommendation.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-business-analyst-how-do-you-map-a-process" aria-label="Mark as ready: How do you map a process?"><details open><summary>How do you map a process?</summary><div class="a"><p>I define start and end, then list steps, people, systems and decisions as they happen today. I measure waiting time and errors. The people who do the work check the map. After that we mark steps that can be removed, joined or automated.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-business-analyst-how-do-you-handle-a-new-requirement-late-in-the-pr" aria-label="Mark as ready: How do you handle a new requirement late in the project?"><details open><summary>How do you handle a new requirement late in the project?</summary><div class="a"><p>I describe what it brings and what it costs in time, money and risk. The product owner decides whether it replaces something, waits or changes the date. I record the decision. A late change is normal, and a hidden one is the problem.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most data roles">
+<h2>Questions for most data roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-check-that-a-number-is-right" aria-label="Mark as ready: How do you check that a number is right?"><details open><summary>How do you check that a number is right?</summary><div class="a"><p>I compare it with a second source, test a small example by hand, look at totals and check for missing or duplicate rows. I ask someone who knows the business if it looks plausible. I do this before I share it.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-find-duplicate-rows-in-sql" aria-label="Mark as ready: How do you find duplicate rows in SQL?"><details open><summary>How do you find duplicate rows in SQL?</summary><div class="a"><p>I group by the columns that should be unique and use <code>HAVING COUNT(*) &gt; 1</code>. To keep only one row, I use <code>ROW_NUMBER()</code> over those columns, ordered by date, and keep number 1. Then I look for the reason the duplicates appear.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-what-do-you-do-with-missing-values" aria-label="Mark as ready: What do you do with missing values?"><details open><summary>What do you do with missing values?</summary><div class="a"><p>First I ask why they are missing, because the reason matters. Then I leave them, remove the rows, fill in a value or mark them as unknown. I write down the choice, since it can change the result.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-what-is-the-difference-between-oltp-and-olap" aria-label="Mark as ready: What is the difference between OLTP and OLAP?"><details open><summary>What is the difference between OLTP and OLAP?</summary><div class="a"><p>OLTP systems handle many small changes, such as orders, and use normalized tables. OLAP systems answer questions over a lot of history and use models such as a star schema with columnar storage. I avoid heavy reports on the OLTP database.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-data-how-do-you-handle-a-request-that-is-not-clear" aria-label="Mark as ready: How do you handle a request that is not clear?"><details open><summary>How do you handle a request that is not clear?</summary><div class="a"><p>I ask which decision it supports and what the person would do with each possible result. I show a quick first version and adjust it. This saves more time than a perfect answer to the wrong question.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Requirements</li><li>process analysis</li><li>stakeholders</li><li>acceptance</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/enterprise-architecture.html">Architecture and enterprise technologies</a><a class="small" href="../technologies/data.html">Databases</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/interview-questions.html">Interview Questions</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Data &amp; Analytics</h2>
+<div class="tags"><a class="small" href="../interview/data-analyst.html">Data Analyst</a><a class="small" href="../interview/data-engineer.html">Data Engineer</a><a class="small" href="../interview/analytics-engineer.html">Analytics Engineer</a><a class="small" href="../interview/data-scientist.html">Data Scientist</a><a class="small" href="../interview/bi-developer.html">BI Developer</a><a class="small" href="../interview/power-bi-developer.html">Power BI Developer</a><a class="small" href="../interview/tableau-developer.html">Tableau Developer</a><a class="small" href="../interview/data-architect.html">Data Architect</a><a class="small" href="../interview/director-of-analytics.html">Director of Analytics</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/data-engineer.html">Data Engineer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

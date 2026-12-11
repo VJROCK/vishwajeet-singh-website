@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Manager interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Plans and coordinates releases so that changes go live in a controlled way.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#devops-and-site-reliability">DevOps &amp; Site Reliability</a><span>11 questions</span></div>
+<h1>Release Manager</h1>
+<p class="lede">Plans and coordinates releases so that changes go live in a controlled way.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-release-manager-what-is-in-your-release-plan" aria-label="Mark as ready: What is in your release plan?"><details open><summary>What is in your release plan?</summary><div class="a"><p>Content, owners, dates, dependencies, test results, risks, steps with times, the way back and the messages to users. Each step has one responsible person. I keep it short enough to use during the night of the release.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-release-manager-how-do-you-run-a-go-no-go-meeting" aria-label="Mark as ready: How do you run a go/no-go meeting?"><details open><summary>How do you run a go/no-go meeting?</summary><div class="a"><p>The criteria are agreed before: open defects, test results, monitoring, support and rollback. Each area answers with facts. An unclear point has an owner and a time. I make sure that "no" is an acceptable answer.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-release-manager-a-serious-bug-appears-one-hour-after-the-release-w" aria-label="Mark as ready: A serious bug appears one hour after the release. What do you do?"><details open><summary>A serious bug appears one hour after the release. What do you do?</summary><div class="a"><p>I collect the effect and number of users with the team. If the rollback is safe and the fix is not quick and clear, we go back. I inform support and leaders, and we decide once with the known facts. The review comes later.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-release-manager-how-do-you-coordinate-many-teams-in-one-release" aria-label="Mark as ready: How do you coordinate many teams in one release?"><details open><summary>How do you coordinate many teams in one release?</summary><div class="a"><p>A calendar with dependencies, a fixed date for content, one place for status, and short regular meetings. My goal is to separate the systems over time, so that teams can release without waiting for each other.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-release-manager-how-do-you-handle-an-urgent-fix" aria-label="Mark as ready: How do you handle an urgent fix?"><details open><summary>How do you handle an urgent fix?</summary><div class="a"><p>A short process with the needed minimum: review by a second person, focused tests, approval and monitoring. It takes the same pipeline. Afterward the change goes back into the main branch, and we document why it was urgent.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-release-manager-which-numbers-show-that-releases-get-better" aria-label="Mark as ready: Which numbers show that releases get better?"><details open><summary>Which numbers show that releases get better?</summary><div class="a"><p>More frequent and smaller releases, fewer failed changes, shorter recovery, less manual work and fewer urgent fixes. I show the trend and one improvement each month.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most DevOps and reliability roles">
+<h2>Questions for most DevOps and reliability roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-ops-what-is-the-difference-between-monitoring-and-obse" aria-label="Mark as ready: What is the difference between monitoring and observability?"><details open><summary>What is the difference between monitoring and observability?</summary><div class="a"><p>Monitoring tells me that a known thing is wrong. Observability lets me ask new questions about why, with logs, metrics and traces that fit together. I need both, and an ID that follows the request through all services.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-how-do-you-find-the-cause-when-everything-looks-fi" aria-label="Mark as ready: How do you find the cause when everything looks fine but users complain?"><details open><summary>How do you find the cause when everything looks fine but users complain?</summary><div class="a"><p>I look from the user's side: region, device, version and time. I follow one real request with traces and check what is not measured, such as DNS, CDN or a third party. Averages can hide it, so I look at the slowest 1%.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-what-is-gitops" aria-label="Mark as ready: What is GitOps?"><details open><summary>What is GitOps?</summary><div class="a"><p>Git holds the wanted state, and a tool such as Argo CD or Flux in the cluster brings reality in line with it. Every change is a reviewed commit, and going back means reverting it. Drift is seen automatically.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-how-do-you-handle-being-on-call" aria-label="Mark as ready: How do you handle being on call?"><details open><summary>How do you handle being on call?</summary><div class="a"><p>Clear rotation, runbooks, alerts that need action and time to recover after a hard night. I hand over open topics. If the same alert wakes us twice, fixing the cause has priority over new work.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ops-tell-me-about-a-failure-you-caused" aria-label="Mark as ready: Tell me about a failure you caused."><details open><summary>Tell me about a failure you caused.</summary><div class="a"><p>Choose a real one. Say what happened, how you told people at once, how you fixed it and what you changed so that it cannot happen again. Interviewers look for honesty and for a better system afterward.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Release planning</li><li>risk and go/no-go</li><li>communication</li><li>rollback</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a><a class="small" href="../technologies/observability.html">Observability and reliability</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in DevOps &amp; Site Reliability</h2>
+<div class="tags"><a class="small" href="../interview/devops-engineer.html">DevOps Engineer</a><a class="small" href="../interview/site-reliability-engineer.html">Site Reliability Engineer (SRE)</a><a class="small" href="../interview/kubernetes-engineer.html">Kubernetes Engineer</a><a class="small" href="../interview/ci-cd-engineer.html">CI/CD Engineer</a><a class="small" href="../interview/automation-engineer.html">Automation Engineer</a><a class="small" href="../interview/infrastructure-as-code-engineer.html">Infrastructure as Code Engineer</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/automation-engineer.html">Automation Engineer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

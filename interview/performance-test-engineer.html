@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance Test Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Measures how systems behave under load and helps to remove bottlenecks.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#qa-and-testing">QA &amp; Testing</a><span>11 questions</span></div>
+<h1>Performance Test Engineer</h1>
+<p class="lede">Measures how systems behave under load and helps to remove bottlenecks.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-performance-test-engineer-what-is-the-difference-between-load-stress-spike-a" aria-label="Mark as ready: What is the difference between load, stress, spike and soak tests?"><details open><summary>What is the difference between load, stress, spike and soak tests?</summary><div class="a"><p>Load tests use the expected traffic. Stress tests go beyond it to find the limit. Spike tests raise traffic suddenly. Soak tests run for hours and find memory leaks or full disks. I choose by the question we have.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-performance-test-engineer-how-do-you-create-a-realistic-load-model" aria-label="Mark as ready: How do you create a realistic load model?"><details open><summary>How do you create a realistic load model?</summary><div class="a"><p>I take real numbers: requests per hour, peaks, the mix of actions, data sizes and waiting time of users. Then I add the expected growth. A test with one user and the same data mostly measures the cache.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-performance-test-engineer-why-do-you-look-at-percentiles-and-not-at-the-aver" aria-label="Mark as ready: Why do you look at percentiles and not at the average?"><details open><summary>Why do you look at percentiles and not at the average?</summary><div class="a"><p>The average hides slow requests. The 95th percentile shows that 5% of requests are slower than this value. For pages with many calls, the slow ones matter even more. I report several percentiles with the error rate.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-performance-test-engineer-response-time-grows-under-load-but-cpu-is-low-what" aria-label="Mark as ready: Response time grows under load, but CPU is low. What could it be?"><details open><summary>Response time grows under load, but CPU is low. What could it be?</summary><div class="a"><p>Threads wait for something: database locks, a small connection pool, a slow outside service or disk. I look at traces, pool use and waiting queries. Adding machines may make it worse if the database is the limit.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-performance-test-engineer-which-mistakes-make-a-load-test-useless" aria-label="Mark as ready: Which mistakes make a load test useless?"><details open><summary>Which mistakes make a load test useless?</summary><div class="a"><p>A test machine that is itself overloaded, an environment much smaller than production, no realistic data, missing warm-up and no monitoring on the server. I check these before I trust a number.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-performance-test-engineer-how-do-you-bring-performance-tests-into-the-pipeli" aria-label="Mark as ready: How do you bring performance tests into the pipeline?"><details open><summary>How do you bring performance tests into the pipeline?</summary><div class="a"><p>A short test of key requests on each build with limits for time and errors, and a large test before important releases. I compare with the last runs, because the trend shows small losses early.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most QA and testing roles">
+<h2>Questions for most QA and testing roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-qa-what-is-the-test-pyramid" aria-label="Mark as ready: What is the test pyramid?"><details open><summary>What is the test pyramid?</summary><div class="a"><p>Many quick unit tests at the base, fewer integration and API tests in the middle, and a small number of end-to-end tests on top. Higher tests are slower and break more easily. The exact shape depends on the product.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-what-is-the-difference-between-smoke-sanity-and-re" aria-label="Mark as ready: What is the difference between smoke, sanity and regression tests?"><details open><summary>What is the difference between smoke, sanity and regression tests?</summary><div class="a"><p>Smoke tests check that the build basically works. Sanity tests look quickly at a changed area. Regression tests check that existing functions still work. The first runs on each build, and the last is mostly automated.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-how-do-you-test-an-api" aria-label="Mark as ready: How do you test an API?"><details open><summary>How do you test an API?</summary><div class="a"><p>I check status, body and schema, then wrong input, missing rights, limits, repeated calls and response time. I also confirm the effect in the database or next system. Postman is good for exploring, and code in the pipeline for repeating.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-when-do-you-stop-testing" aria-label="Mark as ready: When do you stop testing?"><details open><summary>When do you stop testing?</summary><div class="a"><p>When the agreed criteria are met and the remaining risk is acceptable for the business. New defects become rare and small, and the main risks are covered. Time alone is also a limit, and then I say what is open.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-tell-me-about-the-best-bug-you-found" aria-label="Mark as ready: Tell me about the best bug you found."><details open><summary>Tell me about the best bug you found.</summary><div class="a"><p>Choose one with a real effect. Explain what made you suspicious, how you narrowed it down and what it would have cost. Finish with what the team changed afterward.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Load models</li><li>JMeter, k6 or Gatling</li><li>analysis</li><li>capacity</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/observability.html">Observability and reliability</a><a class="small" href="../technologies/cs-fundamentals.html">Computer science fundamentals</a><a class="small" href="../technologies/backend.html">Backend engineering</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/dsa-problems.html">DSA Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in QA &amp; Testing</h2>
+<div class="tags"><a class="small" href="../interview/qa-engineer.html">QA Engineer</a><a class="small" href="../interview/automation-test-engineer.html">Automation Test Engineer</a><a class="small" href="../interview/sdet.html">SDET</a><a class="small" href="../interview/quality-engineering-lead.html">Quality Engineering Lead</a><a class="small" href="../interview/test-architect.html">Test Architect</a><a class="small" href="../interview/qa-manager.html">QA Manager</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/quality-engineering-lead.html">Quality Engineering Lead</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

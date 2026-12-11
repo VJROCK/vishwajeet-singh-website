@@ -33,9 +33,9 @@
     });
     const tog = $('[data-toggle]', bar);
     tog.addEventListener('click', () => {
-      const open = tog.textContent.startsWith('Open');
+      const open = !tog.textContent.startsWith('Hide');
       $$('.q details').forEach((d) => { d.open = open; });
-      tog.textContent = open ? 'Close all answers' : 'Open all answers';
+      tog.textContent = open ? 'Hide all answers' : 'Show all answers';
     });
     show();
   }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Builds an internal platform so that teams can create, deploy and run services by themselves.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#cloud-and-infrastructure">Cloud &amp; Infrastructure</a><span>11 questions</span></div>
+<h1>Platform Engineer</h1>
+<p class="lede">Builds an internal platform so that teams can create, deploy and run services by themselves.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-platform-engineer-what-is-platform-engineering" aria-label="Mark as ready: What is platform engineering?"><details open><summary>What is platform engineering?</summary><div class="a"><p>Building an internal product for developers: tools, templates and automation for the common work. Teams get an environment or a pipeline in minutes without a ticket. It reduces the load on their heads, and they stay responsible for their service.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-platform-engineer-what-is-a-golden-path" aria-label="Mark as ready: What is a golden path?"><details open><summary>What is a golden path?</summary><div class="a"><p>A supported, ready way to build and run a service: template, pipeline, monitoring and security already included. Teams may leave it, but then they support their own way. It succeeds when it is the easiest option.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-platform-engineer-how-do-you-start-a-platform" aria-label="Mark as ready: How do you start a platform?"><details open><summary>How do you start a platform?</summary><div class="a"><p>I ask teams what costs them the most time and fix that first, for example creating a new service. I build the smallest useful version with one team and improve it. A large platform without users is the common failure.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-platform-engineer-how-do-you-measure-developer-experience" aria-label="Mark as ready: How do you measure developer experience?"><details open><summary>How do you measure developer experience?</summary><div class="a"><p>With delivery numbers, such as lead time, waiting time for builds and time to the first deployment, and with short surveys. Numbers show where it is slow, and people explain why. I publish the results and the next improvement.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-platform-engineer-how-do-several-teams-share-one-kubernetes-cluster-" aria-label="Mark as ready: How do several teams share one Kubernetes cluster safely?"><details open><summary>How do several teams share one Kubernetes cluster safely?</summary><div class="a"><p>Namespaces with RBAC, resource quotas, network policies and admission rules for images and settings. Very sensitive workloads get their own nodes or cluster. Cost is shown per namespace.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-platform-engineer-how-do-you-change-the-platform-without-breaking-te" aria-label="Mark as ready: How do you change the platform without breaking teams?"><details open><summary>How do you change the platform without breaking teams?</summary><div class="a"><p>I version modules and templates, announce changes, support the old version for a fixed time and offer automatic updates by pull request. New versions go first to my own services and then to a few volunteers.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most cloud and infrastructure roles">
+<h2>Questions for most cloud and infrastructure roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-cloud-what-is-the-shared-responsibility-model" aria-label="Mark as ready: What is the shared responsibility model?"><details open><summary>What is the shared responsibility model?</summary><div class="a"><p>The provider secures the buildings, hardware and base services. The customer secures data, identities, settings and code. The border moves: with virtual machines I patch the system, and with serverless the provider does. Most cloud incidents come from settings on the customer side.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-what-is-the-difference-between-high-availability-a" aria-label="Mark as ready: What is the difference between high availability and disaster recovery?"><details open><summary>What is the difference between high availability and disaster recovery?</summary><div class="a"><p>High availability keeps the service running when one part fails, usually across zones and automatically. Disaster recovery brings it back after a large event, often in another region and with a plan. A system may need both.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-what-do-you-monitor-first" aria-label="Mark as ready: What do you monitor first?"><details open><summary>What do you monitor first?</summary><div class="a"><p>What users feel: availability, errors and response time. Then the resources that limit the system, such as CPU, memory, disk and connections. An alert should need an action, and the rest belongs on a dashboard.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-tell-me-about-an-outage-you-handled" aria-label="Mark as ready: Tell me about an outage you handled."><details open><summary>Tell me about an outage you handled.</summary><div class="a"><p>Give the effect on users, how you found it, the first action and the time to recovery. Then the cause and the lasting fix. Show that you kept people informed. Choose a case where you can explain every step.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-how-do-you-keep-documentation-useful" aria-label="Mark as ready: How do you keep documentation useful?"><details open><summary>How do you keep documentation useful?</summary><div class="a"><p>Short, close to the code and written for someone at 3 AM. I keep a diagram, a list of owners and runbooks for common faults. I update it as part of the change, and I test a runbook with a person who did not write it.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Self-service</li><li>Kubernetes</li><li>developer experience</li><li>golden paths</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a><a class="small" href="../technologies/observability.html">Observability and reliability</a><a class="small" href="../technologies/architecture.html">Architecture and distributed systems</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Cloud &amp; Infrastructure</h2>
+<div class="tags"><a class="small" href="../interview/cloud-engineer.html">Cloud Engineer</a><a class="small" href="../interview/cloud-architect.html">Cloud Architect (Azure/AWS)</a><a class="small" href="../interview/solutions-architect.html">Solutions Architect</a><a class="small" href="../interview/enterprise-architect.html">Enterprise Architect</a><a class="small" href="../interview/aws-engineer.html">AWS Engineer</a><a class="small" href="../interview/azure-engineer.html">Azure Engineer</a><a class="small" href="../interview/gcp-engineer.html">GCP Engineer</a><a class="small" href="../interview/infrastructure-engineer.html">Infrastructure Engineer</a><a class="small" href="../interview/systems-administrator.html">Systems Administrator</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/infrastructure-engineer.html">Infrastructure Engineer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

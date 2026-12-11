@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Engineer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Works close to the language model itself: tuning, inference, evaluation and serving.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#ai-and-machine-learning">AI &amp; Machine Learning</a><span>11 questions</span></div>
+<h1>LLM Engineer</h1>
+<p class="lede">Works close to the language model itself: tuning, inference, evaluation and serving.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-llm-engineer-what-is-lora-and-why-is-it-used" aria-label="Mark as ready: What is LoRA, and why is it used?"><details open><summary>What is LoRA, and why is it used?</summary><div class="a"><p>LoRA keeps the original weights fixed and trains small extra matrices. It needs much less memory and time than full training, and one base model can serve several adapters. QLoRA also loads the base model in 4-bit form to save more memory.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-llm-engineer-what-is-the-kv-cache" aria-label="Mark as ready: What is the KV cache?"><details open><summary>What is the KV cache?</summary><div class="a"><p>During generation the model stores the keys and values of earlier tokens, so it does not calculate them again for each new token. It makes generation much faster but uses a lot of GPU memory, which grows with context length and number of users.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-llm-engineer-how-do-you-increase-the-throughput-of-an-inference" aria-label="Mark as ready: How do you increase the throughput of an inference server?"><details open><summary>How do you increase the throughput of an inference server?</summary><div class="a"><p>Continuous batching, a quantized model, good management of the KV cache, shared prompt prefixes and the right GPU. I measure time to first token and tokens per second separately, because a change can improve one and hurt the other.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-llm-engineer-what-is-quantization-and-what-does-it-cost" aria-label="Mark as ready: What is quantization, and what does it cost?"><details open><summary>What is quantization, and what does it cost?</summary><div class="a"><p>It stores weights with fewer bits, for example 8 or 4 instead of 16. The model needs less memory and can be faster. Quality can drop, often more on math, code or rare languages, so I run the evaluation set on the quantized version.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-llm-engineer-explain-rlhf-and-dpo" aria-label="Mark as ready: Explain RLHF and DPO."><details open><summary>Explain RLHF and DPO.</summary><div class="a"><p>Both teach a model which answers people prefer. RLHF trains a reward model from comparisons and then optimizes the language model with it. DPO learns directly from pairs of better and worse answers, which is simpler to run. The quality of the pairs decides the result.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-llm-engineer-how-do-you-estimate-the-gpu-memory-for-a-model" aria-label="Mark as ready: How do you estimate the GPU memory for a model?"><details open><summary>How do you estimate the GPU memory for a model?</summary><div class="a"><p>Parameters times bytes per parameter gives the weights: 7 billion at 2 bytes is about 14 GB. Then I add the KV cache for context and parallel users, and some reserve. Training needs much more, because of gradients and optimizer states.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most AI roles">
+<h2>Questions for most AI roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-ai-which-ai-project-are-you-most-proud-of" aria-label="Mark as ready: Which AI project are you most proud of?"><details open><summary>Which AI project are you most proud of?</summary><div class="a"><p>Choose one with a result you can measure. Explain the user, your part, the hardest choice and what changed because of it. Add one thing that did not work, because it shows real experience.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ai-how-do-you-keep-your-knowledge-current" aria-label="Mark as ready: How do you keep your knowledge current?"><details open><summary>How do you keep your knowledge current?</summary><div class="a"><p>I follow a few good sources, read the documentation of the tools I use, and test one new idea a month on my own test set. I judge a new model by my cases and not by the announcement.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ai-what-is-the-difference-between-ai-machine-learning" aria-label="Mark as ready: What is the difference between AI, machine learning and deep learning?"><details open><summary>What is the difference between AI, machine learning and deep learning?</summary><div class="a"><p>AI is the wide field. Machine learning is the part where systems learn patterns from data. Deep learning uses neural networks with many layers, and language models belong to it. Many business problems need only simple machine learning.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ai-how-do-you-decide-not-to-use-ai" aria-label="Mark as ready: How do you decide not to use AI?"><details open><summary>How do you decide not to use AI?</summary><div class="a"><p>When a rule is clear, when the result must be exact every time, when there is no data or no way to check the result, or when a mistake is too serious. A simple solution that people trust is a good answer.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-ai-how-do-you-find-bias-in-a-model" aria-label="Mark as ready: How do you find bias in a model?"><details open><summary>How do you find bias in a model?</summary><div class="a"><p>I compare error rates for different groups, check whether the training data represents the users, and look for fields that stand in for protected attributes. Then I fix data, threshold or use, document the rest and repeat the check after release.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Transformers</li><li>fine-tuning</li><li>inference performance</li><li>evaluation</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/ai.html">AI engineering</a><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a><a class="small" href="../technologies/cs-fundamentals.html">Computer science fundamentals</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/ai-engineer.html">AI Engineer: 90 questions</a><a class="small" href="../career/ai-system-design.html">AI System Design</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in AI &amp; Machine Learning</h2>
+<div class="tags"><a class="small" href="../career/ai-engineer.html">AI Engineer</a><a class="small" href="../interview/machine-learning-engineer.html">Machine Learning Engineer</a><a class="small" href="../interview/generative-ai-engineer.html">Generative AI Engineer</a><a class="small" href="../interview/ai-solutions-architect.html">AI Solutions Architect</a><a class="small" href="../interview/ai-product-manager.html">AI Product Manager</a><a class="small" href="../interview/ai-consultant.html">AI Consultant</a><a class="small" href="../interview/mlops-engineer.html">MLOps Engineer</a><a class="small" href="../interview/ai-research-scientist.html">AI Research Scientist</a><a class="small" href="../interview/prompt-engineer.html">Prompt Engineer</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/ai-solutions-architect.html">AI Solutions Architect</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

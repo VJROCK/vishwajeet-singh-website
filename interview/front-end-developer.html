@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-End Developer interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Builds fast, accessible and clear user interfaces.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#software-development">Software Development</a><span>11 questions</span></div>
+<h1>Front-End Developer</h1>
+<p class="lede">Builds fast, accessible and clear user interfaces.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-front-end-developer-what-are-the-core-web-vitals" aria-label="Mark as ready: What are the Core Web Vitals?"><details open><summary>What are the Core Web Vitals?</summary><div class="a"><p>LCP measures when the main content appears, INP how fast the page reacts, and CLS how much it moves. Good values are up to 2.5 seconds, 200 milliseconds and 0.1. I look at data from real users and not only at my computer.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-front-end-developer-what-is-a-closure-in-javascript" aria-label="Mark as ready: What is a closure in JavaScript?"><details open><summary>What is a closure in JavaScript?</summary><div class="a"><p>A function that remembers variables from the place where it was created, even after that place has finished. I use it for private state and handlers. A typical mistake is an old value inside a React effect or timer.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-front-end-developer-when-does-a-react-component-render-again" aria-label="Mark as ready: When does a React component render again?"><details open><summary>When does a React component render again?</summary><div class="a"><p>When its state changes, its parent renders, or a context it uses changes. I keep state close to where it is needed, use stable keys in lists, and add memoization only after I measure a problem.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-front-end-developer-how-do-you-make-a-page-accessible" aria-label="Mark as ready: How do you make a page accessible?"><details open><summary>How do you make a page accessible?</summary><div class="a"><p>Correct HTML elements, labels for fields, full use by keyboard, visible focus, enough contrast and text for images. I test with the keyboard and a screen reader, because automatic tools find only a part. ARIA is for cases that HTML does not cover.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-front-end-developer-how-do-you-manage-state-in-a-large-application" aria-label="Mark as ready: How do you manage state in a large application?"><details open><summary>How do you manage state in a large application?</summary><div class="a"><p>I separate data from the server, which a query library can cache, from local interface state. Global state is only for what many parts need. The address holds filters and pages, so that a link shows the same view.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-front-end-developer-how-do-you-prevent-cross-site-scripting" aria-label="Mark as ready: How do you prevent cross-site scripting?"><details open><summary>How do you prevent cross-site scripting?</summary><div class="a"><p>I let the framework escape output and avoid inserting raw HTML. If it is needed, I clean it with a proven library. A content security policy limits the damage, and cookies are HttpOnly.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most software development roles">
+<h2>Questions for most software development roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-soft-explain-big-o-with-an-example" aria-label="Mark as ready: Explain Big O with an example."><details open><summary>Explain Big O with an example.</summary><div class="a"><p>It describes how work grows with the input. Searching an unsorted list is O(n), and binary search in a sorted list is O(log n). Two nested loops over the same list are O(n²). For small inputs, simple code matters more.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-what-kinds-of-tests-do-you-write" aria-label="Mark as ready: What kinds of tests do you write?"><details open><summary>What kinds of tests do you write?</summary><div class="a"><p>Many fast unit tests for logic, fewer integration tests for database and APIs, and a few end-to-end tests for the main user paths. I test behavior and not internal details, so that I can change the code safely.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-how-do-you-work-with-git-in-a-team" aria-label="Mark as ready: How do you work with Git in a team?"><details open><summary>How do you work with Git in a team?</summary><div class="a"><p>Short branches, small pull requests, clear messages and automatic checks before merge. I update often from the main branch to avoid large conflicts. Unfinished work can be merged behind a flag.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-sql-or-nosql" aria-label="Mark as ready: SQL or NoSQL?"><details open><summary>SQL or NoSQL?</summary><div class="a"><p>SQL is my default, because data has relations and rules, and queries change. NoSQL fits very large scale with known access patterns, flexible documents or simple keys. I choose by how the data will be read and which consistency is needed.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-soft-tell-me-about-a-project-you-are-proud-of" aria-label="Mark as ready: Tell me about a project you are proud of."><details open><summary>Tell me about a project you are proud of.</summary><div class="a"><p>Give the problem, your own part, one hard decision and the result. Keep it under two minutes and be ready to go deep into any part, because the next question will come from your answer.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>JavaScript and TypeScript</li><li>React or Angular</li><li>performance</li><li>accessibility</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/frontend.html">Frontend engineering</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/dsa-problems.html">DSA Problems</a><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Software Development</h2>
+<div class="tags"><a class="small" href="../interview/software-engineer.html">Software Engineer</a><a class="small" href="../interview/full-stack-developer.html">Full Stack Developer</a><a class="small" href="../interview/back-end-developer.html">Back-End Developer</a><a class="small" href="../interview/mobile-app-developer.html">Mobile App Developer</a><a class="small" href="../interview/api-developer.html">API Developer</a><a class="small" href="../interview/software-architect.html">Software Architect</a><a class="small" href="../interview/technical-lead.html">Technical Lead</a><a class="small" href="../interview/engineering-manager.html">Engineering Manager</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/back-end-developer.html">Back-End Developer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

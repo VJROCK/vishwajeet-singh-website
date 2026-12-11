@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Engineering Lead interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Leads quality practice across teams and moves testing closer to development.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#qa-and-testing">QA &amp; Testing</a><span>11 questions</span></div>
+<h1>Quality Engineering Lead</h1>
+<p class="lede">Leads quality practice across teams and moves testing closer to development.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-quality-engineering-lead-what-is-the-difference-between-quality-assurance-a" aria-label="Mark as ready: What is the difference between quality assurance and quality engineering?"><details open><summary>What is the difference between quality assurance and quality engineering?</summary><div class="a"><p>Quality assurance often checks at the end. Quality engineering builds quality in from the start, with clear requirements, testable design, automation and data from production. The whole team owns quality, and the specialists help them.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-quality-engineering-lead-how-do-you-create-a-test-strategy" aria-label="Mark as ready: How do you create a test strategy?"><details open><summary>How do you create a test strategy?</summary><div class="a"><p>I start from product risks. Then I define what is tested at which level, who does it, environments, data, tools and criteria for release. It fits on a few pages, and teams use it. I review it when the product changes.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-quality-engineering-lead-which-quality-measures-do-you-use" aria-label="Mark as ready: Which quality measures do you use?"><details open><summary>Which quality measures do you use?</summary><div class="a"><p>Defects that reach users, time to find and fix them, change failure rate, run time and reliability of the tests. Code coverage is only a hint. I avoid counting bugs per person, because it creates wrong behavior.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-quality-engineering-lead-how-do-you-move-testing-earlier" aria-label="Mark as ready: How do you move testing earlier?"><details open><summary>How do you move testing earlier?</summary><div class="a"><p>Testers join the refinement and ask for examples and limits. Developers write unit and API tests, and the pipeline runs them on each change. I begin with one team and show how many defects disappear.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-quality-engineering-lead-teams-see-quality-as-the-job-of-testers-how-do-you" aria-label="Mark as ready: Teams see quality as the job of testers. How do you change that?"><details open><summary>Teams see quality as the job of testers. How do you change that?</summary><div class="a"><p>I make the effects visible and let the team look at production problems together. Testers coach and do fewer checks for others. The definition of done includes tests. Leaders must ask about quality and not only about dates.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-quality-engineering-lead-how-do-you-use-ai-in-testing" aria-label="Mark as ready: How do you use AI in testing?"><details open><summary>How do you use AI in testing?</summary><div class="a"><p>For ideas of test cases, data, drafts of scripts and sorting failures. A person reviews the result, because a generated test can check the wrong thing with confidence. I measure the gain and keep private data out of public tools.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most QA and testing roles">
+<h2>Questions for most QA and testing roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-qa-what-is-the-test-pyramid" aria-label="Mark as ready: What is the test pyramid?"><details open><summary>What is the test pyramid?</summary><div class="a"><p>Many quick unit tests at the base, fewer integration and API tests in the middle, and a small number of end-to-end tests on top. Higher tests are slower and break more easily. The exact shape depends on the product.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-what-is-the-difference-between-smoke-sanity-and-re" aria-label="Mark as ready: What is the difference between smoke, sanity and regression tests?"><details open><summary>What is the difference between smoke, sanity and regression tests?</summary><div class="a"><p>Smoke tests check that the build basically works. Sanity tests look quickly at a changed area. Regression tests check that existing functions still work. The first runs on each build, and the last is mostly automated.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-how-do-you-test-an-api" aria-label="Mark as ready: How do you test an API?"><details open><summary>How do you test an API?</summary><div class="a"><p>I check status, body and schema, then wrong input, missing rights, limits, repeated calls and response time. I also confirm the effect in the database or next system. Postman is good for exploring, and code in the pipeline for repeating.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-when-do-you-stop-testing" aria-label="Mark as ready: When do you stop testing?"><details open><summary>When do you stop testing?</summary><div class="a"><p>When the agreed criteria are met and the remaining risk is acceptable for the business. New defects become rare and small, and the main risks are covered. Time alone is also a limit, and then I say what is open.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-qa-tell-me-about-the-best-bug-you-found" aria-label="Mark as ready: Tell me about the best bug you found."><details open><summary>Tell me about the best bug you found.</summary><div class="a"><p>Choose one with a real effect. Explain what made you suspicious, how you narrowed it down and what it would have cost. Finish with what the team changed afterward.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Strategy</li><li>coaching</li><li>metrics</li><li>tools</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/cloud-devops.html">DevOps and automation</a><a class="small" href="../technologies/observability.html">Observability and reliability</a><a class="small" href="../technologies/architecture.html">Architecture and distributed systems</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/dsa-problems.html">DSA Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in QA &amp; Testing</h2>
+<div class="tags"><a class="small" href="../interview/qa-engineer.html">QA Engineer</a><a class="small" href="../interview/automation-test-engineer.html">Automation Test Engineer</a><a class="small" href="../interview/sdet.html">SDET</a><a class="small" href="../interview/performance-test-engineer.html">Performance Test Engineer</a><a class="small" href="../interview/test-architect.html">Test Architect</a><a class="small" href="../interview/qa-manager.html">QA Manager</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/test-architect.html">Test Architect</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

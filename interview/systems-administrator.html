@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems Administrator interview questions — Vishwajeet Singh</title>
+<meta name="description" content="Keeps servers, accounts and daily services running and helps users.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=16">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../interview.html">All roles</a><a class="chip" href="../interview.html#cloud-and-infrastructure">Cloud &amp; Infrastructure</a><span>11 questions</span></div>
+<h1>Systems Administrator</h1>
+<p class="lede">Keeps servers, accounts and daily services running and helps users.</p>
+</header>
+<section class="card" id="role-questions" data-topic="Questions for this role">
+<h2>Questions for this role</h2>
+<p>Read the answers first. Then press "Hide all answers" and say each one aloud. Tick a question when you are ready.</p>
+<div class="practice" hidden><span class="progress" role="status"></span><button type="button" class="small" data-random>Random question</button><button type="button" class="small" data-toggle>Hide all answers</button></div><div class="qa"><div class="q"><input type="checkbox" data-ready="r-systems-administrator-a-user-cannot-sign-in-what-do-you-check" aria-label="Mark as ready: A user cannot sign in. What do you check?"><details open><summary>A user cannot sign in. What do you check?</summary><div class="a"><p>Is it one user or many? Then: account locked or expired, password, multi-factor, the time on the device, network and the sign-in logs. If many users are affected, I check the identity service first. I confirm who the person is before I reset anything.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-systems-administrator-what-is-active-directory-and-what-does-group-polic" aria-label="Mark as ready: What is Active Directory, and what does Group Policy do?"><details open><summary>What is Active Directory, and what does Group Policy do?</summary><div class="a"><p>Active Directory stores users, computers and groups and checks sign-in with Kerberos. Group Policy applies settings to them, such as password rules or software. With cloud services, accounts are often synchronized with Microsoft Entra ID.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-systems-administrator-a-disk-is-full-on-a-linux-server-what-do-you-do" aria-label="Mark as ready: A disk is full on a Linux server. What do you do?"><details open><summary>A disk is full on a Linux server. What do you do?</summary><div class="a"><p><code>df -h</code> shows the full file system, and <code>du</code> finds the large folders. Often it is logs. I remove or compress only what is safe. If deleted files still use space, <code>lsof +L1</code> shows the process. Then I set up log rotation and an alert.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-systems-administrator-how-do-you-automate-daily-work" aria-label="Mark as ready: How do you automate daily work?"><details open><summary>How do you automate daily work?</summary><div class="a"><p>I choose tasks that repeat and are error-prone, such as new accounts. I write a PowerShell or Bash script with checks, logs and a test mode, and keep it in Git. A colleague must be able to run it without me.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-systems-administrator-explain-the-3-2-1-backup-rule" aria-label="Mark as ready: Explain the 3-2-1 backup rule."><details open><summary>Explain the 3-2-1 backup rule.</summary><div class="a"><p>Three copies, on two kinds of storage, with one in another place. Today I add one copy that cannot be changed, against ransomware. I test restores on a schedule and write down how long they take.</p></div></details></div><div class="q"><input type="checkbox" data-ready="r-systems-administrator-how-do-you-handle-many-tickets-at-the-same-time" aria-label="Mark as ready: How do you handle many tickets at the same time?"><details open><summary>How do you handle many tickets at the same time?</summary><div class="a"><p>I sort by effect and number of users, answer quickly with an expected time, and group similar problems. When the same ticket returns, I look for the cause. I write short guides so that others can solve it too.</p></div></details></div></div>
+</section>
+<section class="card" id="shared-questions" data-topic="Questions for most cloud and infrastructure roles">
+<h2>Questions for most cloud and infrastructure roles</h2>
+<div class="qa"><div class="q"><input type="checkbox" data-ready="b-cloud-what-is-the-shared-responsibility-model" aria-label="Mark as ready: What is the shared responsibility model?"><details open><summary>What is the shared responsibility model?</summary><div class="a"><p>The provider secures the buildings, hardware and base services. The customer secures data, identities, settings and code. The border moves: with virtual machines I patch the system, and with serverless the provider does. Most cloud incidents come from settings on the customer side.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-what-is-the-difference-between-high-availability-a" aria-label="Mark as ready: What is the difference between high availability and disaster recovery?"><details open><summary>What is the difference between high availability and disaster recovery?</summary><div class="a"><p>High availability keeps the service running when one part fails, usually across zones and automatically. Disaster recovery brings it back after a large event, often in another region and with a plan. A system may need both.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-what-do-you-monitor-first" aria-label="Mark as ready: What do you monitor first?"><details open><summary>What do you monitor first?</summary><div class="a"><p>What users feel: availability, errors and response time. Then the resources that limit the system, such as CPU, memory, disk and connections. An alert should need an action, and the rest belongs on a dashboard.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-tell-me-about-an-outage-you-handled" aria-label="Mark as ready: Tell me about an outage you handled."><details open><summary>Tell me about an outage you handled.</summary><div class="a"><p>Give the effect on users, how you found it, the first action and the time to recovery. Then the cause and the lasting fix. Show that you kept people informed. Choose a case where you can explain every step.</p></div></details></div><div class="q"><input type="checkbox" data-ready="b-cloud-how-do-you-keep-documentation-useful" aria-label="Mark as ready: How do you keep documentation useful?"><details open><summary>How do you keep documentation useful?</summary><div class="a"><p>Short, close to the code and written for someone at 3 AM. I keep a diagram, a list of owners and runbooks for common faults. I update it as part of the change, and I test a runbook with a person who did not write it.</p></div></details></div></div>
+</section>
+<section class="card" id="prepare" data-topic="Prepare for this role">
+<h2>Prepare for this role</h2>
+<p><strong>Interviewers usually test:</strong></p>
+<ul><li>Windows and Linux</li><li>Active Directory</li><li>scripting</li><li>backup and support</li></ul>
+<h3>Read in Technologies</h3>
+<div class="tags"><a class="small" href="../technologies/linux.html">Linux and systems troubleshooting</a><a class="small" href="../technologies/identity-security.html">Identity and security</a><a class="small" href="../technologies/azure-infrastructure.html">Azure infrastructure and networking</a></div>
+<h3>Practice</h3>
+<div class="tags"><a class="small" href="../career/system-design-problems.html">System Design Problems</a><a class="small" href="../career/answer-frameworks.html">Answer Frameworks</a><a class="small" href="../career/interview-brief.html">Interview Brief</a></div>
+</section>
+<section class="card" id="other-roles" data-topic="Other roles in this section">
+<h2>Other roles in Cloud &amp; Infrastructure</h2>
+<div class="tags"><a class="small" href="../interview/cloud-engineer.html">Cloud Engineer</a><a class="small" href="../interview/cloud-architect.html">Cloud Architect (Azure/AWS)</a><a class="small" href="../interview/solutions-architect.html">Solutions Architect</a><a class="small" href="../interview/enterprise-architect.html">Enterprise Architect</a><a class="small" href="../interview/aws-engineer.html">AWS Engineer</a><a class="small" href="../interview/azure-engineer.html">Azure Engineer</a><a class="small" href="../interview/gcp-engineer.html">GCP Engineer</a><a class="small" href="../interview/platform-engineer.html">Platform Engineer</a><a class="small" href="../interview/infrastructure-engineer.html">Infrastructure Engineer</a></div>
+</section>
+<div class="card next"><div><small>Next role</small><a href="../interview/cloud-engineer.html">Cloud Engineer</a></div><a class="btn fill" href="../interview.html">All roles</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=16"></script>
+<script src="../assets/main.js?v=16"></script>
+<script src="../assets/career.js?v=16"></script>
+</body>
+</html>

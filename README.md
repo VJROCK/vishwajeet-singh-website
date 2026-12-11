@@ -9,6 +9,7 @@ A static website: plain HTML, CSS and JavaScript with no build step.
 - `articles.html` is the articles page, with topic filters and search.
 - `articles/*.html` holds one page per article.
 - `career/*.html` holds the career, interview practice and AI pages. They ask search engines not to list them.
+- `interview.html` lists the interview roles in nine sections, and `interview/*.html` holds one page per role. The roles in the menu come from `roles` in `assets/site-data.js`.
 - `assets/career.js` runs the resume editor, the to-do list and the practice progress. All of it is saved in the browser only.
 - `assets/site-data.js` lists every menu item, article and topic. The menus, sidebar and search all read from it.
 - `assets/main.js` builds the top bar, sidebar, Topics panel and search.
@@ -28,4 +29,4 @@ Upload the folder to any static host: GitHub Pages, Netlify, Vercel or Azure Sta
 ## Add a technology topic
 Copy a `<section>` in one of the `technologies/` pages and change its `id`, `data-topic` and text. Add it to that area in `assets/site-data.js` so search finds it, and to the list in `technologies.html`.
 
-After changing a file in `assets/`, raise the `?v=11` number on the page links so returning visitors get the new version.
+After changing a file in `assets/`, raise the `?v=16` number on the page links so returning visitors get the new version.
