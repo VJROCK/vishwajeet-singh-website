@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents — Vishwajeet Singh</title>
+<meta name="description" content="The patterns behind agents, when each one fits, and how to keep them under control.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><span class="chip">AI and apps</span><span>7 sections</span></div>
+<h1>AI Agents</h1>
+<p class="lede">The patterns behind agents, when each one fits, and how to keep them under control.</p>
+</header>
+<section class="card" id="agent-or-workflow" data-topic="Agent or workflow?">
+<h2>Agent or workflow?</h2>
+<figure aria-label="Diagram: Agent or workflow" class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><span class="tag">Task</span><b>Are the steps known?</b><small>Start with the simplest that works</small></div></div></div><svg class="fan" viewBox="0 0 52 100" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M4 50C28 50 24 12.5 50 12.5"/><path class="c2" d="M4 50C28 50 24 37.5 50 37.5"/><path class="c3" d="M4 50C28 50 24 62.5 50 62.5"/><path class="c4" d="M4 50C28 50 24 87.5 50 87.5"/></svg><span class="wire down c1" aria-hidden="true"></span><div class="col two"><div class="cell pair"><span class="arrow c1" aria-hidden="true"></span><div class="node c1"><b>One question</b></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="node soft c1"><b>Single model call</b><small>Cheapest and easiest to test</small></div></div><div class="cell pair"><span class="arrow c2" aria-hidden="true"></span><div class="node c2"><b>Fixed steps</b></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="node soft c2"><b>Workflow</b><small>Code controls the path</small></div></div><div class="cell pair"><span class="arrow c3" aria-hidden="true"></span><div class="node c3"><b>Unknown path</b></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="node soft c3"><b>Agent</b><small>The model chooses the next step</small></div></div><div class="cell pair"><span class="arrow c4" aria-hidden="true"></span><div class="node c4"><b>Separate specialties</b></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="node soft c4"><b>Several agents</b><small>Only if one is not enough</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>Use the least freedom that solves the problem. Every extra choice the model makes is one more thing to test.</span></p></div>
+</section>
+<section class="card" id="the-agent-loop" data-topic="The agent loop">
+<h2>The agent loop</h2>
+<figure aria-label="Diagram: Agent loop" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Goal</b><small>And limits</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Decide</b><small>Next action</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Act</b><small>Call a tool</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Observe</b><small>Read the result</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Stop?</b><small>Done, limit or help</small></div></div></div></div><div class="span c5"><b>State</b><small>Messages, results and progress, saved so a run can continue</small></div></figure><ul><li><strong>Stop conditions are required:</strong> goal reached, step limit, budget limit or a request for help.</li><li><strong>Save state</strong> after each step, so a crash does not repeat a payment.</li><li><strong>Make errors readable.</strong> A clear tool error lets the model correct itself.</li></ul>
+</section>
+<section class="card" id="tools" data-topic="Tools">
+<h2>Tools</h2>
+<p>Tools decide what an agent can do, so they deserve the same care as a public API.</p><ul><li><strong>Name tools by the task,</strong> such as <code>find_order</code>, and describe when to use them.</li><li><strong>Return little and relevant data.</strong> Long results push out the important context.</li><li><strong>Check permissions inside the tool,</strong> with the rights of the user.</li><li><strong>Offer a dry run</strong> for actions that change something.</li><li><strong>Model Context Protocol (MCP)</strong> is an open standard for connecting tools and data to AI applications, so one connector can serve several of them.</li></ul>
+</section>
+<section class="card" id="working-together" data-topic="Working together">
+<h2>Working together</h2>
+<figure aria-label="Diagram: Multi-agent system" class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Request</b><small>Large or mixed task</small></div></div></div><svg class="fan" viewBox="0 0 52 100" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M2 50C28 50 24 50 42 50"/></svg><span class="wire down c1" aria-hidden="true"></span><div class="col"><div class="cell"><span class="arrow c4" aria-hidden="true"></span><div class="node c4"><span class="tag">Lead</span><b>Orchestrator</b><small>Splits, assigns, combines</small></div></div></div><svg class="fan" viewBox="0 0 52 100" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M4 50C28 50 24 16.6667 50 16.6667"/><path class="c2" d="M4 50C28 50 24 50 50 50"/><path class="c3" d="M4 50C28 50 24 83.3333 50 83.3333"/></svg><span class="wire down c1" aria-hidden="true"></span><div class="col"><div class="cell"><span class="arrow c1" aria-hidden="true"></span><div class="node soft c1"><b>Research agent</b><small>Reads sources</small></div></div><div class="cell"><span class="arrow c2" aria-hidden="true"></span><div class="node soft c2"><b>Data agent</b><small>Runs queries</small></div></div><div class="cell"><span class="arrow c3" aria-hidden="true"></span><div class="node soft c3"><b>Review agent</b><small>Checks the result</small></div></div></div></div></figure><ul><li><strong>Good reasons:</strong> separate permissions, work that can run in parallel, or a context too large for one agent.</li><li><strong>Write a contract between agents:</strong> input, output format and what counts as done.</li><li><strong>The cost:</strong> more tokens, more delay and harder debugging.</li></ul><div class="liner"><p><b>1-LINER:</b><span>Add a second agent for the same reason you would add a second team: separate responsibility, not more activity.</span></p></div>
+</section>
+<section class="card" id="memory-and-context" data-topic="Memory and context">
+<h2>Memory and context</h2>
+<div class="tablewrap"><table><thead><tr><th>Type</th><th>Holds</th><th>Where</th></tr></thead><tbody><tr><td>Working</td><td>This conversation and recent results</td><td>The prompt, summarized when long</td></tr><tr><td>Task state</td><td>Plan, progress, decisions</td><td>A database record</td></tr><tr><td>Knowledge</td><td>Documents and facts</td><td>Search index</td></tr><tr><td>Preferences</td><td>What this user likes</td><td>Profile store, visible and deletable</td></tr></tbody></table></div><ul><li><strong>More context is not always better.</strong> Select what the next step needs.</li></ul>
+</section>
+<section class="card" id="safety" data-topic="Safety">
+<h2>Safety</h2>
+<figure aria-label="Diagram: Agent safety" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Untrusted input</b><small>Email, web, files</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Agent</b><small>May be misled</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Policy check</b><small>Allowed for this user?</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Approval</b><small>For risky actions</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Action</b><small>Logged, reversible</small></div></div></div></div></figure><ul><li><strong>The risky mix</strong> is private data, untrusted content and a way to send information out. Remove at least one of them.</li><li><strong>Limit the damage:</strong> narrow permissions, spending limits and test environments.</li><li><strong>Log every step</strong> with inputs, tool calls and decisions.</li></ul>
+</section>
+<section class="card" id="testing-an-agent" data-topic="Testing an agent">
+<h2>Testing an agent</h2>
+<ul><li><strong>Test the result first:</strong> was the task completed correctly?</li><li><strong>Then the path:</strong> right tools, reasonable number of steps, no forbidden actions.</li><li><strong>Run each case several times,</strong> since the result can vary.</li><li><strong>Track cost and time per completed task,</strong> not per call.</li></ul>
+</section>
+<div class="card next"><div><small>Next page</small><a href="ai-agentic-coding.html">AI Agentic Coding</a></div></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+<script src="../assets/career.js?v=11"></script>
+</body>
+</html>

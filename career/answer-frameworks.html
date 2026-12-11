@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Frameworks — Vishwajeet Singh</title>
+<meta name="description" content="Seven structures that keep an answer clear under pressure. The examples show the shape, so replace them with your own stories.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><span class="chip">Interview practice</span><span>7 sections</span></div>
+<h1>Answer Frameworks</h1>
+<p class="lede">Seven structures that keep an answer clear under pressure. The examples show the shape, so replace them with your own stories.</p>
+</header>
+<section class="card" id="star-for-behavioral-questions" data-topic="STAR for behavioral questions">
+<h2>STAR for behavioral questions</h2>
+<p><strong>Use it for:</strong> "Tell me about a time when..."</p><figure aria-label="Diagram: STAR" class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Situation</b><small>Two sentences</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Task</b><small>Your responsibility</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Action</b><small>What you did</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Result</b><small>A number and a lesson</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>Most people talk too long about the situation. Give the action more than half of the time.</span></p></div><div class="liner long"><p><b>EXAMPLE:</b><span>Situation: A reporting platform missed its morning deadline twice a week. Task: I owned the fix. Action: I traced the delay to one transformation, split it by region and added an alert at the halfway point. Result: [it finished X minutes early for Y months], and we now put a checkpoint in every long job.</span></p></div>
+</section>
+<section class="card" id="prep-for-opinions" data-topic="PREP for opinions">
+<h2>PREP for opinions</h2>
+<p><strong>Use it for:</strong> "What do you think about...", "Which would you choose?"</p><figure aria-label="Diagram: PREP" class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Point</b><small>Your answer first</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Reason</b><small>Why</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Example</b><small>Proof</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Point</b><small>Repeat it</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>Answer in the first sentence. Everything after it is support.</span></p></div><div class="liner long"><p><b>EXAMPLE:</b><span>Point: I would start with a modular monolith. Reason: one team does not need the cost of distributed systems yet. Example: [a project where splitting early slowed you down]. Point: so monolith first, with clear boundaries so it can be split later.</span></p></div>
+</section>
+<section class="card" id="trade-off-answer-for-design-choices" data-topic="Trade-off answer for design choices">
+<h2>Trade-off answer for design choices</h2>
+<p><strong>Use it for:</strong> "Why did you choose X over Y?"</p><figure aria-label="Diagram: Trade-off" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Requirement</b><small>What matters most</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Options</b><small>Two or three</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Criteria</b><small>Cost, risk, speed</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Choice</b><small>And what we give up</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Trigger</b><small>When to revisit</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>Name what you are giving up before the interviewer asks.</span></p></div><div class="liner long"><p><b>EXAMPLE:</b><span>We need each payment processed once, and volume is modest. I compared Kafka and Service Bus. Service Bus gives us dead-lettering and sessions with less to operate. We give up easy replay. I would revisit it if several teams need the same event history.</span></p></div>
+</section>
+<section class="card" id="debugging-answer" data-topic="Debugging answer">
+<h2>Debugging answer</h2>
+<p><strong>Use it for:</strong> "Production is slow. What do you do?"</p><figure aria-label="Diagram: Debugging" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Impact</b><small>Who and since when</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>What changed</b><small>Release, data, traffic</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Narrow down</b><small>Halve the search</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Mitigate</b><small>Restore first</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Root cause</b><small>Fix and prevent</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>Say out loud that you restore service before you look for the cause.</span></p></div><div class="liner long"><p><b>EXAMPLE:</b><span>First I check who is affected and when it started. If it lines up with a release, I roll back and investigate afterwards. If not, a trace shows which service holds the time, and its saturated resource tells me where to look next.</span></p></div>
+</section>
+<section class="card" id="conflict-answer" data-topic="Conflict answer">
+<h2>Conflict answer</h2>
+<p><strong>Use it for:</strong> "Tell me about a disagreement."</p><figure aria-label="Diagram: Conflict" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Shared goal</b><small>What both wanted</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Their view</b><small>Told fairly</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Your view</b><small>With evidence</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Resolution</b><small>How you decided</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>After</b><small>The relationship</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>If the other person sounds foolish in your story, the interviewer worries about you.</span></p></div><div class="liner long"><p><b>EXAMPLE:</b><span>We both wanted a safe launch. The product lead wanted the fixed date, because a campaign was booked. I showed that the refund flow had not been load tested. We agreed to launch on time without refunds online for a week. We still [work well together].</span></p></div>
+</section>
+<section class="card" id="estimation-answer" data-topic="Estimation answer">
+<h2>Estimation answer</h2>
+<p><strong>Use it for:</strong> "How much storage or traffic?"</p><figure aria-label="Diagram: Estimation" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Assumptions</b><small>Say them</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Round numbers</b><small>Easy maths</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Calculate</b><small>Step by step</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Sense check</b><small>Is it plausible?</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>So what</b><small>Effect on the design</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>The number matters less than what it tells you about the design.</span></p></div><div class="liner long"><p><b>EXAMPLE:</b><span>One million users with 10 requests a day is 10 million requests. A day has about 100,000 seconds, so that is 100 per second on average and perhaps 500 at peak. A few application servers are enough, so the database is the part to think about.</span></p></div>
+</section>
+<section class="card" id="when-you-do-not-know" data-topic="When you do not know">
+<h2>When you do not know</h2>
+<p><strong>Use it for:</strong> any question outside your experience</p><figure aria-label="Diagram: Not knowing" class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Admit it</b><small>Simply</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>What I know</b><small>Closest experience</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>How I would find out</b><small>Concrete steps</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>An honest "I have not used it, here is how I would learn it" beats a vague answer every time.</span></p></div><div class="liner long"><p><b>EXAMPLE:</b><span>I have not run Dynatrace in production. I know distributed tracing and tagging from other tools, so I would start with how it discovers services, then compare its suggested causes with an incident I already understand.</span></p></div>
+</section>
+<div class="card next"><div><small>Next page</small><a href="roles-and-responsibilities.html">Roles and Responsibilities</a></div></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+<script src="../assets/career.js?v=11"></script>
+</body>
+</html>

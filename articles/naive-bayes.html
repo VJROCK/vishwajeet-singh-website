@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding the Naïve Bayes Classifier — Vishwajeet Singh</title>
+<meta name="description" content="Why the &quot;naïve&quot; classifier is smarter than it sounds: how it works, where it shines, where it struggles, and why more data helps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../articles.html">All articles</a><span class="chip">Machine learning</span><span>2026 · 4 min read</span></div>
+<h1>Understanding the Naïve Bayes Classifier</h1>
+<p class="lede">Why the "naïve" classifier is smarter than it sounds: how it works, where it shines, where it struggles, and why more data helps.</p>
+<div class="byline"><strong>Vishwajeet Singh</strong> · Enterprise Architect, Phoenix, Arizona</div>
+</header>
+<section class="card" id="at-a-glance" data-topic="At a glance">
+<h2>At a glance</h2>
+<figure class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><span class="tag">Training</span><b>Labeled data</b><small>Examples with known classes</small></div></div></div><svg class="fan" viewBox="0 0 52 100" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M4 50C28 50 24 25 50 25"/><path class="c2" d="M4 50C28 50 24 75 50 75"/></svg><span class="wire down c1" aria-hidden="true"></span><div class="col"><div class="cell"><span class="arrow c1" aria-hidden="true"></span><div class="node c1"><b>Prior probability</b><small>How often each class appears</small></div></div><div class="cell"><span class="arrow c2" aria-hidden="true"></span><div class="node c2"><b>Likelihood</b><small>Feature values per class, with Laplace smoothing</small></div></div></div><svg class="fan" viewBox="0 0 52 100" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M2 25C28 25 24 50 42 50"/><path class="c2" d="M2 75C28 75 24 50 42 50"/></svg><span class="wire down c1" aria-hidden="true"></span><div class="col"><div class="cell"><span class="arrow c4" aria-hidden="true"></span><div class="node c4"><b>Multiply</b><small>Prior × likelihoods</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node soft c4"><b>Prediction</b><small>Class with the highest probability</small></div></div></div></div><figcaption>Training produces two sets of probabilities. Prediction multiplies them and picks the largest.</figcaption></figure>
+<div class="liner"><p><b>1-LINER:</b><span>Before you reach for XGBoost or a neural network, ask yourself: have I tried Naïve Bayes as a baseline?</span></p></div>
+</section>
+<section class="card" id="introduction" data-topic="Introduction">
+<h2>Introduction</h2>
+<p>In the ever-expanding landscape of machine learning algorithms, few methods balance simplicity and effectiveness as elegantly as the Naïve Bayes classifier. Rooted in probability theory and Bayesian statistics, it has stood the test of time, powering everything from email spam filters to medical diagnosis systems. Despite its bold assumption that all features are independent of one another, Naïve Bayes consistently delivers competitive results across a wide range of real-world classification problems.</p>
+</section>
+<section class="card" id="what-is-naive-bayes" data-topic="What is Naïve Bayes?">
+<h2>What is Naïve Bayes?</h2>
+<p>Naïve Bayes is a probabilistic classification algorithm based on <strong>Bayes' Theorem</strong>, which describes the probability of an event based on prior knowledge of conditions related to that event. The formula at its core is:</p>
+<blockquote>P(Class | Features) ∝ P(Class) × P(Feature₁ | Class) × P(Feature₂ | Class) × … × P(Featureₙ | Class)</blockquote>
+<p>The word "naïve" refers to the algorithm's central assumption: that every feature contributes <strong>independently</strong> to the probability of a class label. While this rarely holds perfectly in practice, it dramatically simplifies computation and often yields surprisingly accurate predictions.</p>
+</section>
+<section class="card" id="how-does-it-work" data-topic="How does it work?">
+<h2>How does it work?</h2>
+<p>The classifier works in three core steps.</p>
+<p><strong>1. Training phase.</strong> The algorithm scans the labeled dataset and calculates the <strong>prior probability</strong> of each class (how often each class appears) and the <strong>likelihood</strong> of each feature value given each class (how often a feature value occurs within each class).</p>
+<p><strong>2. Prediction phase.</strong> For a new data point, the algorithm multiplies the prior probability of each class by the likelihoods of all observed features for that class. The class with the <strong>highest resulting probability</strong> is the prediction.</p>
+<p><strong>3. Smoothing.</strong> A key practical challenge is the <strong>zero-frequency problem</strong>: if a feature value was never observed for a class during training, that class gets a probability of zero. <strong>Laplace smoothing</strong> adds a small count to every feature-class combination so no probability reaches exactly zero.</p>
+</section>
+<section class="card" id="types-of-naive-bayes-classifiers" data-topic="Types of Naïve Bayes classifiers">
+<h2>Types of Naïve Bayes classifiers</h2>
+<div class="tablewrap"><table><thead><tr><th>Type</th><th>Best for</th><th>How it models features</th></tr></thead><tbody><tr><td>Gaussian Naïve Bayes</td><td>Continuous numerical data</td><td>Assumes features follow a normal distribution</td></tr><tr><td>Multinomial Naïve Bayes</td><td>Text and document classification</td><td>Models feature counts, such as word frequencies</td></tr><tr><td>Bernoulli Naïve Bayes</td><td>Binary features</td><td>Models presence or absence of features</td></tr></tbody></table></div>
+</section>
+<section class="card" id="strengths" data-topic="Strengths">
+<h2>Strengths</h2>
+<p><strong>Speed and scalability.</strong> Because each feature is treated independently, the algorithm avoids computing complex feature interactions. Training and prediction are extremely fast, even with thousands of features, as in text classification.</p>
+<p><strong>Works well with limited data.</strong> Naïve Bayes estimates probabilities for each feature individually rather than jointly, so it can build reasonable models from modest training sets. That matters where labeled data is expensive or scarce.</p>
+<p><strong>Handles high-dimensional data.</strong> Text classification, sentiment analysis and document categorization involve thousands of features. Naïve Bayes scales gracefully without the curse of dimensionality that plagues distance-based methods.</p>
+<p><strong>Interpretable and transparent.</strong> Unlike black-box models, Naïve Bayes produces explicit, human-readable probability estimates. Practitioners can inspect which features most influence a decision.</p>
+</section>
+<section class="card" id="limitations" data-topic="Limitations">
+<h2>Limitations</h2>
+<p><strong>The independence assumption.</strong> Real-world features are rarely independent. In natural language, the words "New" and "York" are strongly correlated. When the assumption is violated, probability estimates become poorly calibrated, even if the ranking of classes stays correct.</p>
+<p><strong>Sampling chance and zero frequency.</strong> With small or sparse training data, many feature-class combinations go unobserved, leading to zero probabilities that distort predictions. Laplace smoothing helps, but does not fully resolve issues from heavily imbalanced or tiny datasets.</p>
+<p><strong>Weak probability estimation.</strong> Naïve Bayes is often accurate in ranking classes, but its raw probabilities tend to be pushed toward 0 or 1. That limits its use where well-calibrated scores are essential, such as risk modeling.</p>
+</section>
+<section class="card" id="real-world-applications" data-topic="Real-world applications">
+<h2>Real-world applications</h2>
+<ul><li><strong>Spam detection.</strong> One of the earliest and most celebrated applications; early email spam filters relied heavily on it.</li><li><strong>Medical diagnosis.</strong> Classifying symptoms and test results into probable diagnoses based on historical patient data.</li><li><strong>Sentiment analysis.</strong> Classifying reviews, social posts and survey responses as positive, negative or neutral.</li><li><strong>News categorization.</strong> Tagging articles into topics such as sports, politics or finance from word distributions.</li><li><strong>Language detection.</strong> Identifying the language of a text from character or word frequency distributions.</li></ul>
+</section>
+<section class="card" id="the-effect-of-more-data" data-topic="The effect of more data">
+<h2>The effect of more data</h2>
+<p>One of the most important factors governing Naïve Bayes performance is the <strong>volume of training data</strong>. With small datasets, probability estimates are highly sensitive to sampling chance: random variation in which examples happen to be included. A feature-class combination that is genuinely possible but absent from a small sample gets a zero or near-zero probability, misleading the classifier.</p>
+<p>As the training set grows, these estimates stabilize and converge toward their true values. Rare but valid combinations begin to appear, reducing the need for aggressive smoothing and producing more reliable posterior probabilities. In essence, <strong>more data lets the independence assumption work harder for the model</strong>, because each probability estimate is grounded in stronger evidence rather than noise.</p>
+</section>
+<section class="card" id="conclusion" data-topic="Conclusion">
+<h2>Conclusion</h2>
+<p>The Naïve Bayes classifier remains one of the most enduring and practical tools in a data scientist's toolkit. Its mathematical elegance, efficiency and strong real-world performance make it an ideal baseline for any classification task, particularly in text analysis and high-dimensional settings. Its limitations are well understood and largely manageable with proper data preparation and smoothing.</p>
+<p><strong>Before you reach for XGBoost or a neural network, ask yourself: have I tried Naïve Bayes as a baseline?</strong></p>
+</section>
+<div class="card next"><div><small>Next article</small><a href="ed-wait-times.html">Why I Used Public Hospital Data to Study Emergency Room Wait Times, and What I Found</a></div><a class="btn fill" href="https://linkedin.com/in/vishwajeet-singh-9560780614" target="_blank" rel="noopener">Discuss on LinkedIn</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Networks in AI: A 5-Minute Read — Vishwajeet Singh</title>
+<meta name="description" content="What a neural network is, how it learns, where it struggles, and why the revolution happened in the 2010s and not the 1950s.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../articles.html">All articles</a><span class="chip">Machine learning</span><span>November 2026 · 3 min read</span></div>
+<h1>Neural Networks in AI: A 5-Minute Read</h1>
+<p class="lede">What a neural network is, how it learns, where it struggles, and why the revolution happened in the 2010s and not the 1950s.</p>
+<div class="byline"><strong>Vishwajeet Singh</strong> · Enterprise Architect, Phoenix, Arizona</div>
+</header>
+<section class="card" id="at-a-glance" data-topic="At a glance">
+<h2>At a glance</h2>
+<figure class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Input layer</b><small>An image, text or numbers</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Hidden layers</b><small>Patterns at increasing complexity</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Output layer</b><small>A label, prediction or response</small></div></div></div></div><div class="span c4"><b>← Backpropagation</b><small>Measure the loss, adjust the weights, repeat</small></div><figcaption>A prediction moves left to right. Learning moves back the other way.</figcaption></figure>
+<div class="liner"><p><b>1-LINER:</b><span>Neural networks are not magic. They are mathematics, data and iteration at scale.</span></p></div>
+</section>
+<section class="card" id="what-is-a-neural-network" data-topic="What is a neural network?">
+<h2>What is a neural network?</h2>
+<p>A neural network is a computer system loosely inspired by the human brain. Just as your brain uses billions of connected neurons to process information, a neural network uses layers of mathematical nodes to recognize patterns, make decisions and learn from data. Feed it enough examples, and it figures out the rules on its own, with no explicit programming required.</p>
+<p>That single idea powers face recognition, voice assistants, large language models, medical imaging and self-driving cars.</p>
+</section>
+<section class="card" id="how-it-works-simply-put" data-topic="How it works, simply put">
+<h2>How it works, simply put</h2>
+<p>Think of a neural network as a three-layer sandwich:</p>
+<ul><li><strong>Input layer:</strong> raw data goes in (an image, text, numbers)</li><li><strong>Hidden layers:</strong> the network transforms that data, detecting patterns at increasing levels of complexity</li><li><strong>Output layer:</strong> a final answer comes out (a label, a prediction, a generated response)</li></ul>
+<p>The network <strong>learns</strong> by making predictions, measuring how wrong it was with a loss function, and adjusting its internal settings, called <strong>weights</strong>, to do better next time. This cycle, driven by <strong>backpropagation</strong>, repeats millions of times until the model gets accurate.</p>
+</section>
+<section class="card" id="types-worth-knowing" data-topic="Types worth knowing">
+<h2>Types worth knowing</h2>
+<div class="tablewrap"><table><thead><tr><th>Type</th><th>Used for</th></tr></thead><tbody><tr><td>CNN</td><td>Images and video</td></tr><tr><td>RNN / LSTM</td><td>Text, speech and time series</td></tr><tr><td>Transformer</td><td>Language models such as GPT, Claude and BERT</td></tr><tr><td>GAN</td><td>Generating images and synthetic data</td></tr></tbody></table></div>
+</section>
+<section class="card" id="why-they-are-powerful" data-topic="Why they are powerful">
+<h2>Why they are powerful</h2>
+<p><strong>Learns on its own.</strong> No manual feature engineering. Show it a million photos of cats and it works out what a cat looks like by itself.</p>
+<p><strong>Scales with data.</strong> Unlike most algorithms, neural networks keep getting better as you add more data and computing power.</p>
+<p><strong>Transfers knowledge.</strong> A model trained on one task can be fine-tuned for another with far less data. That is why AI tools spread so fast across industries.</p>
+</section>
+<section class="card" id="where-they-struggle" data-topic="Where they struggle">
+<h2>Where they struggle</h2>
+<p><strong>Data hungry.</strong> Small datasets lead to poor performance or overfitting.</p>
+<p><strong>Expensive.</strong> Training large models requires powerful GPUs and significant energy.</p>
+<p><strong>Black box.</strong> You often cannot explain why the network made a specific decision, a serious concern in healthcare and finance.</p>
+<p><strong>Fragile setup.</strong> Small changes in learning rate or architecture can derail training entirely.</p>
+</section>
+<section class="card" id="where-you-already-see-them" data-topic="Where you already see them">
+<h2>Where you already see them</h2>
+<p>You interact with neural networks dozens of times a day:</p>
+<ul><li>Face unlock on your phone</li><li>Spam filtering in your inbox</li><li>Song recommendations on streaming apps</li><li>Cancer detection in medical scans</li><li>Every large language model assistant</li></ul>
+</section>
+<section class="card" id="why-did-this-all-explode-now" data-topic="Why did this all explode now?">
+<h2>Why did this all explode now?</h2>
+<p>Neural networks were invented in the <strong>1950s</strong>. So why did the revolution happen in the 2010s? Three things arrived at the same time:</p>
+<ol><li><strong>Big data:</strong> the internet produced labeled data at massive scale</li><li><strong>GPUs:</strong> gaming hardware turned out to be perfect for AI math</li><li><strong>Better algorithms:</strong> ReLU, dropout and the attention mechanism solved long-standing training problems</li></ol>
+<p>The idea was always there. The tools finally caught up.</p>
+</section>
+<section class="card" id="the-bottom-line" data-topic="The bottom line">
+<h2>The bottom line</h2>
+<p>Neural networks are not magic. They are mathematics, data and iteration at scale. Their power lies in learning representations directly from raw data, improving with every example. Their weakness lies in their opacity, their appetite for data and their computational cost.</p>
+<p>Whether you are in tech, healthcare, finance, marketing or operations, neural networks are already shaping your industry. Understanding them, even at a high level, is no longer a niche skill.</p>
+<p><strong>It is becoming baseline literacy.</strong></p>
+<p><em>Reference: Chapters 8–9, Guide to Intelligent Data Science.</em></p>
+</section>
+<div class="card next"><div><small>Next article</small><a href="naive-bayes.html">Understanding the Naïve Bayes Classifier</a></div><a class="btn fill" href="https://linkedin.com/in/vishwajeet-singh-9560780614" target="_blank" rel="noopener">Discuss on LinkedIn</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+</body>
+</html>

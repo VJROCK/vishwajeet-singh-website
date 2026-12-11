@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I Used Public Hospital Data to Study Emergency Room Wait Times, and What I Found — Vishwajeet Singh</title>
+<meta name="description" content="A reflection on my MIS-690 Applied Capstone at Grand Canyon University, using CMS emergency department data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../articles.html">All articles</a><span class="chip">Healthcare analytics</span><span>November 2026 · 3 min read</span></div>
+<h1>Why I Used Public Hospital Data to Study Emergency Room Wait Times, and What I Found</h1>
+<p class="lede">A reflection on my MIS-690 Applied Capstone at Grand Canyon University, using CMS emergency department data.</p>
+<div class="byline"><strong>Vishwajeet Singh</strong> · Enterprise Architect, Phoenix, Arizona</div>
+</header>
+<section class="card" id="at-a-glance" data-topic="At a glance">
+<h2>At a glance</h2>
+<figure class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><span class="tag">Question</span><b>Why do ED visit times vary so much?</b></div></div></div><svg class="fan" viewBox="0 0 52 100" preserveAspectRatio="none" aria-hidden="true"><path class="c0" d="M4 50C28 50 24 16.6667 50 16.6667"/><path class="c0" d="M4 50C28 50 24 50 50 50"/><path class="c2" d="M4 50C28 50 24 83.3333 50 83.3333"/></svg><span class="wire down c0" aria-hidden="true"></span><div class="col"><div class="cell"><span class="arrow c0" aria-hidden="true"></span><div class="node soft c0"><b>Retail transactions</b><small>Set aside</small></div></div><div class="cell"><span class="arrow c0" aria-hidden="true"></span><div class="node soft c0"><b>Hospital readmissions</b><small>Set aside</small></div></div><div class="cell"><span class="arrow c2" aria-hidden="true"></span><div class="node c2"><b>CMS Timely and Effective Care</b><small>Chosen</small></div></div></div><div class="col"><div class="cell hide"></div><div class="cell hide"></div><div class="cell pair"><span class="wire c2" aria-hidden="true"><i></i></span><div class="node soft c2"><b>Mean-based analysis</b><small>Keeps the outliers in view</small></div></div></div></div><figcaption>Two datasets were tried and dropped before the public CMS data fit the question.</figcaption></figure>
+<div class="liner"><p><b>1-LINER:</b><span>You do not always need millions of rows to find something meaningful. You need a question precise enough to be answerable, and data structured well enough to answer it honestly.</span></p></div>
+</section>
+<section class="card">
+<p>Every data project starts with a question you cannot stop thinking about.</p>
+<p>Mine was simple on the surface: why do some emergency departments get patients in and out in under two hours while others keep them waiting for six? We all experience healthcare as patients. We read the headlines about ER overcrowding. But nobody really sits down with the numbers and asks what the data actually says.</p>
+<p>That question became the foundation of my MIS-690 Applied Capstone Project at Grand Canyon University's Colangelo College of Business, as part of my Master of Science in Business Analytics. The process of answering it taught me more about applied data work than any textbook chapter could.</p>
+</section>
+<section class="card" id="choosing-the-right-data" data-topic="Choosing the right data">
+<h2>Choosing the right data</h2>
+<p>The first real decision in any analytics project is not which model to run. It is which data to trust.</p>
+<p>I went through two datasets before landing on the right one. I tried retail transaction data. I tried hospital readmission records. Both had problems: either the question was not compelling enough, or the dataset did not have the structure to support a meaningful analysis.</p>
+<p>I eventually landed on the CMS Timely and Effective Care dataset, publicly available data from the Centers for Medicare and Medicaid Services covering emergency department visit durations across hundreds of U.S. hospitals. It was recent, it was real, and it had a genuine problem embedded in it: enormous variation in how long patients spend in emergency departments from one hospital to the next, with no obvious explanation on the surface.</p>
+<p>That variation is not a statistical curiosity. For patients, it is the difference between a manageable experience and a crisis. For hospital administrators, it is a quality benchmark with direct financial and regulatory consequences. For data scientists, it is a legitimate applied problem worth solving.</p>
+</section>
+<section class="card" id="what-the-analysis-revealed" data-topic="What the analysis revealed">
+<h2>What the analysis revealed</h2>
+<p>Once I had clean data and a focused question, the analysis became the interesting part.</p>
+<p>The mean-based approach I used, deliberately chosen over the median to capture the full weight of outliers and extreme cases, showed that the differences between high-performing and low-performing emergency departments were not random. There were patterns. Certain hospital types, regions and structural characteristics showed up consistently on both ends of the performance spectrum.</p>
+<p>What surprised me most was how much signal was sitting in a relatively compact dataset. You do not always need millions of rows to find something meaningful. You need a question precise enough to be answerable, and data structured well enough to answer it honestly.</p>
+</section>
+<section class="card" id="what-this-project-reinforced-about-applied-analytics" data-topic="What this project reinforced about applied analytics">
+<h2>What this project reinforced about applied analytics</h2>
+<p>Three things stayed with me that apply far beyond a capstone project.</p>
+<p><strong>First, the data selection decision is underrated.</strong> Most people treat it as a formality before the "real" work begins. It is not. The dataset you choose determines every constraint you will face for the rest of the project. I learned that the hard way by starting over twice.</p>
+<p><strong>Second, mean versus median is never just a statistical preference.</strong> It is a statement about what you think matters. The median protects you from outliers. The mean forces you to account for them. In healthcare, the outliers (the patients who wait six hours, the hospitals that consistently underperform) are exactly the cases that policy and administration need to confront. Hiding them inside a median does not make them disappear.</p>
+<p><strong>Third, public data is underused.</strong> CMS publishes extraordinary datasets that most practitioners never touch because they assume real insights require proprietary data. They do not. Working only with public data pushed me to be more creative, more rigorous and ultimately more confident in my findings, because anyone can replicate them.</p>
+</section>
+<section class="card" id="closing-thought" data-topic="Closing thought">
+<h2>Closing thought</h2>
+<p>I came into this program with fourteen years of enterprise architecture and data engineering behind me. I expected the coursework to feel familiar. What I did not expect was how much the structured discipline of academic research would sharpen the way I approach applied analytics problems in practice.</p>
+<p>The capstone is not just a requirement. It is a forcing function: a chance to take a real-world problem, apply genuine methodology and produce something you can stand behind.</p>
+<p>If you work in data, AI or analytics leadership and have not gone back to formalize your analytical thinking recently, it is worth considering. The practitioner instincts you carry are real. Pairing them with structured methodology makes both sharper.</p>
+<p><strong>What has been the most surprising thing you have learned from working with public datasets?</strong></p>
+</section>
+<div class="card next"><div><small>Next article</small><a href="genai-azure.html">Designing a Production-Ready Generative AI Data Architecture on Azure</a></div><a class="btn fill" href="https://linkedin.com/in/vishwajeet-singh-9560780614" target="_blank" rel="noopener">Discuss on LinkedIn</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+</body>
+</html>

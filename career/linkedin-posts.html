@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Posts — Vishwajeet Singh</title>
+<meta name="description" content="Drafts taken from your own articles, ready to copy, plus a simple plan for posting.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><span class="chip">Career</span><span>9 sections</span></div>
+<h1>LinkedIn Posts</h1>
+<p class="lede">Drafts taken from your own articles, ready to copy, plus a simple plan for posting.</p>
+</header>
+<section class="card" id="ready-to-post-drafts" data-topic="Ready-to-post drafts">
+<h2>Ready-to-post drafts</h2>
+<p>Each draft condenses one of your articles. Read it aloud and change anything that does not sound like you.</p>
+</section>
+<section class="card" id="genai-architecture" data-topic="GenAI architecture">
+<h2>GenAI architecture</h2>
+<div class="liner long"><p><b>POST:</b><span>Most GenAI projects fail before they reach production.
+
+Not because the model was wrong. Because the data architecture was never designed to support them.
+
+Before I call a GenAI system production-ready, it has to pass five questions:
+
+1. Latency: is end-to-end response under 3 seconds?
+2. Accuracy: is retrieval precision above 85% on your own test set?
+3. Cost: is the cost per query within budget?
+4. Governance: is every call logged and traceable?
+5. Resilience: does it degrade gracefully when a part fails?
+
+If you cannot answer yes to all five, it is a demo.
+
+Which one is hardest in your organization?
+
+#GenerativeAI #Azure #EnterpriseArchitecture</span></p></div>
+</section>
+<section class="card" id="token-economics" data-topic="Token economics">
+<h2>Token economics</h2>
+<div class="liner long"><p><b>POST:</b><span>Your cloud bill has a new line item, and most teams can't explain it.
+
+AI token spend leaks in four places:
+
+• Oversized context, sent "just in case"
+• The biggest model for every job
+• Agent loops with no ceiling
+• One shared API key, so nobody owns the bill
+
+The first thing I would fix: measure cost per outcome, not cost per token.
+
+How does your team track AI spend today: by token, by team or by outcome?
+
+#FinOps #AI #CloudCost</span></p></div>
+</section>
+<section class="card" id="ai-ethics" data-topic="AI ethics">
+<h2>AI ethics</h2>
+<div class="liner long"><p><b>POST:</b><span>Every time an employee types a prompt into a GenAI tool, they are making a data decision.
+
+Patient names. Contract terms. Salary details.
+
+Three things to put in place before access, not after an incident:
+
+1. Clear rules for what may enter a prompt
+2. Models with contractual data isolation
+3. Training on prompt hygiene
+
+What does your policy say about prompts?
+
+#AIGovernance #DataPrivacy #ResponsibleAI</span></p></div>
+</section>
+<section class="card" id="public-data" data-topic="Public data">
+<h2>Public data</h2>
+<div class="liner long"><p><b>POST:</b><span>I changed datasets twice before my capstone project worked.
+
+The question was simple: why do some emergency departments see patients in under two hours while others take six?
+
+What I learned:
+
+• Choosing the data is the real first decision
+• Mean or median is a statement about what matters
+• Public data is underused
+
+You do not always need millions of rows. You need a question precise enough to be answerable.
+
+What has a public dataset taught you?
+
+#Healthcare #Analytics #DataScience</span></p></div>
+</section>
+<section class="card" id="start-simple" data-topic="Start simple">
+<h2>Start simple</h2>
+<div class="liner long"><p><b>POST:</b><span>Before you reach for XGBoost or a neural network, try Naïve Bayes as a baseline.
+
+It trains in seconds, works with modest data and explains itself.
+
+If the complex model cannot clearly beat it, you have saved yourself a lot of maintenance.
+
+What is your go-to baseline?
+
+#MachineLearning #DataScience</span></p></div>
+</section>
+<section class="card" id="architecture-decisions" data-topic="Architecture decisions">
+<h2>Architecture decisions</h2>
+<div class="liner long"><p><b>POST:</b><span>The most expensive architecture mistake I see with RAG: treating it as a one-time ETL job.
+
+Stale embeddings produce stale answers.
+
+Design the ingestion for incremental updates from day one, and keep retrieval, reranking and generation as separate parts you can test on their own.
+
+How often is your index refreshed?
+
+#RAG #AIArchitecture #DataEngineering</span></p></div>
+</section>
+<section class="card" id="a-post-that-gets-read" data-topic="A post that gets read">
+<h2>A post that gets read</h2>
+<figure aria-label="Diagram: Post structure" class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Hook</b><small>One surprising line</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Context</b><small>Why you know</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Value</b><small>Three short points</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Question</b><small>Easy to answer</small></div></div></div></div></figure><ul><li><strong>The first two lines decide everything,</strong> because the rest is hidden behind "see more".</li><li><strong>One idea per post.</strong> Save the second idea for next week.</li><li><strong>Put links in a comment or at the end,</strong> and give the value in the post itself.</li><li><strong>Reply to comments the same day.</strong></li></ul>
+</section>
+<section class="card" id="four-week-plan" data-topic="Four-week plan">
+<h2>Four-week plan</h2>
+<div class="tablewrap"><table><thead><tr><th>Week</th><th>Teach</th><th>Show</th><th>Ask</th></tr></thead><tbody><tr><td>1</td><td>GenAI readiness test</td><td>Diagram of the five layers</td><td>Which test is hardest?</td></tr><tr><td>2</td><td>Token economics</td><td>Where the money leaks</td><td>How do you track AI spend?</td></tr><tr><td>3</td><td>Prompt privacy</td><td>Your three controls</td><td>What does your policy say?</td></tr><tr><td>4</td><td>Public data lesson</td><td>A chart from the capstone</td><td>Best public dataset?</td></tr></tbody></table></div>
+</section>
+<div class="card next"><div><small>Next page</small><a href="ai-project.html">AI Project</a></div></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+<script src="../assets/career.js?v=11"></script>
+</body>
+</html>

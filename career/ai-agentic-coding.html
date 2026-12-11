@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agentic Coding — Vishwajeet Singh</title>
+<meta name="description" content="How to get reliable work from a coding agent: give it context, let it check itself, and review what it produces.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><span class="chip">AI and apps</span><span>7 sections</span></div>
+<h1>AI Agentic Coding</h1>
+<p class="lede">How to get reliable work from a coding agent: give it context, let it check itself, and review what it produces.</p>
+</header>
+<section class="card" id="the-loop" data-topic="The loop">
+<h2>The loop</h2>
+<figure aria-label="Diagram: Agentic coding loop" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Brief</b><small>Goal and limits</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Explore</b><small>Read the code first</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Plan</b><small>You agree on it</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Change</b><small>Small steps</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Verify</b><small>Tests and a real run</small></div></div></div><span class="wire c5" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c1"><b>Review</b><small>You own the result</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>The agent writes the code, and you own the result. Give it a way to prove that the change works.</span></p></div>
+</section>
+<section class="card" id="a-good-brief" data-topic="A good brief">
+<h2>A good brief</h2>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>Weak</th><th>Better</th></tr></thead><tbody><tr><td>Goal</td><td>Fix the login</td><td>Users are signed out after 5 minutes. Keep them signed in for 8 hours</td></tr><tr><td>Where</td><td>Somewhere in auth</td><td>Start in <code>src/auth/session.ts</code></td></tr><tr><td>Limits</td><td>(none)</td><td>Do not change the database schema or add packages</td></tr><tr><td>Done when</td><td>It works</td><td>The new expiry test and the existing tests pass</td></tr></tbody></table></div><div class="liner long"><p><b>TEMPLATE:</b><span>Goal: [what should be different for the user]
+Context: [files, links, how to reproduce]
+Limits: [what not to touch]
+Done when: [test, command or behavior that proves it]
+First: read the code and give me a short plan before you change anything.</span></p></div>
+</section>
+<section class="card" id="project-instructions" data-topic="Project instructions">
+<h2>Project instructions</h2>
+<p>Coding agents read an instruction file in the repository, such as <code>CLAUDE.md</code> or <code>AGENTS.md</code>. Keep it short, because it is loaded in every session.</p><ul><li>How to install, run, test and check the project.</li><li>Rules that are not visible in the code, with the reason.</li><li>Things that went wrong before and should not happen again.</li><li>Leave out anything the agent can see by reading the code.</li></ul>
+</section>
+<section class="card" id="let-it-check-itself" data-topic="Let it check itself">
+<h2>Let it check itself</h2>
+<figure aria-label="Diagram: Self-verification" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Change</b><small>One step</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Type check</b><small>Seconds</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Tests</b><small>Minutes</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Run the app</b><small>See the behavior</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Report</b><small>What passed and what did not</small></div></div></div></div><div class="span c5"><b>If a check fails</b><small>The agent reads the error and tries again</small></div></figure><ul><li><strong>Write the failing test first,</strong> then ask for the fix.</li><li><strong>Make checks fast.</strong> A slow test suite means fewer attempts.</li><li><strong>For screens,</strong> let it take a screenshot and compare.</li></ul>
+</section>
+<section class="card" id="reviewing-the-work" data-topic="Reviewing the work">
+<h2>Reviewing the work</h2>
+<ul><li><strong>Read the tests first.</strong> Was one weakened to make it pass?</li><li><strong>Look for things you did not ask for,</strong> such as new packages or unrelated edits.</li><li><strong>Check the edges:</strong> errors, empty input, permissions and concurrency.</li><li><strong>Ask for small changes.</strong> A change too large to review is too large to merge.</li><li><strong>If you cannot explain it, do not merge it.</strong></li></ul>
+</section>
+<section class="card" id="working-safely" data-topic="Working safely">
+<h2>Working safely</h2>
+<ul><li><strong>Use version control and a branch,</strong> so everything can be undone.</li><li><strong>Keep production access and secrets away</strong> from the agent.</li><li><strong>Ask before</strong> deleting, publishing or spending.</li><li><strong>Treat web pages, issues and packages as untrusted,</strong> because they can contain instructions.</li></ul>
+</section>
+<section class="card" id="when-to-do-it-yourself" data-topic="When to do it yourself">
+<h2>When to do it yourself</h2>
+<div class="tablewrap"><table><thead><tr><th>Give to the agent</th><th>Keep for yourself</th></tr></thead><tbody><tr><td>Clear task with a test</td><td>Unclear goal that needs a conversation</td></tr><tr><td>Repeated changes in many files</td><td>Decisions that are hard to reverse</td></tr><tr><td>Tests, scripts and migrations with a dry run</td><td>Security design</td></tr><tr><td>Exploring unfamiliar code</td><td>Final review and the merge</td></tr></tbody></table></div>
+</section>
+<div class="card next"><div><small>Next page</small><a href="google-play-apps.html">Google Play Apps</a></div></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+<script src="../assets/career.js?v=11"></script>
+</body>
+</html>

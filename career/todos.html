@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todos — Vishwajeet Singh</title>
+<meta name="description" content="A simple task list for your job search and study plan. It is saved in this browser only.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><span class="chip">Career</span><span>2 sections</span></div>
+<h1>Todos</h1>
+<p class="lede">A simple task list for your job search and study plan. It is saved in this browser only.</p>
+</header>
+<section class="card" id="my-list" data-topic="My list">
+<h2>My list</h2>
+<form id="todo-form" class="todo-form"><label class="sr" for="todo-new">New task</label><input id="todo-new" placeholder="Add a task" maxlength="200" autocomplete="off"><label class="sr" for="todo-group">List</label><select id="todo-group"><option>Today</option><option>This week</option><option>Later</option></select><button type="submit" class="btn fill">Add</button></form>
+<div class="practice"><span id="todo-count" class="progress" role="status"></span><button type="button" class="small" id="todo-clear">Remove finished</button></div><div id="todo-list"></div>
+</section>
+<section class="card" id="make-it-work-for-you" data-topic="Make it work for you">
+<h2>Make it work for you</h2>
+<ul><li><strong>Start each task with a verb:</strong> "Send resume to Maria", not "resume".</li><li><strong>Keep Today to three tasks.</strong> Move the rest to This week.</li><li><strong>Split anything over two hours</strong> into a first step.</li><li><strong>This list does not sync.</strong> Clearing the browser data removes it, and another device will not show it.</li></ul>
+</section>
+<div class="card next"><div><small>Next page</small><a href="system-design-problems.html">System Design Problems</a></div></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+<script src="../assets/career.js?v=11"></script>
+</body>
+</html>

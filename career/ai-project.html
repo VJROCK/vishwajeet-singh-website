@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Project — Vishwajeet Singh</title>
+<meta name="description" content="A project idea you can build and show: an architecture assistant that answers from your own articles and notes.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><span class="chip">AI and apps</span><span>6 sections</span></div>
+<h1>AI Project</h1>
+<p class="lede">A project idea you can build and show: an architecture assistant that answers from your own articles and notes.</p>
+</header>
+<section class="card" id="the-idea" data-topic="The idea">
+<h2>The idea</h2>
+<p class="todo-note"><strong>This is a proposal, not something you have built.</strong> I chose it because it uses content you already have and covers topics from both job descriptions.</p><p><strong>What it does:</strong> a visitor asks "When should I use Service Bus instead of Event Grid?" and gets a short answer with links to the exact sections on this site.</p><ul><li><strong>Shows:</strong> RAG, evaluation, cost control, observability and deployment on Azure.</li><li><strong>Small enough</strong> to finish in four weeks of evenings.</li><li><strong>Easy to demo</strong> in an interview in two minutes.</li></ul>
+</section>
+<section class="card" id="architecture" data-topic="Architecture">
+<h2>Architecture</h2>
+<figure aria-label="Diagram: AI project architecture" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Website</b><small>Question box</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>API</b><small>Limits and checks</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Search</b><small>Hybrid, top passages</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Model</b><small>Answer from passages</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Response</b><small>With source links</small></div></div></div></div><div class="span c5"><b>Every request is traced</b><small>Time, tokens, cost, sources and feedback</small></div></figure><div class="tablewrap"><table><thead><tr><th>Part</th><th>Suggested choice</th><th>Why</th></tr></thead><tbody><tr><td>Frontend</td><td>Next.js</td><td>Streaming answers, and it is in the job description</td></tr><tr><td>API</td><td>Python with FastAPI, or NestJS</td><td>Pick the one you want to be asked about</td></tr><tr><td>Search</td><td>PostgreSQL with pgvector</td><td>One database, cheap to run</td></tr><tr><td>Model</td><td>A small hosted model first</td><td>Upgrade only if the test set says so</td></tr><tr><td>Hosting</td><td>Azure with Terraform and GitHub Actions</td><td>Matches your certifications</td></tr><tr><td>Monitoring</td><td>OpenTelemetry to Datadog</td><td>A real reason to practice it</td></tr></tbody></table></div>
+</section>
+<section class="card" id="four-week-plan" data-topic="Four-week plan">
+<h2>Four-week plan</h2>
+<div class="tablewrap"><table><thead><tr><th>Week</th><th>Build</th><th>Done when</th></tr></thead><tbody><tr><td>1</td><td>Split the articles, store them, search works</td><td>The right section is in the top 5 for 20 test questions</td></tr><tr><td>2</td><td>Answers with citations, refusal when nothing fits</td><td>40 questions scored, with no invented sources</td></tr><tr><td>3</td><td>Deploy, limits, tracing and a cost dashboard</td><td>You can show the cost of one answer</td></tr><tr><td>4</td><td>Improve the weakest result, write it up</td><td>A two-minute demo and one LinkedIn post</td></tr></tbody></table></div>
+</section>
+<section class="card" id="how-to-measure-it" data-topic="How to measure it">
+<h2>How to measure it</h2>
+<ul><li><strong>Retrieval:</strong> how often is the right section in the top 5?</li><li><strong>Answer:</strong> is every statement supported by a source?</li><li><strong>Refusal:</strong> does it decline questions outside the content?</li><li><strong>Speed and cost:</strong> 95th percentile time, and cost per answer.</li></ul><div class="liner"><p><b>1-LINER:</b><span>Show the test results next to the demo. That is what separates a project from a tutorial.</span></p></div>
+</section>
+<section class="card" id="protect-it" data-topic="Protect it">
+<h2>Protect it</h2>
+<ul><li>Limit requests per visitor and set a monthly budget.</li><li>Answer only from the site content and treat questions as untrusted input.</li><li>Store no personal data, and say so on the page.</li><li>Switch to plain search when the model is not available.</li></ul>
+</section>
+<section class="card" id="interview-story" data-topic="Interview story">
+<h2>Interview story</h2>
+<div class="liner long"><p><b>OUTLINE:</b><span>Problem: my site has 77 topics and people do not know where to look.
+Decision: RAG instead of a long prompt, because [reason].
+Hard part: [what retrieval got wrong at first, and how you found out].
+Result: [retrieval score], [cost per answer], [response time].
+Next: [what you would change for an enterprise client].</span></p></div>
+</section>
+<div class="card next"><div><small>Next page</small><a href="create-resume.html">Create Resume</a></div></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+<script src="../assets/career.js?v=11"></script>
+</body>
+</html>

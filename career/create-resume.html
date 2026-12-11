@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Resume — Vishwajeet Singh</title>
+<meta name="description" content="Edit your resume on the page, check it against a job description, then save it as a PDF.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><span class="chip">Career</span><span>4 sections</span></div>
+<h1>Create Resume</h1>
+<p class="lede">Edit your resume on the page, check it against a job description, then save it as a PDF.</p>
+</header>
+<section class="card" id="your-resume" data-topic="Your resume">
+<h2>Your resume</h2>
+<p>Click any text to edit it. Changes are saved in this browser only. Start over brings back the text of your latest resume. Replace [phone] and [email] before you print. They stay in this browser.</p>
+<div class="btns tools"><button type="button" class="btn fill" id="r-print">Print or save as PDF</button><button type="button" class="btn" id="r-copy">Copy as text</button><button type="button" class="btn" id="r-add">Add a role</button><button type="button" class="btn" id="r-reset">Start over</button></div>
+<div id="resume" class="resume"><p>The resume editor needs JavaScript. Turn it on and reload this page.</p></div>
+</section>
+<section class="card" id="match-it-to-a-job" data-topic="Match it to a job">
+<h2>Match it to a job</h2>
+<p>Paste a job description. The check compares it with the technologies on this site and shows which ones your resume already mentions. Nothing leaves your browser.</p>
+<label for="jd" class="sr">Job description</label><textarea id="jd" rows="7" placeholder="Paste the job description here"></textarea>
+<div class="btns tools"><button type="button" class="btn fill" id="jd-check">Check keywords</button></div><div id="jd-out" role="status"></div>
+</section>
+<section class="card" id="your-ats-keywords" data-topic="Your ATS keywords">
+<h2>Your ATS keywords</h2>
+<p>These are the keywords you gave me. They are already in the Technical keywords part at the end of the resume above. Copy them for online application forms.</p><div class="liner long"><p><b>KEYWORDS:</b><span>Microsoft Azure, Azure Data Factory, Azure Synapse Analytics, Databricks, ADLS Gen2, Power BI, Azure SQL, Cosmos DB, Azure DevOps, Terraform, ARM Templates, Bicep, CI/CD, API Management, REST APIs, Microservices, Azure Monitor, KQL, Azure Virtual Desktop, Azure AD, Entra ID, RBAC, MFA, Cloud Migration, Enterprise Architecture, Solution Architecture, Data Engineering, GenAI, RAG, LLMs, Agentic AI, GCP, BigQuery, Dataflow, Cloud Security, HA/DR</span></p></div><p class="todo-note"><strong>Use them in your bullets too.</strong> A keyword counts more when a role shows where you used it. Remove any that you could not explain in an interview.</p>
+</section>
+<section class="card" id="what-makes-a-resume-work" data-topic="What makes a resume work">
+<h2>What makes a resume work</h2>
+<ul><li><strong>Lead with results.</strong> Start each bullet with a verb and end it with a number: time saved, cost cut, users served.</li><li><strong>Match the job, honestly.</strong> Use the same words as the posting where they are true for you.</li><li><strong>Put the newest role first</strong> and give it the most space. Keep older roles short.</li><li><strong>Keep the layout simple.</strong> One column and standard headings are read reliably by applicant tracking systems.</li><li><strong>Save as PDF</strong> unless the employer asks for Word, and name the file with your name and the role.</li></ul><div class="liner"><p><b>1-LINER:</b><span>Every bullet answers one question: what changed because you were there?</span></p></div>
+</section>
+<div class="card next"><div><small>Next page</small><a href="interview-questions.html">Interview Questions</a></div></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+<script src="../assets/career.js?v=11"></script>
+</body>
+</html>

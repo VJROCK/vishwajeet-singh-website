@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Vishwajeet Singh</title>
+<meta name="description" content="Work you can talk about, told as problem, approach and result.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><span class="chip">Career</span><span>5 sections</span></div>
+<h1>Projects</h1>
+<p class="lede">Work you can talk about, told as problem, approach and result.</p>
+</header>
+<section class="card" id="ai-augmented-qa-automation-pipeline" data-topic="AI-augmented QA automation pipeline">
+<h2>AI-augmented QA automation pipeline</h2>
+<p><strong>Context:</strong> Director of Analytics at ClearWays AI, August to September 2026, for a Phoenix digital agency client.</p><figure aria-label="Diagram: QA automation pipeline" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Change</b><small>Code or content update</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>AI assistance</b><small>Suggests test cases</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Automated tests</b><small>Run in the pipeline</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Review</b><small>A person checks failures</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Release</b><small>With a quality record</small></div></div></div></div></figure><p class="todo-note"><strong>Check this diagram:</strong> your site names the project but not its design. This is a typical shape for such a pipeline, not a record of what you built.</p><h3>Fill in for interviews</h3><ul><li><strong>Problem:</strong> [what was slow or going wrong before]</li><li><strong>My part:</strong> [what you decided and built yourself]</li><li><strong>Result:</strong> [time saved, defects caught or hours of manual testing removed]</li></ul>
+</section>
+<section class="card" id="emergency-department-visit-times" data-topic="Emergency department visit times">
+<h2>Emergency department visit times</h2>
+<p><strong>Context:</strong> MIS-690 applied capstone, M.S. in Business Analytics, Grand Canyon University.</p><p><strong>Problem:</strong> some emergency departments see patients in under two hours while others take six, with no obvious reason.</p><p><strong>Approach:</strong> two datasets were tried and set aside before choosing the public CMS Timely and Effective Care data. The analysis used means on purpose, so extreme cases stayed visible.</p><p><strong>Result:</strong> the differences were not random. Certain hospital types, regions and structural characteristics appeared consistently at both ends.</p><figure class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><span class="tag">Question</span><b>Why do ED visit times vary so much?</b></div></div></div><svg class="fan" viewBox="0 0 52 100" preserveAspectRatio="none" aria-hidden="true"><path class="c0" d="M4 50C28 50 24 16.6667 50 16.6667"/><path class="c0" d="M4 50C28 50 24 50 50 50"/><path class="c2" d="M4 50C28 50 24 83.3333 50 83.3333"/></svg><span class="wire down c0" aria-hidden="true"></span><div class="col"><div class="cell"><span class="arrow c0" aria-hidden="true"></span><div class="node soft c0"><b>Retail transactions</b><small>Set aside</small></div></div><div class="cell"><span class="arrow c0" aria-hidden="true"></span><div class="node soft c0"><b>Hospital readmissions</b><small>Set aside</small></div></div><div class="cell"><span class="arrow c2" aria-hidden="true"></span><div class="node c2"><b>CMS Timely and Effective Care</b><small>Chosen</small></div></div></div><div class="col"><div class="cell hide"></div><div class="cell hide"></div><div class="cell pair"><span class="wire c2" aria-hidden="true"><i></i></span><div class="node soft c2"><b>Mean-based analysis</b><small>Keeps the outliers in view</small></div></div></div></div><figcaption>Two datasets were tried and dropped before the public CMS data fit the question.</figcaption></figure><p><a href="../articles/ed-wait-times.html">Read the article</a></p>
+</section>
+<section class="card" id="generative-ai-data-architecture-on-azure" data-topic="Generative AI data architecture on Azure">
+<h2>Generative AI data architecture on Azure</h2>
+<p><strong>Context:</strong> a five-layer reference architecture, published as an article.</p><p><strong>Problem:</strong> many GenAI projects stall because the data architecture was never designed to support them.</p><p><strong>Approach:</strong> separate the data foundation, retrieval, orchestration and inference, with observability and governance across all of them.</p><p><strong>Use it to show:</strong> how you think about latency, accuracy, cost, governance and resilience before calling something production-ready.</p><figure class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>1. Data foundation</b><small>Bronze, Silver, Gold</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>2. Retrieval</b><small>Chunking, embeddings, hybrid search</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>3. Orchestration</b><small>Specialized agents with clear contracts</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>4. Inference</b><small>Budgets, routing, prompt versions</small></div></div></div></div><div class="span c5"><b>5. Observability and governance</b><small>Lineage, quality, access and inference tracing</small></div><figcaption>Data moves left to right. Layer 5 covers every step, which is why it should be built first.</figcaption></figure><p><a href="../articles/genai-azure.html">Read the article</a></p>
+</section>
+<section class="card" id="this-website" data-topic="This website">
+<h2>This website</h2>
+<p><strong>Context:</strong> a static site with no framework and no build step.</p><p><strong>What it shows:</strong> one data file drives the menus, sidebar and search, and the diagrams are plain HTML that restack on a phone.</p><ul><li><strong>Trade-off to mention:</strong> no framework keeps it fast and cheap to host, at the cost of some repeated page structure.</li></ul>
+</section>
+<section class="card" id="how-to-tell-a-project-story" data-topic="How to tell a project story">
+<h2>How to tell a project story</h2>
+<figure aria-label="Diagram: Project story" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Situation</b><small>One sentence</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Problem</b><small>Why it mattered</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Your decision</b><small>And what you rejected</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Result</b><small>A number</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Lesson</b><small>What you do now</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>Spend a fifth of the time on the background and the rest on what you decided and what changed.</span></p></div>
+</section>
+<div class="card next"><div><small>Next page</small><a href="how-to-get-a-job.html">How to Get a Job</a></div></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+<script src="../assets/career.js?v=11"></script>
+</body>
+</html>

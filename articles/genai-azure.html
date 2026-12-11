@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing a Production-Ready Generative AI Data Architecture on Azure — Vishwajeet Singh</title>
+<meta name="description" content="From RAG pipelines to agentic workflows: the five-layer blueprint that holds up in production, not just in a sandbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../articles.html">All articles</a><span class="chip">AI architecture</span><span>November 2026 · 4 min read</span></div>
+<h1>Designing a Production-Ready Generative AI Data Architecture on Azure</h1>
+<p class="lede">From RAG pipelines to agentic workflows: the five-layer blueprint that holds up in production, not just in a sandbox.</p>
+<div class="byline"><strong>Vishwajeet Singh</strong> · Enterprise Architect, Phoenix, Arizona</div>
+</header>
+<section class="card" id="at-a-glance" data-topic="At a glance">
+<h2>At a glance</h2>
+<figure class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>1. Data foundation</b><small>Bronze, Silver, Gold</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>2. Retrieval</b><small>Chunking, embeddings, hybrid search</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>3. Orchestration</b><small>Specialized agents with clear contracts</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>4. Inference</b><small>Budgets, routing, prompt versions</small></div></div></div></div><div class="span c5"><b>5. Observability and governance</b><small>Lineage, quality, access and inference tracing</small></div><figcaption>Data moves left to right. Layer 5 covers every step, which is why it should be built first.</figcaption></figure>
+<div class="liner"><p><b>1-LINER:</b><span>Generative AI at enterprise scale is an architecture discipline first and a model selection problem second.</span></p></div>
+</section>
+<section class="card" id="the-uncomfortable-truth" data-topic="The uncomfortable truth">
+<h2>The uncomfortable truth</h2>
+<p>Most GenAI projects fail before they reach production.</p>
+<p>Not because the model was wrong. Not because the prompt was bad. Not because the team lacked talent.</p>
+<p>They fail because <strong>the data architecture was never designed to support them.</strong></p>
+<p>Latency spikes. Hallucinated outputs. Governance gaps. Runaway inference costs. These are not AI problems. They are architecture problems, and they are entirely preventable if you design the foundation correctly from day one.</p>
+<p>I have spent the last two years architecting enterprise data platforms on Azure across healthcare, finance and digital marketing. Here is the blueprint that actually works in production, not in a sandbox.</p>
+</section>
+<section class="card" id="why-most-architectures-break-under-genai-workloads" data-topic="Why most architectures break under GenAI workloads">
+<h2>Why most architectures break under GenAI workloads</h2>
+<p>Traditional data platforms were built for dashboards and batch reports. They were never designed for:</p>
+<ul><li><strong>Sub-second retrieval</strong> across millions of unstructured documents</li><li><strong>Dynamic context injection</strong> into live LLM inference calls</li><li><strong>Real-time data freshness</strong> for RAG pipelines</li><li><strong>Prompt governance and auditability</strong> at enterprise scale</li><li><strong>Multi-agent orchestration</strong> across distributed services</li></ul>
+<p>The moment you drop a GenAI workload on a conventional data warehouse, the cracks appear. You need a different mental model entirely.</p>
+</section>
+<section class="card" id="the-five-layer-production-architecture" data-topic="The five-layer production architecture">
+<h2>The five-layer production architecture</h2>
+<p>Here is the architecture I use for enterprise GenAI deployments on Azure. Every layer has a specific job, and skipping any one of them creates a production failure point.</p>
+<h3>Layer 1: Data foundation</h3>
+<p><em>Azure Data Lake Gen2 · Databricks · Azure Data Factory · Delta Lake</em></p>
+<p>This is where everything begins. Your data must be clean, versioned and traceable before a single token reaches an LLM. Implement the <strong>Medallion Architecture</strong>:</p>
+<ul><li><strong>Bronze:</strong> raw ingestion, untouched, fully auditable</li><li><strong>Silver:</strong> cleansed, deduplicated, schema-enforced</li><li><strong>Gold:</strong> business-ready, semantically enriched, AI-consumable</li></ul>
+<p>If your Gold layer is not AI-ready (structured, chunked, tagged and governed), everything downstream fails.</p>
+<h3>Layer 2: Retrieval and vector store</h3>
+<p><em>Azure AI Search · Azure Cosmos DB · Pinecone / Qdrant</em></p>
+<p>This is the engine of your RAG pipeline. Three decisions define retrieval quality:</p>
+<ul><li><strong>Chunking strategy.</strong> Fixed-size vs semantic vs hierarchical chunking. Wrong chunk size means wrong context window, which means hallucination.</li><li><strong>Embedding model selection.</strong> text-embedding-3-large for precision; text-embedding-3-small for cost-sensitive workloads.</li><li><strong>Hybrid search.</strong> Always combine vector similarity with keyword search. Pure vector retrieval misses exact matches. Pure keyword misses semantic intent. Hybrid wins every time.</li></ul>
+<h3>Layer 3: Orchestration</h3>
+<p><em>Azure AI Foundry · Semantic Kernel · LangChain · Azure Logic Apps</em></p>
+<p>This layer manages how your agents think, plan and act. The pattern that scales in production is <strong>agentic decomposition</strong>: break complex tasks into specialized agents with defined tools, memory and handoff protocols.</p>
+<p>Single-agent architectures collapse under enterprise complexity. Multi-agent systems with clear contracts between agents are what you need for production stability.</p>
+<h3>Layer 4: Inference and gateway</h3>
+<p><em>Azure OpenAI · Azure API Management · Azure Key Vault</em></p>
+<p>Your inference layer needs three non-negotiables:</p>
+<ul><li><strong>Rate limiting and cost guardrails.</strong> Set token budgets per tenant, per use case, per day. Uncapped inference bills destroy ROI overnight.</li><li><strong>Model routing.</strong> Route simple queries to smaller models, complex reasoning to larger ones, specialized tasks to fine-tuned models. Smart routing alone can cut cost dramatically.</li><li><strong>Prompt versioning.</strong> Treat prompts like code. Version control them. Test them. Roll back when they break.</li></ul>
+<h3>Layer 5: Observability and governance</h3>
+<p><em>Azure Monitor · Microsoft Purview · Azure Defender · Application Insights</em></p>
+<p>This is the layer most architects build last, and should build first. In production you need to answer five questions instantly:</p>
+<ul><li>Where did this data come from?</li><li>When was it last refreshed?</li><li>What is its quality score?</li><li>Who accessed it and when?</li><li>Why did the model produce this output?</li></ul>
+<p>Without Purview for data lineage, Monitor for pipeline health and Application Insights for inference tracing, you are flying blind. Regulators and enterprise clients will not tolerate that.</p>
+</section>
+<section class="card" id="the-three-architecture-mistakes-i-see-every-time" data-topic="The three architecture mistakes I see every time">
+<h2>The three architecture mistakes I see every time</h2>
+<p><strong>Mistake 1: treating RAG as a one-time ETL job.</strong> RAG pipelines need continuous refresh strategies. Stale embeddings produce stale answers. Design your ingestion layer for incremental updates, not one-time loads.</p>
+<p><strong>Mistake 2: no separation between retrieval and generation.</strong> Teams that bundle retrieval logic inside their LLM prompt chains create unmaintainable systems. Keep retrieval, reranking and generation as separate, independently testable components.</p>
+<p><strong>Mistake 3: skipping the semantic layer.</strong> An LLM cannot reason over data it does not understand. Without a governed semantic layer (defined business terms, entity relationships, data contracts), your AI outputs are untrustworthy and unexplainable.</p>
+</section>
+<section class="card" id="what-production-ready-actually-means" data-topic="What production-ready actually means">
+<h2>What production-ready actually means</h2>
+<p>Before you call any GenAI system production-ready, it must pass this five-point test:</p>
+<div class="tablewrap"><table><thead><tr><th>Test</th><th>Question</th></tr></thead><tbody><tr><td>Latency</td><td>Does end-to-end retrieval and inference complete in under 3 seconds?</td></tr><tr><td>Accuracy</td><td>Is retrieval precision above 85% on your domain-specific eval set?</td></tr><tr><td>Cost</td><td>Is cost per query within the approved business unit budget?</td></tr><tr><td>Governance</td><td>Is every inference call logged, traceable and auditable?</td></tr><tr><td>Resilience</td><td>Does the system degrade gracefully when a component fails?</td></tr></tbody></table></div>
+<p>If you cannot answer yes to all five, it is not production-ready. It is a demo.</p>
+</section>
+<section class="card" id="the-bottom-line" data-topic="The bottom line">
+<h2>The bottom line</h2>
+<p>Generative AI at enterprise scale is an architecture discipline first and a model selection problem second.</p>
+<p>The companies winning with AI in 2026 are not the ones with the best models. They are the ones with the cleanest data foundations, the most observable pipelines and the most disciplined architecture governance.</p>
+<p>Azure gives you every component you need. The blueprint above shows you how to connect them. What separates good implementations from great ones is the judgment to know which layer to build first, and which shortcuts will cost you six months of rework later.</p>
+<p><strong>Build the foundation right. The intelligence follows.</strong></p>
+</section>
+<div class="card next"><div><small>Next article</small><a href="genai-ethics.html">Generative AI at Work: Ethical Risks</a></div><a class="btn fill" href="https://linkedin.com/in/vishwajeet-singh-9560780614" target="_blank" rel="noopener">Discuss on LinkedIn</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+</body>
+</html>

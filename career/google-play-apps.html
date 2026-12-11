@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Play Apps — Vishwajeet Singh</title>
+<meta name="description" content="A place for your Android apps, and a checklist for publishing one.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><span class="chip">AI and apps</span><span>5 sections</span></div>
+<h1>Google Play Apps</h1>
+<p class="lede">A place for your Android apps, and a checklist for publishing one.</p>
+</header>
+<section class="card" id="my-apps" data-topic="My apps">
+<h2>My apps</h2>
+<p class="todo-note"><strong>No apps are listed yet.</strong> I could not find any on your site. Send me the Google Play links and I will add each app with its icon, description and screenshots.</p><h3>What each app entry will show</h3><ul><li>Name, icon and a one-line description.</li><li>The problem it solves and who uses it.</li><li>The architecture: screens, data, backend.</li><li>Your part, the result and a link to Google Play.</li></ul>
+</section>
+<section class="card" id="app-architecture" data-topic="App architecture">
+<h2>App architecture</h2>
+<figure aria-label="Diagram: Android app architecture" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>UI</b><small>Jetpack Compose</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>ViewModel</b><small>Holds the screen state</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Repository</b><small>Chooses the source</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Local database</b><small>Works offline</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Remote API</b><small>Syncs when online</small></div></div></div></div></figure><div class="liner"><p><b>1-LINER:</b><span>Let the local database feed the screen, and let the network update the database. The app then works offline by design.</span></p></div>
+</section>
+<section class="card" id="release-process" data-topic="Release process">
+<h2>Release process</h2>
+<figure aria-label="Diagram: Google Play release process" class="flow tight"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><b>Signed bundle</b><small>AAB, Play App Signing</small></div></div></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c2"><b>Internal test</b><small>Your own devices</small></div></div></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c3"><b>Closed test</b><small>Invited testers</small></div></div></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c4"><b>Production</b><small>Staged rollout</small></div></div></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="col"><div class="cell"><div class="node c5"><b>Monitor</b><small>Crashes, reviews</small></div></div></div></div></figure><ul><li><strong>Start with a small percentage</strong> and increase it while the crash rate stays low.</li><li><strong>You cannot go back to an older version.</strong> Stop the rollout and release a fix with a higher version code.</li></ul>
+</section>
+<section class="card" id="requirements-to-check" data-topic="Requirements to check">
+<h2>Requirements to check</h2>
+<p class="todo-note"><strong>Checked on December 10, 2026.</strong> Google updates these rules, so confirm them in Play Console.</p><ul><li><strong>New personal accounts:</strong> accounts created after November 13, 2023 need a closed test with at least 12 testers, opted in for 14 days in a row, before production.</li><li><strong>Target version:</strong> since August 31, 2026, new apps and updates must target Android 16 (API level 36). Wear OS, TV, Automotive and XR have their own levels.</li><li><strong>Data safety form:</strong> describe what you collect and share, including what your libraries do.</li><li><strong>Privacy policy:</strong> a public link, plus a way to delete an account if the app has accounts.</li></ul><p>Source: <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener">testing requirements</a>, <a href="https://support.google.com/googleplay/android-developer/answer/11926878?hl=en" target="_blank" rel="noopener">target API level</a></p>
+</section>
+<section class="card" id="store-listing-checklist" data-topic="Store listing checklist">
+<h2>Store listing checklist</h2>
+<ol><li>A title that says what the app does.</li><li>A first screenshot that shows the main benefit.</li><li>A short description with one clear sentence.</li><li>Screenshots from a real device, without private data.</li><li>A support email that you read.</li></ol>
+</section>
+<div class="card next"><div><small>Next page</small><a href="professional-profile.html">My Professional Profile</a></div></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+<script src="../assets/career.js?v=11"></script>
+</body>
+</html>

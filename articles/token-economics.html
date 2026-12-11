@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Economics: Why FinOps Now Has to Cover AI Spend — Vishwajeet Singh</title>
+<meta name="description" content="AI token spend is now a real operating expense. Here is where the money leaks and what I would put in place first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="../index.html">Vishwajeet Singh</a><a class="pill" href="../articles.html">Articles</a><a class="pill" href="../index.html#contact">Contact</a></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main">
+<header class="card">
+<div class="meta"><a href="../articles.html">All articles</a><span class="chip">AI strategy</span><span>November 2026 · 3 min read</span></div>
+<h1>Token Economics: Why FinOps Now Has to Cover AI Spend</h1>
+<p class="lede">AI token spend is now a real operating expense. Here is where the money leaks and what I would put in place first.</p>
+<div class="byline"><strong>Vishwajeet Singh</strong> · Enterprise Architect, Phoenix, Arizona</div>
+</header>
+<section class="card" id="at-a-glance" data-topic="At a glance">
+<h2>At a glance</h2>
+<figure class="flow"><div class="flow-in"><div class="col"><div class="cell"><div class="node c1"><span class="tag">Spend</span><b>Token bill</b><small>One new line item</small></div></div></div><svg class="fan" viewBox="0 0 52 100" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M4 50C28 50 24 12.5 50 12.5"/><path class="c2" d="M4 50C28 50 24 37.5 50 37.5"/><path class="c3" d="M4 50C28 50 24 62.5 50 62.5"/><path class="c4" d="M4 50C28 50 24 87.5 50 87.5"/></svg><span class="wire down c1" aria-hidden="true"></span><div class="col two"><div class="cell pair"><span class="arrow c1" aria-hidden="true"></span><div class="node c1"><b>Oversized context</b></div><span class="wire c1" aria-hidden="true"><i></i></span><div class="node soft c1"><b>Cap tokens per request</b></div></div><div class="cell pair"><span class="arrow c2" aria-hidden="true"></span><div class="node c2"><b>Biggest model every time</b></div><span class="wire c2" aria-hidden="true"><i></i></span><div class="node soft c2"><b>Route by difficulty</b></div></div><div class="cell pair"><span class="arrow c3" aria-hidden="true"></span><div class="node c3"><b>Loops with no ceiling</b></div><span class="wire c3" aria-hidden="true"><i></i></span><div class="node soft c3"><b>Budgets and stop conditions</b></div></div><div class="cell pair"><span class="arrow c4" aria-hidden="true"></span><div class="node c4"><b>No attribution</b></div><span class="wire c4" aria-hidden="true"><i></i></span><div class="node soft c4"><b>Tag every call</b></div></div></div></div><figcaption>Four places the money leaks, and the fix for each.</figcaption></figure>
+<div class="liner"><p><b>1-LINER:</b><span>Measure cost per outcome, not cost per token.</span></p></div>
+</section>
+<section class="card">
+<p>Your cloud bill has a new line item, and most teams can't explain it.</p>
+<p>For a decade, FinOps meant one question: what are we paying for compute, storage and network, and who owns it? That discipline is mature. But AI has opened a new frontier. AI token usage has become a major operational expense, yet organizations still lack effective ways to connect AI spending with developer productivity and business outcomes. The FinOps community has noticed, and the FinOps Foundation has forked out a separate Tokenomics Foundation.</p>
+<p>I have spent fourteen years around data platforms and cloud architecture, and this pattern is familiar. A new cost model arrives, usage explodes, and finance finds out at the end of the month.</p>
+</section>
+<section class="card" id="why-a-token-bill-is-different-from-a-cloud-bill" data-topic="Why a token bill is different from a cloud bill">
+<h2>Why a token bill is different from a cloud bill</h2>
+<p>A virtual machine costs roughly the same whether it runs well or badly. A token bill does not behave that way.</p>
+<p>Cost scales with how people use the system: how long the prompts are, how much context gets stuffed in, how many times an agent loops before it finishes. Two teams can use the same model on the same task and see very different bills because one wrote a tighter prompt.</p>
+<p>One enterprise AI leader says token economics keeps coming up in Q4 2026 conversations, and that the era of "token maxing" was very short. Early on, companies celebrated high usage. Now they are asking what that usage bought.</p>
+</section>
+<section class="card" id="where-the-money-quietly-goes" data-topic="Where the money quietly goes">
+<h2>Where the money quietly goes</h2>
+<p>Here is a hypothetical example. A support agent handles one ticket by calling a model six times: classify, retrieve, draft, check, rewrite, summarize. Each call carries the full conversation history. Nobody sees a problem in a demo. At production volume, that design quietly multiplies the cost of every ticket.</p>
+<p>In my experience, spend leaks in four places:</p>
+<ul><li><strong>Oversized context.</strong> Sending everything "just in case" instead of what the task needs.</li><li><strong>The biggest model for every job.</strong> Simple classification does not need your most expensive model.</li><li><strong>Agent loops with no ceiling.</strong> An agent that retries without a budget will keep spending.</li><li><strong>No attribution.</strong> One shared API key, so no one can tell which team or feature drove the bill.</li></ul>
+</section>
+<section class="card" id="what-i-would-put-in-place-first" data-topic="What I would put in place first">
+<h2>What I would put in place first</h2>
+<p><strong>1. Measure cost per outcome, not cost per token.</strong> Tokens are an input. The number leadership cares about is cost per resolved ticket, per report generated, per document reviewed. That is the bridge between AI spend and business value.</p>
+<p><strong>2. Tag every call.</strong> Treat AI usage like any other cloud resource. Team, feature, environment and use case should travel with each request, so the bill can be broken down the way finance already breaks down everything else.</p>
+<p><strong>3. Route by difficulty.</strong> Send simple tasks to smaller, cheaper models and reserve the expensive ones for work that needs them. This is usually the highest-return change.</p>
+<p><strong>4. Set budgets and stop conditions.</strong> Cap tokens per request, per user and per agent run. A loop should hit a limit before it hits your credit line.</p>
+<p><strong>5. Review it on a rhythm.</strong> Put AI spend in the same monthly review as cloud spend, with an owner for each line.</p>
+</section>
+<section class="card" id="the-analytics-angle-most-teams-miss" data-topic="The analytics angle most teams miss">
+<h2>The analytics angle most teams miss</h2>
+<p>This is also a data problem. If you cannot join usage logs to outcomes, you cannot tell whether a dollar of AI spend returned anything. The teams that handle this well treat token telemetry as a first-class dataset, with the same quality, lineage and ownership as any other. As someone who studied business analytics while working in this space, I see that as the real opportunity: analytics leaders are the people best placed to connect cost to value.</p>
+</section>
+<section class="card" id="the-takeaway" data-topic="The takeaway">
+<h2>The takeaway</h2>
+<p>AI is not getting cheaper to ignore. The organizations that win will not be the ones who spend the least. They will be the ones who can say, with data, what each AI dollar bought.</p>
+<p><strong>How is your team tracking AI spend today: by token, by team, or by outcome? I would like to hear what is working.</strong></p>
+</section>
+<div class="card next"><div><small>Next article</small><a href="neural-networks.html">Neural Networks in AI: A 5-Minute Read</a></div><a class="btn fill" href="https://linkedin.com/in/vishwajeet-singh-9560780614" target="_blank" rel="noopener">Discuss on LinkedIn</a></div>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="../assets/site-data.js?v=11"></script>
+<script src="../assets/main.js?v=11"></script>
+</body>
+</html>
