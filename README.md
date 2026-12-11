@@ -29,4 +29,4 @@ Upload the folder to any static host: GitHub Pages, Netlify, Vercel or Azure Sta
 ## Add a technology topic
 Copy a `<section>` in one of the `technologies/` pages and change its `id`, `data-topic` and text. Add it to that area in `assets/site-data.js` so search finds it, and to the list in `technologies.html`.
 
-After changing a file in `assets/`, raise the `?v=16` number on the page links so returning visitors get the new version.
+After changing a file in `assets/`, raise the `?v=18` number on the page links so returning visitors get the new version.

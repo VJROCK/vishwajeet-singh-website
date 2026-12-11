@@ -1577,6 +1577,174 @@ window.SITE = {
           "id": "latency-throughput-and-reliability-trade-offs"
         }
       ]
+    },
+    {
+      "t": "Bank Holding Company (BHC)",
+      "title": "Bank Holding Company (BHC)",
+      "u": "technologies/bhc.html",
+      "summary": "How U.S. bank holding companies are organized, regulated, supervised and measured, with the rules in force in December 2026.",
+      "topics": [
+        {
+          "t": "Introduction to Bank Holding Companies (BHC)",
+          "id": "introduction-to-bank-holding-companies-bhc"
+        },
+        {
+          "t": "Bank Holding Company Act (BHCA) of 1956",
+          "id": "bank-holding-company-act-bhca-of-1956"
+        },
+        {
+          "t": "Federal Reserve Supervision of BHCs",
+          "id": "federal-reserve-supervision-of-bhcs"
+        },
+        {
+          "t": "Organizational Structure of BHCs",
+          "id": "organizational-structure-of-bhcs"
+        },
+        {
+          "t": "Financial Holding Companies (FHCs)",
+          "id": "financial-holding-companies-fhcs"
+        },
+        {
+          "t": "Capital Adequacy and Basel III Requirements",
+          "id": "capital-adequacy-and-basel-iii-requirements"
+        },
+        {
+          "t": "Liquidity Risk Management",
+          "id": "liquidity-risk-management"
+        },
+        {
+          "t": "Credit Risk Management",
+          "id": "credit-risk-management"
+        },
+        {
+          "t": "Market Risk Management",
+          "id": "market-risk-management"
+        },
+        {
+          "t": "Operational Risk Management",
+          "id": "operational-risk-management"
+        },
+        {
+          "t": "Enterprise Risk Management (ERM)",
+          "id": "enterprise-risk-management-erm"
+        },
+        {
+          "t": "Corporate Governance and Board Oversight",
+          "id": "corporate-governance-and-board-oversight"
+        },
+        {
+          "t": "Stress Testing (CCAR and DFAST)",
+          "id": "stress-testing-ccar-and-dfast"
+        },
+        {
+          "t": "Capital Planning Process",
+          "id": "capital-planning-process"
+        },
+        {
+          "t": "Regulatory Reporting (FR Y-9C, FR Y-9LP, FR Y-9SP)",
+          "id": "regulatory-reporting-fr-y-9c-fr-y-9lp-fr-y-9sp"
+        },
+        {
+          "t": "Anti-Money Laundering (AML) and KYC",
+          "id": "anti-money-laundering-aml-and-kyc"
+        },
+        {
+          "t": "Consumer Protection Regulations",
+          "id": "consumer-protection-regulations"
+        },
+        {
+          "t": "Mergers and Acquisitions of Banks",
+          "id": "mergers-and-acquisitions-of-banks"
+        },
+        {
+          "t": "Non-Banking Activities of BHCs",
+          "id": "non-banking-activities-of-bhcs"
+        },
+        {
+          "t": "Internal Controls and Audit Functions",
+          "id": "internal-controls-and-audit-functions"
+        },
+        {
+          "t": "Compliance Risk Management",
+          "id": "compliance-risk-management"
+        },
+        {
+          "t": "Interest Rate Risk (IRRBB)",
+          "id": "interest-rate-risk-irrbb"
+        },
+        {
+          "t": "Asset Liability Management (ALM)",
+          "id": "asset-liability-management-alm"
+        },
+        {
+          "t": "Recovery and Resolution Planning (Living Wills)",
+          "id": "recovery-and-resolution-planning-living-wills"
+        },
+        {
+          "t": "Large Financial Institution (LFI) Rating System",
+          "id": "large-financial-institution-lfi-rating-system"
+        },
+        {
+          "t": "RFI/C(D) Rating Framework",
+          "id": "rfi-c-d-rating-framework"
+        },
+        {
+          "t": "Treasury and Funding Management",
+          "id": "treasury-and-funding-management"
+        },
+        {
+          "t": "Cybersecurity and Information Security",
+          "id": "cybersecurity-and-information-security"
+        },
+        {
+          "t": "Model Risk Management",
+          "id": "model-risk-management"
+        },
+        {
+          "t": "Regulatory Examinations and Inspections",
+          "id": "regulatory-examinations-and-inspections"
+        },
+        {
+          "t": "Dividend and Capital Distribution Policies",
+          "id": "dividend-and-capital-distribution-policies"
+        },
+        {
+          "t": "ESG and Climate Risk in Banking",
+          "id": "esg-and-climate-risk-in-banking"
+        },
+        {
+          "t": "Subsidiary Management and Oversight",
+          "id": "subsidiary-management-and-oversight"
+        },
+        {
+          "t": "Third-Party/Vendor Risk Management",
+          "id": "third-party-vendor-risk-management"
+        },
+        {
+          "t": "Data Governance and Data Quality",
+          "id": "data-governance-and-data-quality"
+        },
+        {
+          "t": "Financial Statements Analysis of BHCs",
+          "id": "financial-statements-analysis-of-bhcs"
+        },
+        {
+          "t": "Bank Performance Metrics (ROA, ROE, NIM, Efficiency Ratio)",
+          "id": "bank-performance-metrics-roa-roe-nim-efficiency-ratio"
+        },
+        {
+          "t": "Resolution and Insolvency Framework",
+          "id": "resolution-and-insolvency-framework"
+        },
+        {
+          "t": "Current U.S. Banking Regulations and Regulatory Updates",
+          "id": "current-u-s-banking-regulations-and-regulatory-updates"
+        },
+        {
+          "t": "Federal Reserve Supervisory Frameworks and Guidance",
+          "id": "federal-reserve-supervisory-frameworks-and-guidance"
+        }
+      ]
     }
   ],
   "architectures": [

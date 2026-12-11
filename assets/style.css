@@ -333,3 +333,13 @@ dialog::backdrop{background:rgba(22,24,40,.45)}
 }
 @media print{.topbar,.side,.rail,.liner button,.next{display:none}.shell{display:block}.card{border:0;padding:8px 0}}
 @media (max-width:360px){.topbar{gap:6px}.topbar>.pill{padding:0 10px}.brand{font-size:15px;margin-right:0}}
+/* ---------- Touch screens: phones and tablets ---------- */
+@media (hover:none) and (pointer:coarse){
+  /* There is no keyboard shortcut to show on a touch screen. */
+  .kbd{display:none}
+  /* iPhone and iPad zoom into fields with text smaller than 16px, so keep them at 16px. */
+  input,textarea,select,.resume .f[contenteditable]{font-size:16px!important}
+  /* Bigger targets for fingers. */
+  .brand{display:inline-flex;align-items:center;min-height:44px}
+  .q input[type=checkbox]{width:22px;height:22px}
+}
