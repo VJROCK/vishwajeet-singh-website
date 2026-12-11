@@ -743,6 +743,22 @@ window.SITE = {
         {
           "t": "Microsoft Azure",
           "id": "microsoft-azure"
+        },
+        {
+          "t": "Azure Functions",
+          "id": "azure-functions"
+        },
+        {
+          "t": "Azure Logic Apps",
+          "id": "azure-logic-apps"
+        },
+        {
+          "t": "Microsoft Foundry (formerly Azure AI Foundry)",
+          "id": "microsoft-foundry-formerly-azure-ai-foundry"
+        },
+        {
+          "t": "Azure App Configuration",
+          "id": "azure-app-configuration"
         }
       ]
     },
@@ -887,6 +903,26 @@ window.SITE = {
         {
           "t": "Scalability and performance engineering",
           "id": "scalability-and-performance-engineering"
+        },
+        {
+          "t": "Technical grooming and refinement",
+          "id": "technical-grooming-and-refinement"
+        },
+        {
+          "t": "Technology evaluation and proofs of concept (POCs)",
+          "id": "technology-evaluation-and-proofs-of-concept-pocs"
+        },
+        {
+          "t": "Code review and deployment readiness",
+          "id": "code-review-and-deployment-readiness"
+        },
+        {
+          "t": "Feature-level technical estimation",
+          "id": "feature-level-technical-estimation"
+        },
+        {
+          "t": "Inbound and outbound data integration",
+          "id": "inbound-and-outbound-data-integration"
         }
       ]
     },
@@ -947,6 +983,10 @@ window.SITE = {
         {
           "t": "AWS CloudFormation and CDK",
           "id": "aws-cloudformation-and-cdk"
+        },
+        {
+          "t": "GitHub Copilot",
+          "id": "github-copilot"
         }
       ]
     },
@@ -1031,6 +1071,10 @@ window.SITE = {
         {
           "t": "Cerner database platforms",
           "id": "cerner-database-platforms"
+        },
+        {
+          "t": "IBM Db2",
+          "id": "ibm-db2"
         }
       ]
     },
@@ -1311,6 +1355,10 @@ window.SITE = {
         {
           "t": "FastAPI and Flask",
           "id": "fastapi-and-flask"
+        },
+        {
+          "t": ".NET Framework to modern .NET migration",
+          "id": "net-framework-to-modern-net-migration"
         }
       ]
     },
@@ -2035,6 +2083,13 @@ window.SITE = {
           "best": true
         },
         {
+          "t": "Azure Architect",
+          "u": "interview/azure-architect.html",
+          "d": "Designs and guides Azure applications, from integration and data to pipelines, APIs and configuration, and keeps teams aligned with the architecture.",
+          "n": 20,
+          "best": true
+        },
+        {
           "t": "Solutions Architect",
           "u": "interview/solutions-architect.html",
           "d": "Turns business needs into a design that teams can build, run and afford, and explains the trade-offs.",
@@ -2393,6 +2448,13 @@ window.SITE = {
           "u": "interview/cloud-architect.html",
           "d": "Designs cloud foundations and workloads on Azure and AWS that are secure, reliable and affordable.",
           "n": 17,
+          "best": true
+        },
+        {
+          "t": "Azure Architect",
+          "u": "interview/azure-architect.html",
+          "d": "Designs and guides Azure applications, from integration and data to pipelines, APIs and configuration, and keeps teams aligned with the architecture.",
+          "n": 20,
           "best": true
         },
         {
