@@ -19,7 +19,10 @@ A static website: plain HTML, CSS and JavaScript with no build step.
 Run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and open http://localhost:8000.
 
 ## Deploy
-Upload the folder to any static host: GitHub Pages, Netlify, Vercel or Azure Static Web Apps.
+The site is live on GitHub Pages at https://vjrock.github.io/vishwajeet-singh-website/. Every push to `main` publishes it within a minute or two.
+
+## Link previews and sitemap
+After adding or renaming pages, run `python3 scripts/seo.py`. It adds link-preview tags to every page and rebuilds `sitemap.xml` and `robots.txt`. Pages marked `noindex` stay out of the sitemap.
 
 ## Add an article
 1. Copy any file in `articles/` and change the text. Each `<section>` with a `data-topic` shows up in the Topics panel.
