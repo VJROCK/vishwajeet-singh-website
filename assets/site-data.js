@@ -2134,6 +2134,13 @@ window.SITE = {
           "n": 11
         },
         {
+          "t": "SQL Server Infrastructure Engineer",
+          "u": "interview/sql-infrastructure-engineer.html",
+          "d": "Upgrades and migrates SQL Server, runs high availability and recovery, and supports .NET, IIS and Windows applications in production.",
+          "n": 39,
+          "best": true
+        },
+        {
           "t": "Systems Administrator",
           "u": "interview/systems-administrator.html",
           "d": "Keeps servers, accounts and daily services running and helps users.",
