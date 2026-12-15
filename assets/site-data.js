@@ -2057,6 +2057,12 @@ window.SITE = {
           "best": true
         },
         {
+          "t": "Azure Cosmos DB Developer",
+          "u": "interview/azure-cosmos-db-developer.html",
+          "d": "Designs, builds and runs Azure Cosmos DB for enterprise applications: data models, partition keys, throughput, change feed, global distribution and production support.",
+          "n": 51
+        },
+        {
           "t": "Director of Analytics",
           "u": "interview/director-of-analytics.html",
           "d": "Leads the analytics function, turns business questions into decisions, and builds teams and trusted data.",
