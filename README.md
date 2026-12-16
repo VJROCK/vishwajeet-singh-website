@@ -32,4 +32,11 @@ After adding or renaming pages, run `python3 scripts/seo.py`. It adds link-previ
 ## Add a technology topic
 Copy a `<section>` in one of the `technologies/` pages and change its `id`, `data-topic` and text. Add it to that area in `assets/site-data.js` so search finds it, and to the list in `technologies.html`.
 
-After changing a file in `assets/`, raise the `?v=21` number on the page links so returning visitors get the new version.
+After changing a file in `assets/`, raise the `?v=22` number on the page links so returning visitors get the new version.
+
+## NEW labels
+New content shows a small NEW label for 2 days, and then the label disappears by itself. Give each new item its time in UTC, from `date -u +%Y-%m-%dT%H:%M:%SZ`:
+- New page, role, article or topic: add `"added": "<time>"` to its entry in `assets/site-data.js`. The menus, cards, search and page heading all pick it up.
+- New questions or sections on an existing page: put `data-added="<time>"` on each new `<div class="q">` or `<section>`, and set `"updated": "<time>"` on that page's entry in `assets/site-data.js`.
+
+Old times can stay. They have no effect after 2 days.

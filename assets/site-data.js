@@ -1947,6 +1947,13 @@ window.SITE = {
           "n": 11
         },
         {
+          "t": "Senior Software Engineer, AI/ML",
+          "u": "interview/senior-software-engineer-ai-ml.html",
+          "d": "Builds AI and machine learning features end to end: RAG, LangGraph, PyTorch, computer vision, data pipelines, deployment and monitoring.",
+          "n": 18,
+          "added": "2026-12-16T18:22:09Z"
+        },
+        {
           "t": "Generative AI Engineer",
           "u": "interview/generative-ai-engineer.html",
           "d": "Builds products with language, image and speech models, from prompt to production.",
@@ -2059,6 +2066,7 @@ window.SITE = {
         {
           "t": "Azure Cosmos DB Developer",
           "u": "interview/azure-cosmos-db-developer.html",
+          "added": "2026-12-15T16:46:51Z",
           "d": "Designs, builds and runs Azure Cosmos DB for enterprise applications: data models, partition keys, throughput, change feed, global distribution and production support.",
           "n": 51
         },

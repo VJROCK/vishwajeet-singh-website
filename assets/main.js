@@ -15,6 +15,24 @@
   };
   const isHere = (u) => u === here;
 
+  // ---- NEW labels ----
+  // In site-data.js, "added" marks a new page or topic and "updated" marks a page with new content inside.
+  // In a page, data-added on a question or section marks that part. Labels disappear 2 days after the time given.
+  const NEW_FOR = 2 * 24 * 60 * 60 * 1000;
+  const fresh = (time) => !!time && Date.now() - Date.parse(time) < NEW_FOR;
+  const NEW = ' <span class="new">New</span>';
+  const newUrls = [];
+  (function walk(o, page) {
+    if (!o || typeof o !== 'object') return;
+    const u = o.u || o.url || (page && o.id ? page + '#' + o.id : '');
+    if (u && fresh(o.added)) newUrls.push(u);
+    if (u && fresh(o.updated)) newUrls.push(u + '#');
+    Object.values(o).forEach((v) => walk(v, u || page));
+  })(S, '');
+  // A link is new when its page or topic is new, or when something inside that page is.
+  const isNew = (u) => newUrls.some((n) => n === u || n.startsWith(u + '#'));
+  const newTag = (u) => (isNew(u) ? NEW : '');
+
   const articles = S.articles.map((a) => ({ t: a.short, u: a.url }));
   // Topics menu: every technology topic by area, then the article topics.
   // Topics menu: main topics in A to Z order, and the subtopics in each one too.
@@ -59,14 +77,14 @@
   const saveStars = () => { try { localStorage.setItem(KEY, JSON.stringify(starred)); } catch (e) { /* keep for this page only */ } };
 
   const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>';
-  const itemHTML = (i) => '<div class="item"><a href="' + esc(href(i.u)) + '"' + (isHere(i.u) ? ' aria-current="page"' : '') + '>' + esc(i.t) + (i.best ? ' <em title="Best match">Best</em>' : '') +
+  const itemHTML = (i) => '<div class="item"><a href="' + esc(href(i.u)) + '"' + (isHere(i.u) ? ' aria-current="page"' : '') + '>' + esc(i.t) + (i.best ? ' <em title="Best match">Best</em>' : '') + newTag(i.u) +
     '</a><button type="button" data-star="' + esc(i.u) + '" aria-pressed="' + starred.includes(i.u) + '" aria-label="Star ' + esc(i.t) + '">' + STAR + '</button></div>';
   const starRank = (u) => { const n = S.starred.indexOf(u); return n < 0 ? S.starred.length : n; };
   const starLabel = (i) => (i.u === 'technologies.html' ? { t: 'Technologies', u: i.u } : i.long ? { t: i.long, u: i.u } : i);
   const starredHTML = () => everything.filter((i) => starred.includes(i.u)).sort((a, b) => starRank(a.u) - starRank(b.u)).map(starLabel).map(itemHTML).join('') ||
     '<p class="none">Nothing starred yet. Use the star next to any menu item.</p>';
   const menuHTML = (m, i) => '<div class="menu' + (m.wide ? ' wide' : '') + (m.clouds ? ' clouds' : '') + '"><button type="button" class="pill' + (m.on ? ' on' : '') + '" aria-expanded="false" aria-controls="drop' + i + '"><span class="lab">' +
-    (m.icon || '') + m.name + '</span><span class="caret" aria-hidden="true">▾</span></button><div class="drop" id="drop' + i + '">' + m.html + '</div></div>';
+    (m.icon || '') + m.name + '</span><span class="caret" aria-hidden="true">▾</span>' + (m.fresh ? NEW : '') + '</button><div class="drop" id="drop' + i + '">' + m.html + '</div></div>';
 
   // ---- Top bar ----
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
@@ -75,7 +93,7 @@
   const contact = (cls) => '<a class="pill ' + cls + '" href="' + href('index.html#contact') + '">Contact</a>';
   bar.innerHTML = '<a class="brand" href="' + root + 'index.html">Vishwajeet Singh</a><nav class="menus" id="menus" aria-label="Main">' +
     [{ name: 'Starred', icon: STAR, on: true, html: starredHTML() }, ...menus.map((m) => ({
-      name: m.name, on: m.on || m.items.some((i) => isHere(i.u)), wide: !!m.groups && !m.narrow, clouds: m.clouds,
+      name: m.name, on: m.on || m.items.some((i) => isHere(i.u)), wide: !!m.groups && !m.narrow, clouds: m.clouds, fresh: m.items.some((i) => isNew(i.u)),
       html: m.groups ? '<div class="cols">' + m.groups.map((g) => '<section><h3>' + esc(g.t) + '</h3>' + g.items.map(itemHTML).join('') + '</section>').join('') + '</div>' : m.items.map(itemHTML).join(''),
     }))].map(menuHTML).join('') + contact('only-small') + li('only-small') + '</nav>' +
     '<button type="button" class="pill round" id="open-search">Search <span class="kbd">' + (mac ? '⌘K' : 'Ctrl K') + '</span></button>' +
@@ -121,7 +139,7 @@
 
   // ---- Left sidebar ----
   const side = $('#side');
-  const sideLink = (i) => '<a href="' + esc(href(i.u)) + '"' + (isHere(i.u) ? ' aria-current="page"' : '') + '>' + esc(i.t) + '</a>';
+  const sideLink = (i) => '<a href="' + esc(href(i.u)) + '"' + (isHere(i.u) ? ' aria-current="page"' : '') + '>' + esc(i.t) + newTag(i.u) + '</a>';
   const techSide = '<h2>Technologies</h2>' + technologies.map(sideLink).join('');
   const archSide = '<h2>Architecture</h2>' + architectures.map(sideLink).join('');
   const careerSide = S.career.map((g) => '<h2>' + esc(g.t) + '</h2>' + g.items.map(sideLink).join('')).join('');
@@ -130,6 +148,15 @@
   const roleSide = (roleGroup ? '<h2>' + esc(roleGroup.t) + '</h2>' + roleGroup.items.map(sideLink).join('') : '') + '<h2>Interview roles</h2>' + [{ t: 'All roles', u: 'interview.html' }, ...S.roles.map((g) => ({ t: g.t, u: 'interview.html#' + g.id }))].map(sideLink).join('') + '<h2>Practice</h2>' + prepGroups[prepGroups.length - 1].items.slice(1).map(sideLink).join('');
   side.innerHTML = here.startsWith('interview') ? roleSide : here.startsWith('architecture') ? archSide + techSide : here.startsWith('technologies') ? techSide + archSide : here.startsWith('career/') ? careerSide : '<h2>Profile</h2>' + [{ t: 'Home', u: 'index.html' }, ...S.profile, { t: 'Contact', u: 'index.html#contact' }].map(sideLink).join('') +
     '<h2>Articles</h2>' + [{ t: 'All articles', u: 'articles.html' }, ...articles].map(sideLink).join('') + archSide + techSide;
+
+  // ---- NEW labels inside the page ----
+  const main = $('main');
+  const siteRoot = new URL(root || '.', location.href).href;
+  const addTag = (el) => { if (el && !$('.new', el)) el.insertAdjacentHTML('beforeend', NEW); };
+  const partIsNew = (el) => fresh(el.dataset.added) || (!!el.id && newUrls.includes(here + '#' + el.id));
+  if (newUrls.includes(here)) addTag($('h1', main));
+  $$('[data-added], section[id]', main).filter(partIsNew).forEach((el) => addTag($('summary, h2, h3, b', el) || el));
+  $$('a[href]', main).filter((a) => !a.closest('p, .btn, .meta') && a.href.startsWith(siteRoot) && isNew(a.href.slice(siteRoot.length))).forEach((a) => addTag($('b', a) || a));
 
   // ---- Right Topics panel ----
   const rail = $('#rail');
@@ -173,9 +200,9 @@
     // The All technologies page lists every topic from every area instead.
     const all = here === 'technologies.html';
     const marks = all ? [] : $$('[data-topic]', $('main'));
-    const entries = all ? topicGroups.filter((g) => !g.art).flatMap((g) => g.items).map((i) => ({ t: i.t, h: href(i.u) })) : marks.map((m) => ({ t: m.dataset.topic, h: '#' + m.id }));
+    const entries = all ? topicGroups.filter((g) => !g.art).flatMap((g) => g.items).map((i) => ({ t: i.t, h: href(i.u), n: isNew(i.u) })) : marks.map((m) => ({ t: m.dataset.topic, h: '#' + m.id, n: partIsNew(m) || $$('[data-added]', m).some(partIsNew) }));
     if (all) toggle.firstChild.textContent = 'All topics';
-    list.innerHTML = entries.map((e) => '<a class="topic" href="' + esc(e.h) + '">' + esc(e.t) + '</a>').join('') + '<p class="count" hidden>No topics match.</p>';
+    list.innerHTML = entries.map((e) => '<a class="topic" href="' + esc(e.h) + '">' + esc(e.t) + (e.n ? NEW : '') + '</a>').join('') + '<p class="count" hidden>No topics match.</p>';
     const links = $$('.topic', list);
     const apply = () => {
       const term = q.value.trim().toLowerCase();
@@ -227,7 +254,7 @@
     const found = (words.length ? index.filter((i) => words.every((w) => (i.t + ' ' + i.d).toLowerCase().includes(w))) : index.filter((i) => !/\/.*#/.test(i.u)));
     const first = (i) => words.length && i.t.toLowerCase().includes(words[0]) ? 0 : 1;
     found.sort((a, b) => first(a) - first(b));
-    hits.innerHTML = found.slice(0, 20).map((i) => '<a href="' + esc(href(i.u)) + '">' + esc(i.t) + '<small>' + esc(i.d) + '</small></a>').join('') ||
+    hits.innerHTML = found.slice(0, 20).map((i) => '<a href="' + esc(href(i.u)) + '">' + esc(i.t) + newTag(i.u) + '<small>' + esc(i.d) + '</small></a>').join('') ||
       '<p>No results. Try a shorter word.</p>';
     sel = 0; mark();
   };

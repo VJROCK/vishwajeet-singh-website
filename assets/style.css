@@ -51,6 +51,10 @@ button{cursor:pointer}
 .clouds section{margin:0!important}
 /* Interview roles */
 .item em,.role em{display:inline-block;padding:1px 7px;border-radius:20px;background:#E4F4EA;color:#17603A;font-size:11.5px;font-style:normal;font-weight:600;white-space:nowrap}
+/* NEW label: main.js adds it and leaves it out after 2 days */
+.new{display:inline-block;padding:1px 5px;border-radius:5px;background:#C2410C;color:#fff;font-size:10px;font-weight:700;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
+.pill{position:relative}
+.pill>.new{position:absolute;top:-7px;right:-5px;font-size:9px}
 .roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
 .role{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
 .role:hover{border-color:var(--accent);background:var(--accent-soft)}
