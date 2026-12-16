@@ -297,6 +297,15 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
     return Math.round(total / 12 * 10) / 10;
   }
 
+  // The posting's name and the resume's name for the same thing, when the resume never uses the posting's one.
+  function naming(group, jd, raw) {
+    const find = group.map((g) => new RegExp('(?<![A-Za-z0-9])' + quote(g).replace(/ /g, '[ -]').replace(/s$/, 's?') + '(?![A-Za-z0-9])', 'i'));
+    const theirs = group.findIndex((g, i) => find[i].test(jd));
+    if (theirs < 0 || find[theirs].test(raw)) return null;
+    const ours = find.findIndex((x) => x.test(raw));
+    return ours < 0 ? null : { theirs: group[theirs], ours: group[ours], find: find[ours] };
+  }
+
   // ---- Score ----
   const DEGREES = [[4, 'a doctorate', /\b(ph\.?\s?d|doctorate|doctoral|doctor of)\b/i], [3, "a master's degree", /\bmaster(?:'|’)?s?\b(?! data| schedule| service)|\bm\.s\.|\bm\.?b\.?a\b|\bMS (?:in|degree)\b|\bM\.?Sc\b/i], [2, "a bachelor's degree", /\bbachelor|\bb\.s\.|\bb\.a\.|\bBS\b|\bBA (?:in|degree)\b|\bB\.?Sc\b|\bB\.?Tech\b|\bB\.?E\.? in\b|\bundergraduate degree|\bfour-year degree/i], [1, "an associate's degree", /\bassociate(?:'|’)?s? degree|\bassociate of\b/i]];
   const CERT = /\b(AWS Certified[A-Za-z :–-]*|Azure (?:Solutions Architect|Administrator|Developer|Data Engineer|AI Engineer)[A-Za-z ]*|(?:AZ|DP|AI|SC|PL|MS)-\d{3}|PMP|CAPM|CISSP|CISM|CISA|CEH|CompTIA [A-Z][a-z+]*\+?|Security\+|CCNA|CCNP|CKA|CKAD|CPA|CFA|CMA|SHRM-(?:CP|SCP)|PHR|CSM|CSPO|PMI-ACP|TOGAF|ITIL(?: v?\d| Foundation)?|Six Sigma (?:Green|Black) Belt|RN license|BLS|ACLS|CDL)(?![A-Za-z0-9])/g;
@@ -332,6 +341,8 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
     doc = doc || readResume(resume, !!file && file.unwrapped);
     const raw = resume, work = partText(doc, ['experience', 'projects']);
     for (const t of terms) { t.have = t.find(raw).length > 0; t.near = !t.have && !!t.rel && t.rel(raw).length > 0; t.proven = t.find(work).length > 0 || (!!t.rel && t.rel(work).length > 0); }
+    // A different name for the same thing (K8s for Kubernetes) counts in part, because many systems match the exact words.
+    for (const g of SAME) { const n = naming(g, jd, raw); if (n) for (const t of terms) if (t.have && t.find(n.ours).length && t.find(n.theirs).length) { t.have = false; t.near = t.alias = true; t.proven = t.proven || t.find(work).length > 0; } }
     const sum = (list, f) => list.reduce((n, t) => n + t.weight * f(t), 0), total = sum(terms, () => 1);
     const got = (t) => (t.have ? 1 : t.near ? 0.7 : 0);
     const hard = terms.filter((t) => t.kind === 'hard'), must = hard.filter((t) => t.zone === 'required'), pool = must.length >= 3 ? must : hard;
@@ -347,7 +358,7 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
     const core = (s) => s.toLowerCase().replace(/\b(senior|sr|junior|jr|lead|staff|principal|i{1,3}|iv|the|of|and|a)\b/g, ' ').split(/[^a-z+#]+/).filter((w) => w.length > 1).map((w) => w.replace(/s$/, ''));
     const want = [...new Set(core(jobTitle || ''))], mine = new Set(core(js.map((j) => j.title).join(' ') + ' ' + doc.tag));
     const titleHit = want.length ? want.filter((w) => mine.has(w)).length / want.length : null;
-    const matched = hard.filter((t) => t.have || t.near), proof = matched.length ? matched.filter((t) => t.proven).length / matched.length : hard.length ? 0 : null;
+    const matched = hard.filter((t) => t.have || t.near), proof = hard.length ? Math.min(1, matched.filter((t) => t.proven).length / (hard.length * 0.7)) : null;
     const bits = [[need ? (years ? Math.min(1, years / need) : 0) : null, 0.4], [titleHit, 0.25], [proof, 0.35]].filter((b) => b[0] !== null);
     parts.push({ key: 'experience', name: 'Experience', weight: 20, score: bits.length ? pct(bits.reduce((n, b) => n + b[0] * b[1], 0) / bits.reduce((n, b) => n + b[1], 0)) : null, note: need ? need + '+ years asked, about ' + years + ' found' : years ? 'About ' + years + ' years found' : 'No job dates found' });
 
@@ -370,13 +381,13 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
     if (jobTitle) align.push({ t: 'Job title', job: jobTitle, you: js.map((j) => j.title).filter(Boolean).slice(0, 3).join('; ') || 'No job titles recognised', ok: titleHit >= 0.6 });
     align.push({ t: 'Education', job: asked ? asked[1][0].toUpperCase() + asked[1].slice(1) : 'Not stated', you: held ? held[1][0].toUpperCase() + held[1].slice(1) : 'No degree recognised', ok: asked ? !!held && held[0] >= asked[0] : null });
     if (certs.length) align.push({ t: 'Certifications', job: certs.join(', '), you: certHit.join(', ') || 'None of these found', ok: certHit.length === certs.length });
-    align.push({ t: 'Skills shown in your work', job: matched.length + ' matched skills', you: matched.filter((t) => t.proven).length + ' appear in your jobs or projects, the rest only in a list', ok: matched.length ? proof >= 0.6 : null });
+    align.push({ t: 'Skills shown in your work', job: matched.length + ' matched skills', you: matched.filter((t) => t.proven).length + ' appear in your jobs or projects, the rest only in a list', ok: matched.length ? matched.filter((t) => t.proven).length / matched.length >= 0.6 : null });
 
     const tips = [], bul = js.flatMap((j) => j.bullets);
     const miss = terms.filter((t) => !t.have && t.kind === 'hard'), missMust = miss.filter((t) => t.zone === 'required' && !t.near);
     if (missMust.length) tips.push(['High', 'Cover the required skills you have but did not mention: ' + missMust.slice(0, 6).map((t) => t.label).join(', ') + '. Leave out any you do not have.']);
     const near = terms.filter((t) => t.near);
-    if (near.length) tips.push(['High', 'Use the posting\'s own words. It says ' + near.slice(0, 4).map((t) => t.label).join(', ') + ', and your resume only shows related tools.']);
+    if (near.length) tips.push(['High', 'Use the posting\'s own words. It says ' + near.slice(0, 4).map((t) => t.label).join(', ') + ', and your resume only has other names or related tools.']);
     const listed = matched.filter((t) => !t.proven).slice(0, 5);
     if (listed.length) tips.push(['Medium', 'Show where you used ' + listed.map((t) => t.label).join(', ') + '. So far your job and project bullets do not mention ' + (listed.length > 1 ? 'them' : 'it') + '.']);
     if (need && years < need) tips.push(['Medium', 'The posting asks for ' + need + '+ years and your dates add up to about ' + years + '. Check that every relevant job has its dates, and lead with your closest experience.']);
@@ -388,7 +399,7 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
     if (!sec(doc, 'summary').length) tips.push(['Medium', 'Add a two or three sentence summary at the top that names your role, your years and your closest skills.']);
     for (const f of format.filter((x) => !x.ok).sort((a, b) => b.cost - a.cost)) tips.push([f.cost >= 10 ? 'High' : 'Low', f.t + '. ' + f.d]);
     tips.sort((a, b) => ['High', 'Medium', 'Low'].indexOf(a[0]) - ['High', 'Medium', 'Low'].indexOf(b[0]));
-    return { score, parts, terms, align, format, tips, years, need, doc, jobs: js };
+    return { score, parts, terms, certs: certs.filter((c) => !certHit.includes(c)), align, format, tips, years, need, doc, jobs: js };
   }
 
   // ---- Rewriting ----
@@ -425,7 +436,7 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
   function worth(text, terms) { return terms.reduce((n, t) => n + (t.find(text).length ? t.weight : 0), 0) + (/\d/.test(text) ? 1.5 : 0); }
   const splitItems = (s) => { const out = ['']; let d = 0; for (const c of s) { if (c === '(') d++; if (c === ')') d--; if (/[,;|•·]/.test(c) && d <= 0) out.push(''); else out[out.length - 1] += c; } return out.map((x) => x.trim().replace(/\.$/, '')).filter(Boolean); };
 
-  function optimize({ doc, terms, jd, jobTitle, years, confirmed = [] }) {
+  function optimize({ doc, terms, jd, jobTitle, years, confirmed = [], certs = [] }) {
     const src = JSON.parse(JSON.stringify(doc)), changes = [], note = (type, title, before, after, id) => changes.push({ n: changes.length, type, title, before, after, id });
     const raw = toText(src), hard = terms.filter((t) => t.kind === 'hard');
 
@@ -456,15 +467,13 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
 
     // The posting's own name for something the resume calls by an exact equivalent
     for (const group of SAME) {
-      const find = group.map((g) => new RegExp('(?<![A-Za-z0-9])' + quote(g).replace(/ /g, '[ -]').replace(/s$/, 's?') + '(?![A-Za-z0-9])', 'i'));
-      const theirs = group.findIndex((g, i) => find[i].test(jd)); if (theirs < 0 || find[theirs].test(raw)) continue;
-      const ours = find.findIndex((r) => r.test(raw)); if (ours < 0) continue;
+      const n = naming(group, jd, raw); if (!n) continue;
       for (const s of src.sections.filter((x) => x.key !== 'skills' && x.key !== 'certs' && x.key !== 'education')) {
-        const b = s.blocks.find((x) => (x.k === 'li' || x.k === 'p') && find[ours].test(x.t)); if (!b) continue;
-        const after = b.t.replace(find[ours], (m) => group[theirs] + ' (' + m + ')');
-        note('Keyword', 'Used the posting\'s name for ' + group[theirs], b.t, after, b.id); b.t = after; break;
+        const b = s.blocks.find((x) => (x.k === 'li' || x.k === 'p') && n.find.test(x.t)); if (!b) continue;
+        const after = b.t.replace(n.find, (m) => n.theirs + ' (' + m + ')');
+        note('Keyword', 'Used the posting\'s name for ' + n.theirs, b.t, after, b.id); b.t = after; break;
       }
-      for (const b of sec(src, 'skills').flatMap((s) => s.blocks)) b.t = b.t.replace(find[ours], (m) => group[theirs] + ' (' + m + ')');
+      for (const b of sec(src, 'skills').flatMap((s) => s.blocks)) b.t = b.t.replace(n.find, (m) => n.theirs + ' (' + m + ')');
     }
 
     // Skills: what the job asks for first, plus skills the resume proves elsewhere or the person confirmed
@@ -472,8 +481,10 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
     let sk = sec(src, 'skills')[0];
     const before = sk ? sk.blocks.map((b) => b.t).join('\n') : '';
     const inSkills = (t) => t.find(before).length > 0;
-    const extra = hard.filter((t) => !inSkills(t) && !t.generic && t.find(body).length).map((t) => t.label);
-    const said = confirmed.filter((c) => !(hard.find((t) => t.label === c) || { find: () => [] }).find(before).length);
+    // A related tool proves the wider skill: Terraform is infrastructure as code.
+    const wider = hard.filter((t) => t.rel && !t.find(raw).length && t.rel(raw).length).map((t) => t.label + ' (' + t.rel(raw)[0] + ')');
+    const extra = [...hard.filter((t) => !inSkills(t) && !t.generic && t.find(body).length).map((t) => t.label), ...wider];
+    const isCert = (c) => certs.includes(c), said = confirmed.filter((c) => !isCert(c) && !wider.some((w) => w.startsWith(c + ' (')) && !(terms.find((t) => t.label === c) || { find: () => [] }).find(before).length);
     const rank = (item) => hard.reduce((n, t) => n + (t.find(item).length ? t.weight : 0), 0);
     if (sk) {
       const labelled = sk.blocks.some((b) => /^[^,:]{2,40}:\s*\S/.test(b.t)), flat = [];
@@ -489,7 +500,7 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
       if (pool.length) { const line = block('skill', (labelled ? 'Other: ' : '') + sorted(pool).join(', ')); labelled ? sk.blocks.push(line) : sk.blocks.unshift(line); }
     } else {
       const all = LEX.filter((e) => e.kind === 'hard' && e.find(body).length).map((e) => e.label);
-      const list = [...new Set([...hard.filter((t) => !t.generic && t.find(body).length).map((t) => t.label), ...said, ...all])].slice(0, 26);
+      const list = [...new Set([...hard.filter((t) => !t.generic && t.find(body).length).map((t) => t.label), ...wider, ...said, ...all])].slice(0, 26);
       if (list.length) { sk = { key: 'skills', title: 'Skills', raw: '', blocks: [block('skill', list.join(', '))] }; src.sections.splice(src.sections.findIndex((s) => s.key !== 'summary') < 0 ? src.sections.length : src.sections.findIndex((s) => s.key !== 'summary'), 0, sk); }
     }
     if (sk) {
@@ -497,6 +508,9 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
       if (after !== before) note('Skills', before ? 'Put the skills this job asks for first' + (extra.length ? ' and added ones already shown in your work: ' + extra.join(', ') : '') : 'Added a Skills section from your own experience', before, after);
       if (said.length) note('Keyword', 'Added skills you confirmed', '', said.join(', '));
     }
+
+    const held = confirmed.filter(isCert);
+    if (held.length) { held.forEach((c) => setSkill(src, c, true, true)); note('Keyword', 'Added certifications you confirmed', '', held.join(', ')); }
 
     // Summary: keep the person's own sentences, add one that points at proven skills
     const work = partText(src, ['experience', 'projects']), js = jobs(src);
@@ -507,7 +521,7 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
       let t = polish(b.t.replace(/^I(?:['’]m| am) an? /i, '').replace(/^I have /i, 'Has '));
       if (!/[.!?]$/.test(t)) t += '.';
       const add = prose(proven.filter((p) => !p.find(sm.blocks.map((x) => x.t).join(' ')).length)).slice(0, 4);
-      if (add.length) t += ' Relevant experience includes ' + joinAnd(add) + '.';
+      if (add.length && !/Relevant experience includes/.test(t)) t += ' Relevant experience includes ' + joinAnd(add) + '.';
       if (plainKey(t) !== plainKey(old)) { b.t = t; note('Summary', 'Pointed the summary at this job', old, t, b.id); }
     } else if (js.length || proven.length) {
       const title = js[0] && js[0].title, y = Math.floor(years), names = prose(proven), a = names.slice(0, 3), z = names.slice(3, 7);
@@ -519,6 +533,19 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
     const now = src.sections.map((s) => s.title).filter((t) => was.includes(t));
     if (now.join() !== was.join()) note('Structure', 'Put sections in the usual order', was.join(', '), now.join(', '));
     return { doc: src, changes };
+  }
+
+  // Add or remove one skill or certification the person confirmed, without touching the rest.
+  function setSkill(doc, label, on, cert) {
+    const key = cert ? 'certs' : 'skills';
+    let s = sec(doc, key)[0];
+    if (!s) { if (!on) return; s = { key, title: cert ? 'Certifications' : 'Skills', raw: '', blocks: [] }; const at = doc.sections.findIndex((x) => (cert ? x.key === 'other' : x.key !== 'summary')); doc.sections.splice(at < 0 ? doc.sections.length : at, 0, s); }
+    if (cert) { s.blocks = s.blocks.filter((b) => b.t !== label); if (on) s.blocks.push({ ...block('p', label), keep: true }); } else {
+      for (const b of s.blocks) if (b.k === 'skill') { const m = b.t.match(/^([^,:]{2,40}:\s*)?(.*)$/s), items = splitItems(m[2]); if (items.includes(label)) b.t = items.length > 1 ? (m[1] || '') + items.filter((x) => x !== label).join(', ') : ''; }
+      s.blocks = s.blocks.filter((b) => b.t);
+      if (on) { const lines = s.blocks.filter((b) => b.k === 'skill'), plain = lines.find((b) => /^Other:/.test(b.t)) || lines.find((b) => !/^[^,:]{2,40}:/.test(b.t)); if (plain) plain.t += ', ' + label; else s.blocks.push(block('skill', (lines.length ? 'Other: ' : '') + label)); }
+    }
+    doc.sections = doc.sections.filter((x) => x.blocks.length);
   }
 
   // Names and numbers in new text that the source text does not have. Used to hold back anything an AI made up.
@@ -683,5 +710,5 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
     return { items, o: pick, ...layout(items, pick, width) };
   }
 
-  return { LEX, readJob, findTerms, readResume, toText, flat, jobs, yearsOf, analyze, optimize, polish, unsupported, letter, layout, fit, STEPS, PAGE, safe, lostText, fitLetter, partText, joinAnd };
+  return { LEX, readJob, findTerms, readResume, toText, flat, jobs, yearsOf, analyze, optimize, setSkill, polish, unsupported, letter, layout, fit, STEPS, PAGE, safe, lostText, fitLetter, partText, joinAnd };
 });

@@ -34,7 +34,7 @@ After adding or renaming pages, run `python3 scripts/seo.py`. It adds link-previ
 ## Add a technology topic
 Copy a `<section>` in one of the `technologies/` pages and change its `id`, `data-topic` and text. Add it to that area in `assets/site-data.js` so search finds it, and to the list in `technologies.html`.
 
-After changing a file in `assets/`, raise the `?v=23` number on the page links so returning visitors get the new version.
+After changing a file in `assets/`, raise the `?v=24` number on the page links so returning visitors get the new version.
 
 ## NEW labels
 New content shows a small NEW label for 2 days, and then the label disappears by itself. Give each new item its time in UTC, from `date -u +%Y-%m-%dT%H:%M:%SZ`:

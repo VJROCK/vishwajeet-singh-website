@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=23">
+<link rel="stylesheet" href="assets/style.css?v=24">
 <!-- seo:start -->
 <link rel="canonical" href="https://vjrock.github.io/vishwajeet-singh-website/ats-resume-checker.html">
 <meta property="og:type" content="website">
@@ -62,11 +62,12 @@
 
 <section class="card" id="optimized-resume" data-topic="3. Optimized resume">
 <h2>3. Optimized resume</h2>
-<p>Choose the most pages you want, then generate. Your jobs, dates and education stay as you wrote them.</p>
+<p>Select the missing skills you really have, choose the most pages you want, then generate. Your jobs, dates and education stay as you wrote them.</p>
 <fieldset class="a-pages"><legend>Resume length</legend>
 <label><input type="radio" name="a-pages" value="1"><span>1 page</span></label><label><input type="radio" name="a-pages" value="2" checked><span>2 pages</span></label><label><input type="radio" name="a-pages" value="3"><span>3 pages</span></label><label><input type="radio" name="a-pages" value="4"><span>4 pages</span></label><label><input type="radio" name="a-pages" value="custom"><span>Custom</span></label>
 <label id="a-custom" hidden>Pages <input type="number" id="a-count" min="1" max="20" value="5" inputmode="numeric"></label>
 </fieldset>
+<div id="a-gaps" class="box a-gaps" hidden></div>
 <details class="a-ai"><summary>Optional: rewrite with Claude AI, using your own API key</summary>
 <p>Without a key, this page uses fixed rules to reorder, reword and match your own text. With a key, Claude also rewrites the summary and bullets and drafts the cover letter.</p>
 <p><strong>This sends your resume and the job description from your browser to Anthropic</strong>, and Anthropic bills your account. The key is kept in this tab only and is never saved to this website. Use it only on a device you trust.</p>
@@ -102,19 +103,20 @@
 <div class="tablewrap"><table><thead><tr><th>Part</th><th>Weight</th><th>What it compares</th></tr></thead><tbody>
 <tr><td>Keyword match</td><td>35%</td><td>Skills, tools and repeated phrases in the posting. Required ones count most.</td></tr>
 <tr><td>Skills</td><td>20%</td><td>The hard skills in the requirements.</td></tr>
-<tr><td>Experience</td><td>20%</td><td>Years from your job dates, how close your job titles are, and whether skills appear in your work.</td></tr>
+<tr><td>Experience</td><td>20%</td><td>Years from your job dates, how close your job titles are, and how many of the skills appear in your work.</td></tr>
 <tr><td>Qualifications</td><td>10%</td><td>Degree level and certifications the posting names.</td></tr>
 <tr><td>ATS formatting</td><td>15%</td><td>Contact details, headings, dates, columns, tables and pictures.</td></tr>
 </tbody></table></div>
+<p>A score of 100% would need every keyword, the years, the title, the degree and the certifications in the posting. Generating a resume rewords and reorders what you already have. It cannot raise the score for things that are not in your resume, unless you select the ones you really have.</p>
 <p>A part the posting says nothing about is left out, and the rest are weighted up.</p>
 </section>
 </main>
 <aside class="rail" id="rail" aria-label="Topics"></aside>
 </div>
 <footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
-<script src="assets/site-data.js?v=23"></script>
-<script src="assets/main.js?v=23"></script>
-<script src="assets/ats-engine.js?v=23"></script>
-<script src="assets/ats.js?v=23"></script>
+<script src="assets/site-data.js?v=24"></script>
+<script src="assets/main.js?v=24"></script>
+<script src="assets/ats-engine.js?v=24"></script>
+<script src="assets/ats.js?v=24"></script>
 </body>
 </html>

@@ -10,8 +10,8 @@
   // ---- Kept for this tab only ----
   const KEY = 'ats-v1', KEYKEY = 'ats-key';
   const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) { /* keep for this page only */ } } };
-  const S = { file: null, confirmed: [], terms: [], before: null, doc: null, changes: [], step: 0, edited: false, original: '', letter: '', letterMade: '', variant: 0, checked: false };
-  const save = () => store.set(KEY, JSON.stringify({ jd: IN.jd.value, title: IN.title.value, company: IN.company.value, resume: IN.resume.value, file: S.file, confirmed: S.confirmed, before: S.before, doc: S.doc, changes: S.changes, edited: S.edited, original: S.original, letter: S.letter, letterMade: S.letterMade, variant: S.variant, checked: S.checked, pages: pageChoice(), custom: $('#a-count').value }));
+  const S = { file: null, confirmed: [], gaps: [], certs: [], last: null, terms: [], before: null, doc: null, changes: [], step: 0, edited: false, original: '', letter: '', letterMade: '', variant: 0, checked: false };
+  const save = () => store.set(KEY, JSON.stringify({ jd: IN.jd.value, title: IN.title.value, company: IN.company.value, resume: IN.resume.value, file: S.file, confirmed: S.confirmed, gaps: S.gaps, certs: S.certs, last: S.last, before: S.before, doc: S.doc, changes: S.changes, edited: S.edited, original: S.original, docJd: S.docJd, letter: S.letter, letterMade: S.letterMade, variant: S.variant, checked: S.checked, pages: pageChoice(), custom: $('#a-count').value }));
 
   // ---- Libraries, loaded the first time they are needed ----
   const CDN = 'https://cdn.jsdelivr.net/npm/';
@@ -127,8 +127,40 @@
 
   const band = (n) => (n >= 75 ? ['good', 'Strong match'] : n >= 55 ? ['mid', 'Partial match'] : ['low', 'Weak match']);
   const svg = (n, cls) => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 120 120" class="a-ring ' + cls + '" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="' + n + ' 100" transform="rotate(-90 60 60)"/></svg>'; return t.content.firstChild; };
+  // Missing keywords as buttons. The same choice shows in the score and next to the Generate button.
+  const picks = (labels) => make('div', 'tags', ...labels.map((l) => {
+    const b = make('button', 'chip a-pick', l); b.type = 'button'; b.dataset.pick = l; b.setAttribute('aria-pressed', String(S.confirmed.includes(l)));
+    b.addEventListener('click', () => {
+      const on = !S.confirmed.includes(l); S.confirmed = on ? [...S.confirmed, l] : S.confirmed.filter((x) => x !== l);
+      $$('[data-pick]').filter((x) => x.dataset.pick === l).forEach((x) => x.setAttribute('aria-pressed', String(on)));
+      // With a resume already generated, change it right away and keep the person's edits.
+      if (current()) { A.setSkill(S.doc, l, on, S.certs.includes(l)); showResume(); refit(false); }
+      forecast(); save();
+    });
+    return b;
+  }));
+  // Is the optimized resume below made from the text that is in the boxes now?
+  const current = () => !!S.doc && S.original === IN.resume.value && S.docJd === IN.jd.value;
+  const job = () => ({ jd: IN.jd.value, jobTitle: IN.title.value.trim(), company: IN.company.value.trim() });
+  const build = (a, i) => A.optimize({ doc: a.doc, terms: a.terms, jd: i.jd, jobTitle: i.jobTitle, years: a.years, confirmed: S.confirmed, certs: a.certs });
+  function gaps(a) {
+    S.gaps = a.terms.filter((t) => !t.have && !(t.near && t.kind === 'hard')).map((t) => t.label); S.certs = a.certs;
+    showGaps();
+  }
+  function showGaps() {
+    const all = [...S.gaps, ...S.certs], box = $('#a-gaps'); box.hidden = !S.checked; if (box.hidden) return;
+    box.replaceChildren(make('h3', '', all.length ? 'This job also asks for' : 'Nothing is missing'),
+      make('p', 'a-hint', all.length ? 'None of these is in your resume, so they hold the score down. Select every one you really have. Leave the rest, because an interviewer will ask.' : 'Every keyword and certification in the posting is already covered.'), picks(all), make('p', 'a-next'));
+    forecast();
+  }
+  function forecast() {
+    const out = $('.a-next'); if (!out) return;
+    if (current()) { out.textContent = 'Your choices update the optimized resume below right away.'; return; }
+    const i = { ...job(), resume: IN.resume.value, file: S.file }, a = A.analyze(i), doc = build(a, i).doc, n = A.analyze({ ...job(), resume: A.toText(doc), doc }).score;
+    out.textContent = 'Score now: ' + a.score + '%. Expected after generating: about ' + n + '%.';
+  }
   function dashboard(a) {
-    const [cls, name] = band(a.score), out = $('#a-dash'); S.terms = a.terms;
+    const [cls, name] = band(a.score), out = $('#a-dash'); S.terms = S.doc ? S.terms : a.terms;
     const score = make('div', 'a-score', make('div', 'a-dial', svg(a.score, cls), make('p', '', make('b', '', a.score + '%'), make('span', '', name))),
       make('div', 'a-bars', ...a.parts.map((p) => {
         const bar = make('div', 'a-track'); if (p.score !== null) { const f = make('i', band(p.score)[0]); f.style.width = p.score + '%'; bar.append(f); }
@@ -136,31 +168,27 @@
       })));
     const have = a.terms.filter((t) => t.have), near = a.terms.filter((t) => t.near), miss = a.terms.filter((t) => !t.have && !t.near);
     const chip = (t, c) => make('span', 'chip ' + c, t.label);
-    const pickable = [...miss, ...near].filter((t) => t.kind === 'hard'), rest = miss.filter((t) => t.kind !== 'hard');
-    const picks = make('div', 'tags', ...pickable.map((t) => {
-      const b = make('button', 'chip a-pick', t.label); b.type = 'button'; b.setAttribute('aria-pressed', String(S.confirmed.includes(t.label)));
-      b.addEventListener('click', () => { const on = !S.confirmed.includes(t.label); S.confirmed = on ? [...S.confirmed, t.label] : S.confirmed.filter((x) => x !== t.label); b.setAttribute('aria-pressed', String(on)); save(); });
-      return b;
-    }));
     const keys = make('div', 'grid2',
       make('div', 'box', make('h3', '', 'Matching keywords (' + have.length + ')'), have.length ? make('div', 'tags', ...have.map((t) => chip(t, 'yes'))) : make('p', '', 'None of the posting\'s keywords were found.')),
-      make('div', 'box', make('h3', '', 'Missing keywords (' + (miss.length + near.length) + ')'), pickable.length ? make('p', 'a-hint', 'Select the skills you really have. They are added to your Skills section when you generate.') : null, picks,
-        near.length ? make('p', 'a-hint', 'Your resume shows related tools for ' + A.joinAnd(near.map((t) => t.label)) + ', so these count in part.') : null,
-        rest.length ? make('p', 'a-hint', 'Also mentioned: ' + rest.map((t) => t.label).join(', ') + '.') : null));
+      make('div', 'box', make('h3', '', 'Missing keywords (' + (miss.length + near.length) + ')'), miss.length + near.length ? make('p', 'a-hint', 'Select the ones you really have. They are added to your resume when you generate.') : make('p', '', 'None. Every keyword was found.'), picks(a.terms.filter((t) => !t.have).map((t) => t.label)),
+        near.length ? make('p', 'a-hint', 'Your resume has another name or a related tool for ' + A.joinAnd(near.map((t) => t.label)) + ', so these count in part. Generating adds the posting\'s own words.') : null));
     const state = (ok) => (ok === null ? make('span', 'a-state', 'For reference') : make('span', 'a-state ' + (ok ? 'yes' : 'no'), ok ? 'Match' : 'Gap'));
     const table = make('table', '', make('thead', '', make('tr', '', ...['Area', 'The job', 'Your resume', 'Result'].map((t) => make('th', '', t)))), make('tbody', '', ...a.align.map((r) => make('tr', '', make('td', '', r.t), make('td', '', r.job), make('td', '', r.you), make('td', '', state(r.ok))))));
     const fix = a.format.filter((f) => !f.ok), fine = a.format.filter((f) => f.ok);
     const fmt = make('div', 'box', make('h3', '', 'Formatting'), fix.length ? make('ul', 'a-fix', ...fix.map((f) => make('li', '', make('b', '', f.t + '. '), f.d))) : make('p', '', 'No formatting problems found.'),
       make('details', '', make('summary', '', fine.length + ' checks passed'), make('ul', '', ...fine.map((f) => make('li', '', f.t)))), S.file ? null : make('p', 'a-hint', 'Columns, tables and pictures can only be checked in an uploaded file.'));
     const tips = make('div', 'box', make('h3', '', 'What to improve'), a.tips.length ? make('ol', 'a-tips', ...a.tips.map(([p, t]) => make('li', '', make('span', 'a-pri ' + p.toLowerCase(), p), t))) : make('p', '', 'Nothing major. Read the posting once more and check the details.'));
-    out.replaceChildren(score, keys, make('h3', '', 'Skills, qualifications and experience'), make('div', 'tablewrap', table), make('div', 'grid2', tips, fmt));
+    const was = S.last && S.last.jd === IN.jd.value && S.last.score !== a.score ? make('p', 'a-was', (a.score > S.last.score ? 'Up' : 'Down') + ' from ' + S.last.score + '% at your last check.') : null;
+    out.replaceChildren(...[score, was].filter(Boolean), keys, make('h3', '', 'Skills, qualifications and experience'), make('div', 'tablewrap', table), make('div', 'grid2', tips, fmt));
   }
   $('#a-check').addEventListener('click', () => {
     const i = inputs(msg[0]); if (!i) return;
     const a = A.analyze(i);
     if (a.terms.length < 3) return say(msg[0], 'Too few skills were found in that job description. Paste the full posting, including the requirements.', true);
-    S.confirmed = S.confirmed.filter((c) => a.terms.some((t) => t.label === c));
-    S.checked = true; dashboard(a); save();
+    S.confirmed = S.confirmed.filter((c) => a.certs.includes(c) || a.terms.some((t) => t.label === c));
+    S.checked = true;
+    // A new job or resume starts a new optimized version. One made earlier stays until then.
+    dashboard(a); gaps(a); S.last = { jd: i.jd, score: a.score }; save();
     $('#ats-score').scrollIntoView();
   });
 
@@ -223,15 +251,16 @@
     if (S.edited && !confirm('Generate again? This replaces the edits you made to the optimized resume.')) return;
     const b = e.currentTarget, ai = !!keyBox.value.trim();
     busy(b, ai ? 'Claude is rewriting…' : 'Generating…', msg[1], async () => {
-      const a = A.analyze(i), { doc, changes } = A.optimize({ doc: a.doc, terms: a.terms, jd: i.jd, jobTitle: i.jobTitle, years: a.years, confirmed: S.confirmed });
+      const a = A.analyze(i), { doc, changes } = build(a, i);
       if (!a.doc.sections.some((s) => s.key === 'experience' || s.key === 'education' || s.key === 'skills')) throw new Error('No standard headings were found in your resume. Put headings such as "Work Experience", "Education" and "Skills" on their own lines, then try again.');
       let aiNote = '';
       if (ai) try { const held = await aiResume(i, doc, changes); if (held) aiNote = held + (held === 1 ? ' AI rewrite was' : ' AI rewrites were') + ' left out for adding a name or number that is not in your resume.'; } catch (x) { aiNote = x.message + ', so this version uses the built-in rules.'; }
       const width = await widthOf();
       const f = A.fit(doc, limit(), a.terms, width, true);
       f.cuts.forEach((c) => changes.push({ n: changes.length, type: 'Length', title: 'Left out to fit ' + pageWord(limit()), before: c.t, after: '', id: c.id, cut: true }));
-      Object.assign(S, { doc, changes, terms: a.terms, before: a.score, original: i.resume, edited: false, years: a.years });
-      if (!S.checked) { S.checked = true; dashboard(a); }
+      Object.assign(S, { doc, changes, terms: a.terms, before: a.score, original: i.resume, docJd: i.jd, edited: false, years: a.years });
+      if (!S.checked) { S.checked = true; dashboard(a); S.last = { jd: i.jd, score: a.score }; }
+      gaps(a);
       showResume(); refit(false, f); save();
       say(msg[1], aiNote);
       $('#a-out').scrollIntoView({ block: 'start' });
@@ -288,6 +317,12 @@
     };
     $('#a-changes').replaceChildren(S.changes.length ? make('ul', 'a-list', ...S.changes.map(row)) : make('p', '', 'No changes were needed. Your wording and order already suit this job.'));
   }
+  // Say plainly why the score is not higher, so a small change does not look like a fault.
+  const left = (a) => {
+    const t = a.terms.filter((x) => !x.have).length, low = a.parts.filter((p) => p.score !== null && p.score < 75 && !['keywords', 'skills', 'format'].includes(p.key)).map((p) => p.name.toLowerCase());
+    const why = [t && t + (t === 1 ? ' keyword' : ' keywords') + ' not in your resume', low.length && 'gaps in ' + A.joinAnd(low)].filter(Boolean);
+    return why.length ? ' Still holding it back: ' + A.joinAnd(why) + '.' + (t ? ' Select any you have in the list above.' : '') : '';
+  };
   let timer; const later = () => { clearTimeout(timer); timer = setTimeout(() => { refit(false); save(); }, 350); };
   async function refit(trim, known) {
     const out = $('#a-fit');
@@ -300,7 +335,7 @@
       out.replaceChildren(make('b', '', f.over ? pageWord(f.pages) + ', over your limit of ' + limit() + '. ' : pageWord(f.pages) + ' of ' + limit() + '. '),
         f.over ? (trim || known ? 'Your job titles, dates and education alone need more room. Choose more pages, or delete what you can spare.' : 'Trim to fit leaves out the least relevant bullets.')
           : f.pages < limit() ? 'Your content does not need more, so nothing was added to fill the space. ' : '',
-        f.over ? '' : ' Estimated score ' + (S.before === null || S.before === a.score ? a.score + '%.' : 'went from ' + S.before + '% to ' + a.score + '%.'),
+        f.over ? '' : ' Estimated score ' + (S.before === null || S.before === a.score ? a.score + '%.' : 'went from ' + S.before + '% to ' + a.score + '%.'), f.over ? '' : left(a),
         A.lostText(all) ? ' The PDF cannot show some letters in your text. Use the DOCX for those.' : '');
       $('#a-trim').hidden = !f.over || !!trim || !!known;
     } catch (e) { out.className = 'bad'; out.textContent = e.message; }
@@ -366,7 +401,7 @@
     const ai = !!keyBox.value.trim(); let done = false;
     busy(e.currentTarget, ai ? 'Claude is writing…' : 'Writing…', msg[2], async () => {
       // Use the optimized resume when there is one, with the person's edits.
-      const a = A.analyze(i), doc = S.doc || A.optimize({ doc: a.doc, terms: a.terms, jd: i.jd, jobTitle: i.jobTitle, years: a.years, confirmed: S.confirmed }).doc;
+      const a = A.analyze(i), doc = S.doc || build(a, i).doc;
       const base = A.letter({ doc, terms: a.terms, jobTitle: i.jobTitle, company: i.company, years: a.years, variant: S.variant });
       let text = base, tell = '';
       if (ai) try {
@@ -395,10 +430,11 @@
   let old = null; try { old = JSON.parse(store.get(KEY)); } catch (e) { /* start empty */ }
   if (old) {
     IN.jd.value = old.jd || ''; IN.title.value = old.title || ''; IN.company.value = old.company || ''; IN.resume.value = old.resume || '';
-    ['file', 'confirmed', 'before', 'doc', 'changes', 'edited', 'original', 'letter', 'letterMade', 'variant', 'checked'].forEach((k) => { if (old[k] !== undefined) S[k] = old[k]; });
+    ['file', 'confirmed', 'gaps', 'certs', 'last', 'before', 'doc', 'changes', 'edited', 'original', 'docJd', 'letter', 'letterMade', 'variant', 'checked'].forEach((k) => { if (old[k] !== undefined) S[k] = old[k]; });
     const p = $('input[name=a-pages][value="' + old.pages + '"]'); if (p) p.checked = true;
     if (old.custom) $('#a-count').value = old.custom; $('#a-custom').hidden = pageChoice() !== 'custom';
     if (S.checked && IN.jd.value && IN.resume.value) dashboard(A.analyze({ jd: IN.jd.value, jobTitle: IN.title.value.trim(), company: IN.company.value.trim(), resume: IN.resume.value, file: S.file }));
+    if (S.checked && IN.jd.value && IN.resume.value) showGaps();
     if (S.doc) { showResume(); refit(false); }
     if (S.letter) showLetter();
   } else {
