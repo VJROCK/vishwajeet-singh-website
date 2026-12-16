@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Prep from Resume — Vishwajeet Singh</title>
+<meta name="description" content="Upload or paste your resume and get the questions an employer would ask about it, with answers from your own experience and a 30-minute timed practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=25">
+<!-- seo:start -->
+<link rel="canonical" href="https://vjrock.github.io/vishwajeet-singh-website/prep-from-resume.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vishwajeet Singh">
+<meta property="og:title" content="Interview Prep from Resume — Vishwajeet Singh">
+<meta property="og:description" content="Upload or paste your resume and get the questions an employer would ask about it, with answers from your own experience and a 30-minute timed practice.">
+<meta property="og:url" content="https://vjrock.github.io/vishwajeet-singh-website/prep-from-resume.html">
+<meta name="twitter:card" content="summary">
+<!-- seo:end -->
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="index.html">Vishwajeet Singh</a><a class="pill" href="articles.html">Articles</a><a class="pill" href="index.html#contact">Contact</a></header>
+<div class="shell tool">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main" id="prep" data-mode="resume">
+<header class="card">
+<h1>Interview Prep from Resume</h1>
+<p class="lede">You sent your resume. Now prepare for the questions an employer will ask about it, with answers from your own experience.</p>
+<p class="byline" id="p-privacy">Your resume is read in this browser and is not uploaded. It is kept only until you close this tab.</p>
+<noscript><p class="todo-note">This page needs JavaScript. Turn it on and reload.</p></noscript>
+</header>
+
+<section class="card" id="your-resume" data-topic="1. Your resume">
+<h2>1. Your resume</h2>
+<div class="box a-in p-one" id="p-drop">
+<div class="a-file"><input type="file" id="p-file" class="sr" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><label for="p-file" class="btn">Upload PDF or DOCX</label><span id="p-file-note" role="status">or drop a file here</span></div>
+<label for="p-resume">Resume text</label>
+<textarea id="p-resume" rows="16" placeholder="Paste your resume, or upload a file and check the text that appears here"></textarea>
+</div>
+<fieldset class="a-pages p-len"><legend>How long do you want to practice?</legend>
+<label><input type="radio" name="p-len" value="15"><span>15 minutes, 15 questions</span></label><label><input type="radio" name="p-len" value="30" checked><span>30 minutes, 30 questions</span></label><label><input type="radio" name="p-len" value="45"><span>45 minutes, 45 questions</span></label><label><input type="radio" name="p-len" value="60"><span>60 minutes, 50 questions</span></label>
+</fieldset>
+<details class="a-ai"><summary>Optional: write the answers with Claude AI, using your own API key</summary>
+<p>Without a key, this page uses fixed rules and a built-in set of questions and answers. With a key, Claude writes questions and fuller answers for your text.</p>
+<p><strong>This sends the text in the boxes above from your browser to Anthropic</strong>, and Anthropic bills your account. The key is kept in this tab only and is never saved to this website. Use it only on a device you trust.</p>
+<label for="p-key">Anthropic API key</label><input id="p-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+</details>
+<div class="btns"><button type="button" class="btn fill" id="p-make">Generate Questions and Answers</button><button type="button" class="btn" id="p-clear">Clear everything</button></div>
+<p class="a-msg" id="p-msg" role="status" hidden></p>
+</section>
+
+<section class="card" id="questions-and-answers" data-topic="2. Questions and answers">
+<h2>2. Questions and answers</h2>
+<p class="a-wait" id="p-wait">Your questions and answers will show here after you generate them.</p>
+<div id="p-out" hidden>
+<p>Read each answer, then say it out loud in your own words. Click an answer to edit it. Replace the <mark>[marked parts]</mark> with your own facts, because only you know them.</p>
+<p id="p-role" hidden></p>
+<div class="a-bar"><p id="p-count" role="status"></p><div class="btns"><button type="button" class="btn fill" id="p-go">Start timed practice</button><button type="button" class="btn" id="p-toggle">Hide all answers</button><button type="button" class="btn" id="p-copy">Copy all</button><button type="button" class="btn" id="p-pdf">Download PDF</button><button type="button" class="btn" id="p-docx">Download DOCX</button></div></div>
+<div id="p-list"></div>
+</div>
+</section>
+
+<section class="card" id="timed-practice" data-topic="3. Timed practice">
+<h2>3. Timed practice</h2>
+<p class="a-wait" id="p-wait2">Generate your questions first. Then you can practice them here against the clock.</p>
+<div id="p-practice" hidden>
+<ol id="p-plan" class="p-plan"></ol>
+<div class="p-clock"><b id="p-time" role="timer">30:00</b><div class="btns"><button type="button" class="btn fill" id="p-start">Start</button><button type="button" class="btn" id="p-reset">Reset</button></div></div>
+<p class="sr" id="p-said" role="status"></p>
+<div class="box p-card" id="p-card"><p class="p-n" id="p-n"></p><h3 id="p-q" tabindex="-1"></h3><div id="p-a" hidden></div><div class="btns"><button type="button" class="btn" id="p-show">Show answer</button><button type="button" class="btn fill" id="p-next">Ready, next</button><button type="button" class="btn" id="p-again">Practice again later</button></div></div>
+</div>
+</section>
+
+<section class="card" id="how-it-works" data-topic="How it works">
+<h2>How it works</h2>
+<p>The page reads your jobs, dates, bullet points, skills, education and certifications. It asks about them the way an interviewer would, and adds the questions nearly every interview has.</p>
+<p>Examples in the answers come only from your resume. Nothing about your past is made up. Where the answer is not in your resume, such as why you left a job, there is a marked part for you to fill in. Sentences about how you work are suggestions, so change the ones that do not fit you.</p>
+<p>Have the job description too? <a href="prep-from-job-description.html">Prepare for questions about that job</a>.</p>
+</section>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="assets/site-data.js?v=25"></script>
+<script src="assets/main.js?v=25"></script>
+<script src="assets/ats-engine.js?v=25"></script>
+<script src="assets/ats-io.js?v=25"></script>
+<script src="assets/prep-bank.js?v=25"></script>
+<script src="assets/prep-engine.js?v=25"></script>
+<script src="assets/prep.js?v=25"></script>
+</body>
+</html>

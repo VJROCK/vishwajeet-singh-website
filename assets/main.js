@@ -91,8 +91,8 @@
   const bar = $('.topbar');
   const li = (cls) => '<a class="pill round outline ' + cls + '" href="' + S.linkedin + '" target="_blank" rel="noopener">LinkedIn <span class="badge" title="Articles published">' + S.articles.length + '</span></a>';
   const contact = (cls) => '<a class="pill ' + cls + '" href="' + href('index.html#contact') + '">Contact</a>';
-  // Pages that are a tab of their own, without a menu.
-  const tools = S.tools.map((i) => '<a class="pill tab' + (isHere(i.u) ? ' on" aria-current="page' : '') + '" href="' + esc(href(i.u)) + '">' + esc(i.t) + newTag(i.u) + '</a>').join('');
+  // Pages that are a tab of their own, without a menu. On wide screens they get a second row in the bar.
+  const tools = '<div class="tabs">' + S.tools.map((i) => '<a class="pill tab' + (isHere(i.u) ? ' on" aria-current="page' : '') + '" href="' + esc(href(i.u)) + '">' + esc(i.t) + newTag(i.u) + '</a>').join('') + '</div>';
   bar.innerHTML = '<a class="brand" href="' + root + 'index.html">Vishwajeet Singh</a><nav class="menus" id="menus" aria-label="Main">' +
     [{ name: 'Starred', icon: STAR, on: true, html: starredHTML() }, ...menus.map((m) => ({
       name: m.name, on: m.on || m.items.some((i) => isHere(i.u)), wide: !!m.groups && !m.narrow, clouds: m.clouds, fresh: m.items.some((i) => isNew(i.u)),

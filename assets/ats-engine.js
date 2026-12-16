@@ -710,5 +710,5 @@ Figma;Adobe Creative Suite=adobe (?:creative (?:suite|cloud)|photoshop|illustrat
     return { items, o: pick, ...layout(items, pick, width) };
   }
 
-  return { LEX, readJob, findTerms, readResume, toText, flat, jobs, yearsOf, analyze, optimize, setSkill, polish, unsupported, letter, layout, fit, STEPS, PAGE, safe, lostText, fitLetter, partText, joinAnd };
+  return { LEX, readJob, findTerms, readResume, toText, flat, jobs, yearsOf, analyze, optimize, setSkill, polish, unsupported, letter, layout, fit, STEPS, PAGE, safe, lostText, fitLetter, partText, joinAnd, worth, prose, live, PASTTENSE, PRESENT, DEGREES, RANGE, when };
 });

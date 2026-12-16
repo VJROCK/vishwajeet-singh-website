@@ -30,6 +30,54 @@ window.SITE = {
           "id": "how-it-works"
         }
       ]
+    },
+    {
+      "t": "Interview Prep from Job Description",
+      "u": "prep-from-job-description.html",
+      "added": "2026-12-16T19:17:18Z",
+      "d": "Paste a job description and get likely interview questions with ready-to-say answers and a timed practice.",
+      "sections": [
+        {
+          "t": "Job description",
+          "id": "job-description"
+        },
+        {
+          "t": "Questions and answers",
+          "id": "questions-and-answers"
+        },
+        {
+          "t": "Timed practice",
+          "id": "timed-practice"
+        },
+        {
+          "t": "How it works",
+          "id": "how-it-works"
+        }
+      ]
+    },
+    {
+      "t": "Interview Prep from Resume",
+      "u": "prep-from-resume.html",
+      "added": "2026-12-16T19:17:18Z",
+      "d": "Upload or paste a resume and get the questions an employer would ask about it, with answers and a timed practice.",
+      "sections": [
+        {
+          "t": "Your resume",
+          "id": "your-resume"
+        },
+        {
+          "t": "Questions and answers",
+          "id": "questions-and-answers"
+        },
+        {
+          "t": "Timed practice",
+          "id": "timed-practice"
+        },
+        {
+          "t": "How it works",
+          "id": "how-it-works"
+        }
+      ]
     }
   ],
   "profile": [
