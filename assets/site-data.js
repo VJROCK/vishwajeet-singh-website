@@ -2,6 +2,36 @@
 // t = label, u = page address. "starred" is what a first-time visitor sees in the Starred menu.
 window.SITE = {
   "linkedin": "https://linkedin.com/in/vishwajeet-singh-9560780614",
+  "tools": [
+    {
+      "t": "ATS Resume Checker",
+      "u": "ats-resume-checker.html",
+      "added": "2026-12-16T18:28:57Z",
+      "d": "Compare a resume with a job description, see an estimated ATS score, and build a tailored resume and cover letter.",
+      "sections": [
+        {
+          "t": "Job and resume",
+          "id": "job-and-resume"
+        },
+        {
+          "t": "ATS score",
+          "id": "ats-score"
+        },
+        {
+          "t": "Optimized resume",
+          "id": "optimized-resume"
+        },
+        {
+          "t": "Cover letter",
+          "id": "cover-letter"
+        },
+        {
+          "t": "How the score works",
+          "id": "how-it-works"
+        }
+      ]
+    }
+  ],
   "profile": [
     {
       "t": "About me",

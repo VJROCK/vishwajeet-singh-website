@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS Resume Checker — Vishwajeet Singh</title>
+<meta name="description" content="Compare a resume with a job description, see an estimated ATS score, then build a tailored resume and cover letter. Files stay in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=23">
+<!-- seo:start -->
+<link rel="canonical" href="https://vjrock.github.io/vishwajeet-singh-website/ats-resume-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vishwajeet Singh">
+<meta property="og:title" content="ATS Resume Checker — Vishwajeet Singh">
+<meta property="og:description" content="Compare a resume with a job description, see an estimated ATS score, then build a tailored resume and cover letter. Files stay in your browser.">
+<meta property="og:url" content="https://vjrock.github.io/vishwajeet-singh-website/ats-resume-checker.html">
+<meta name="twitter:card" content="summary">
+<!-- seo:end -->
+</head>
+<body id="top">
+<!-- The menus, sidebar and Topics panel are built by assets/main.js from assets/site-data.js. These links show if scripts are off. -->
+<header class="topbar"><a class="brand" href="index.html">Vishwajeet Singh</a><a class="pill" href="articles.html">Articles</a><a class="pill" href="index.html#contact">Contact</a></header>
+<div class="shell tool">
+<aside class="side" id="side" aria-label="Site pages"></aside>
+<main class="main" id="ats">
+<header class="card">
+<h1>ATS Resume Checker</h1>
+<p class="lede">Compare your resume with a job description, see what is missing, then build a tailored resume and cover letter.</p>
+<p class="byline" id="a-privacy">Your resume is read in this browser and is not uploaded. It is kept only until you close this tab.</p>
+<noscript><p class="todo-note">This page needs JavaScript. Turn it on and reload.</p></noscript>
+</header>
+
+<section class="card" id="job-and-resume" data-topic="1. Job and resume">
+<h2>1. Job and resume</h2>
+<div class="grid2">
+<div class="box a-in">
+<h3>Job description</h3>
+<div class="a-two">
+<label>Job title<input id="a-title" type="text" autocomplete="off" placeholder="Senior Data Engineer"></label>
+<label>Company<input id="a-company" type="text" autocomplete="off" placeholder="Company name"></label>
+</div>
+<label for="a-jd">Full job description</label>
+<textarea id="a-jd" rows="16" placeholder="Paste the whole posting, including the requirements"></textarea>
+</div>
+<div class="box a-in" id="a-drop">
+<h3>Resume</h3>
+<div class="a-file"><input type="file" id="a-file" class="sr" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><label for="a-file" class="btn">Upload PDF or DOCX</label><span id="a-file-note" role="status">or drop a file here</span></div>
+<label for="a-resume">Resume text</label>
+<textarea id="a-resume" rows="16" placeholder="Paste your resume, or upload a file and check the text that appears here"></textarea>
+</div>
+</div>
+<div class="btns"><button type="button" class="btn fill" id="a-check">Check ATS Score</button><button type="button" class="btn" id="a-clear">Clear everything</button></div>
+<p class="a-msg" id="a-msg1" role="status" hidden></p>
+</section>
+
+<section class="card" id="ats-score" data-topic="2. ATS score">
+<h2>2. ATS score</h2>
+<div id="a-dash"><p class="a-wait">Your score, missing keywords and suggestions will show here after you check.</p></div>
+</section>
+
+<section class="card" id="optimized-resume" data-topic="3. Optimized resume">
+<h2>3. Optimized resume</h2>
+<p>Choose the most pages you want, then generate. Your jobs, dates and education stay as you wrote them.</p>
+<fieldset class="a-pages"><legend>Resume length</legend>
+<label><input type="radio" name="a-pages" value="1"><span>1 page</span></label><label><input type="radio" name="a-pages" value="2" checked><span>2 pages</span></label><label><input type="radio" name="a-pages" value="3"><span>3 pages</span></label><label><input type="radio" name="a-pages" value="4"><span>4 pages</span></label><label><input type="radio" name="a-pages" value="custom"><span>Custom</span></label>
+<label id="a-custom" hidden>Pages <input type="number" id="a-count" min="1" max="20" value="5" inputmode="numeric"></label>
+</fieldset>
+<details class="a-ai"><summary>Optional: rewrite with Claude AI, using your own API key</summary>
+<p>Without a key, this page uses fixed rules to reorder, reword and match your own text. With a key, Claude also rewrites the summary and bullets and drafts the cover letter.</p>
+<p><strong>This sends your resume and the job description from your browser to Anthropic</strong>, and Anthropic bills your account. The key is kept in this tab only and is never saved to this website. Use it only on a device you trust.</p>
+<label for="a-key">Anthropic API key</label><input id="a-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+</details>
+<div class="btns"><button type="button" class="btn fill" id="a-make">Generate Optimized Resume</button></div>
+<p class="a-msg" id="a-msg2" role="status" hidden></p>
+<div id="a-out" hidden>
+<div class="a-bar"><p id="a-fit" role="status"></p><div class="btns"><button type="button" class="btn" id="a-trim" hidden>Trim to fit</button><button type="button" class="btn fill" id="a-pdf">Download PDF</button><button type="button" class="btn fill" id="a-docx">Download DOCX</button><button type="button" class="btn" id="a-copy">Copy text</button></div></div>
+<div class="a-sides">
+<div><h3>Original</h3><div class="a-orig" id="a-orig" tabindex="0" role="region" aria-label="Original resume"></div></div>
+<div><h3>Optimized <small>Click any text to edit. Press Enter in a bullet to add another.</small></h3><div class="a-sheet" id="a-sheet"></div></div>
+</div>
+<h3>Suggested changes</h3>
+<div id="a-changes"></div>
+</div>
+</section>
+
+<section class="card" id="cover-letter" data-topic="4. Cover letter">
+<h2>4. Cover letter</h2>
+<p>Written from the job description and your resume. Generate again for different wording, and edit it before you send it.</p>
+<div class="btns"><button type="button" class="btn fill" id="a-letter">Generate Cover Letter</button></div>
+<p class="a-msg" id="a-msg3" role="status" hidden></p>
+<div id="a-letter-out" hidden>
+<label for="a-text" class="sr">Cover letter text</label><textarea id="a-text" class="a-letter" rows="24"></textarea>
+<div class="a-bar"><p id="a-letter-fit" role="status"></p><div class="btns"><button type="button" class="btn fill" id="a-lpdf">Download PDF</button><button type="button" class="btn fill" id="a-ldocx">Download DOCX</button><button type="button" class="btn" id="a-lcopy">Copy text</button></div></div>
+</div>
+</section>
+
+<section class="card" id="how-it-works" data-topic="How the score works">
+<h2>How the score works</h2>
+<p>The score is an estimate made by this page. Each employer sets up its own system, so no outside tool can show the real number. Use it to compare versions of your resume against the same posting.</p>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>Weight</th><th>What it compares</th></tr></thead><tbody>
+<tr><td>Keyword match</td><td>35%</td><td>Skills, tools and repeated phrases in the posting. Required ones count most.</td></tr>
+<tr><td>Skills</td><td>20%</td><td>The hard skills in the requirements.</td></tr>
+<tr><td>Experience</td><td>20%</td><td>Years from your job dates, how close your job titles are, and whether skills appear in your work.</td></tr>
+<tr><td>Qualifications</td><td>10%</td><td>Degree level and certifications the posting names.</td></tr>
+<tr><td>ATS formatting</td><td>15%</td><td>Contact details, headings, dates, columns, tables and pictures.</td></tr>
+</tbody></table></div>
+<p>A part the posting says nothing about is left out, and the rest are weighted up.</p>
+</section>
+</main>
+<aside class="rail" id="rail" aria-label="Topics"></aside>
+</div>
+<footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
+<script src="assets/site-data.js?v=23"></script>
+<script src="assets/main.js?v=23"></script>
+<script src="assets/ats-engine.js?v=23"></script>
+<script src="assets/ats.js?v=23"></script>
+</body>
+</html>

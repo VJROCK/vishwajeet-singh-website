@@ -91,11 +91,13 @@
   const bar = $('.topbar');
   const li = (cls) => '<a class="pill round outline ' + cls + '" href="' + S.linkedin + '" target="_blank" rel="noopener">LinkedIn <span class="badge" title="Articles published">' + S.articles.length + '</span></a>';
   const contact = (cls) => '<a class="pill ' + cls + '" href="' + href('index.html#contact') + '">Contact</a>';
+  // Pages that are a tab of their own, without a menu.
+  const tools = S.tools.map((i) => '<a class="pill tab' + (isHere(i.u) ? ' on" aria-current="page' : '') + '" href="' + esc(href(i.u)) + '">' + esc(i.t) + newTag(i.u) + '</a>').join('');
   bar.innerHTML = '<a class="brand" href="' + root + 'index.html">Vishwajeet Singh</a><nav class="menus" id="menus" aria-label="Main">' +
     [{ name: 'Starred', icon: STAR, on: true, html: starredHTML() }, ...menus.map((m) => ({
       name: m.name, on: m.on || m.items.some((i) => isHere(i.u)), wide: !!m.groups && !m.narrow, clouds: m.clouds, fresh: m.items.some((i) => isNew(i.u)),
       html: m.groups ? '<div class="cols">' + m.groups.map((g) => '<section><h3>' + esc(g.t) + '</h3>' + g.items.map(itemHTML).join('') + '</section>').join('') + '</div>' : m.items.map(itemHTML).join(''),
-    }))].map(menuHTML).join('') + contact('only-small') + li('only-small') + '</nav>' +
+    }))].map(menuHTML).join('') + tools + contact('only-small') + li('only-small') + '</nav>' +
     '<button type="button" class="pill round" id="open-search">Search <span class="kbd">' + (mac ? '⌘K' : 'Ctrl K') + '</span></button>' +
     contact('ext') + li('ext') +
     '<button type="button" class="pill burger" aria-expanded="false" aria-controls="menus">Menu</button>';
@@ -231,6 +233,7 @@
   // ---- Search (⌘K / Ctrl K) ----
   const index = [
     ...[...S.profile, ...S.expertise, { t: 'Contact', u: 'index.html#contact' }].map((i) => ({ t: i.t, d: 'Profile', u: i.u })),
+    ...S.tools.flatMap((i) => [{ t: i.t, d: i.d, u: i.u }, ...i.sections.map((x) => ({ t: x.t, d: i.t, u: i.u + '#' + x.id }))]),
     ...S.career.flatMap((g) => g.items.flatMap((i) => [{ t: i.t, d: g.t + ' · ' + i.d, u: i.u },
       ...i.sections.map((x) => ({ t: x.t, d: i.t, u: i.u + '#' + x.id }))])),
     ...everything.filter((i) => i.u.startsWith('interview/')).map((i) => ({ t: i.t, d: 'Interview · ' + i.d, u: i.u })),
