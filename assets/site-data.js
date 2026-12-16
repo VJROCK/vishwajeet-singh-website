@@ -35,7 +35,7 @@ window.SITE = {
       "t": "Interview Prep from Job Description",
       "u": "prep-from-job-description.html",
       "added": "2026-12-16T19:17:18Z",
-      "d": "Paste a job description and get likely interview questions with ready-to-say answers and a timed practice.",
+      "d": "Paste a job description and get questions with answers for the Technical, Behavioral / Competency and Hiring Manager rounds.",
       "sections": [
         {
           "t": "Job description",
@@ -59,7 +59,7 @@ window.SITE = {
       "t": "Interview Prep from Resume",
       "u": "prep-from-resume.html",
       "added": "2026-12-16T19:17:18Z",
-      "d": "Upload or paste a resume and get the questions an employer would ask about it, with answers and a timed practice.",
+      "d": "Upload or paste a resume and get questions with answers for the Technical, Behavioral / Competency and Hiring Manager rounds.",
       "sections": [
         {
           "t": "Your resume",

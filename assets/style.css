@@ -353,7 +353,9 @@ textarea{display:block;width:100%;resize:vertical}
 .p-one{margin-bottom:0}
 .p-in+.p-len,.p-one+.p-len{margin-top:18px}
 mark{padding:1px 4px;border-radius:4px;background:#FFF0C2;color:inherit}
-#p-list h3{margin:22px 0 10px}
+#p-list h3{margin:26px 0 2px;font-size:19px}
+#p-list h4{margin:16px 0 8px;font-size:15px;color:var(--accent-dark)}
+.card .p-tabs{margin:14px 0}
 .p-text{margin:0 -6px;padding:2px 6px;border-radius:6px;max-width:76ch;color:var(--body);white-space:pre-wrap;overflow-wrap:anywhere}
 .p-text:hover{background:var(--accent-soft)}
 .p-text:focus{outline:2px solid var(--accent);background:#fff}

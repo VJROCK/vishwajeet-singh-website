@@ -105,16 +105,49 @@
   ];
   const ASK = (topic, company) => ({ q: 'Do you have any questions for us?', a: 'Yes, thank you. First, what would a good result look like after the first six months? Second, what is the biggest challenge the team has right now' + (topic ? ', for example around ' + topic : '') + '? And third, how does the team work together day to day? I would also like to know what the next steps are' + (company ? ' and what you personally like about working at ' + company : '') + '.' });
 
-  // ---- Choose how many from each part, then number them ----
-  function choose(parts, n) {
-    const seen = new Set(), got = parts.map((s) => ({ ...s, left: s.items.filter(Boolean), take: [] }));
-    for (let total = 0; total < n;) {
-      const s = got.filter((x) => x.left.length).sort((a, b) => (a.take.length + 1) / a.w - (b.take.length + 1) / b.w)[0];
-      if (!s) break;
-      const it = s.left.shift(), k = it.q.toLowerCase(); if (seen.has(k)) continue;
-      seen.add(k); s.take.push(it); total++;
-    }
-    return got.filter((s) => s.take.length).flatMap((s) => s.take.map((x) => ({ part: s.t, q: x.q, a: x.a, tip: x.tip || '' })));
+  // Practical questions for any job, for when the text names few skills or tasks.
+  const PRACTICAL = [
+    { q: 'How do you start a new piece of work?', a: 'I make sure I know what the result should be, who needs it and when. I look at what already exists, then split the work into small steps and start with the one that could cause the most trouble. I show a first version early. That way a wrong idea costs an hour and not a week.' },
+    { q: 'How do you check the quality of your own work before you hand it over?', a: 'I compare it with what was asked, point by point. Then I try the unusual cases, not only the normal one, and look at it again after a short break. For important work I ask a colleague to check it. I also say what I did not check, so nobody is surprised later.' },
+    { q: 'A tool or system you depend on stops working. What do you do?', a: 'First I check if it is only me or everyone, and what changed. I report it with the exact error and the time, and tell the people who are waiting. While it is being fixed, I use a safe manual way for urgent work. Afterward I make sure that nothing was lost or entered twice.' },
+    { q: 'How do you choose between two ways of doing something?', a: 'I write down what matters: time, cost, risk and how easy it is to maintain. Then I compare both ways on those points, and I try the uncertain part on a small example. If they are close, I take the simpler one. I note the reason, so that we can change it later if the facts change.' },
+    { q: 'How do you find the cause of a problem that keeps coming back?', a: 'I collect a few real cases and look for what they have in common: time, place, person, input or version. I change one thing at a time, so I know what helped. When I find the cause, I fix that and not only the result. Then I watch it for some time to be sure.' },
+    { q: 'How do you document your work?', a: 'I write for the next person who has to do it without me. That means the purpose, the steps, where things are, and what to do when something fails. I keep it short and update it when the work changes. If someone asks me the same question twice, it belongs in the document.' },
+    { q: 'How do you keep sensitive information safe in your work?', a: 'I only open what I need and only share it with people who should have it. I use approved systems, strong sign-in and a locked screen, and I never send private data through personal accounts. If I am not sure, I ask first. If something goes wrong, I report it right away.' },
+    { q: 'Which part of your daily work would you automate or simplify first?', a: 'I would look for the task that is repeated most, follows clear rules and causes the most small errors. I write down the steps, remove the ones nobody needs, and only then automate. I keep a check at the end, because a fast mistake is still a mistake. Then I measure the time it saves.' },
+    { q: 'How do you estimate how long a task will take?', a: 'I split it into parts that I can picture, compare them with similar work, and add time for review and surprises. I give a range and say what it depends on. If I learn something on the first day that changes it, I say so then. After the work I compare, so that my next estimate is better.' },
+    { q: 'What do you do when the instructions you get are incomplete or contradict each other?', a: 'I do not guess on the important points. I write down what is clear, list the open questions, and suggest an answer for each, so the other person can simply say yes or no. Meanwhile I start on the part that will not change. Then I confirm the final version in writing.' },
+    { q: 'How would you measure if you are doing this job well?', a: 'I would agree with you on two or three simple measures, such as quality, time and how satisfied the people are who use my work. I would look at them every month. I would also ask for feedback directly, because numbers do not show everything.' },
+    { q: 'How do you get useful work done in an area you do not know yet?', a: 'I find the person who knows it best and ask them to show me one real case from start to finish. I take notes, do the next one myself, and let them check it. I learn the rest from the documentation when I need it. After a few rounds I can work alone and improve the notes.' },
+  ];
+  // Questions the future manager likes to ask.
+  const MANAGER = [
+    { q: 'What do you need from me as your manager to do your best work?', a: 'Clear priorities, honest feedback, and a quick answer when something is blocked and I cannot solve it alone. I like a short regular talk, where I bring my progress, my risks and what I need. In return you will hear about problems from me first, not from someone else.' },
+    { q: 'How would your last manager describe you?', a: 'I think my last manager would say [two honest words, such as reliable and calm]. They could count on me to finish what I promised and to say early if something was at risk. They would probably also say that I should [one small thing you are working on], and I am working on that.' },
+    { q: 'What are you looking for in your next job?', a: 'Three things. Work that uses what I am good at, a team that is honest with each other, and room to learn and take on more. I do not expect a perfect place. I want to see that my work matters and that people want to make things better.' },
+    { q: 'Why are you interested in this job now?', a: 'I have reached a point where I want [what is missing today: more responsibility, a new field, a stable team]. This job offers that, and I can bring experience that helps from the beginning. I am choosing carefully, because I want to stay and build something.' },
+    { q: 'What would you do if you joined and found the job was different from what you expected?', a: 'I would first give it a fair chance, because every job looks different from the inside. I would talk with you openly about what I expected and what I see, and ask what the team needs most. Usually the tasks can be adjusted. I would not stay quiet and unhappy.' },
+    { q: 'Are you interviewing with other companies?', a: 'I am looking at a small number of jobs that really fit, and [true status, such as "I am in early talks with one other company"]. This one interests me because of the work and the people I have met so far. If my situation changes, I will tell you in good time.' },
+    { q: 'How do you decide what to work on when I am not available?', a: 'I go by the goals we agreed on. If something is urgent and can be undone, I decide, do it and write you a short note. If it costs a lot, affects other teams or cannot be undone, I reach someone who is allowed to decide. Later we look at it together, so that I learn how you would do it.' },
+    { q: 'What would make you stay here for a long time?', a: 'Good work, fair treatment and the chance to grow. If I see that my ideas are heard and that I learn something every year, I have no reason to look around. I also value a team that helps each other. I prefer to build something over time than to start again every year.' },
+    { q: 'Is there anything that worries you about this role?', a: 'Nothing that would stop me. The part I would want to understand better is [one honest question, such as the workload, the on-call time or how the team is set up]. I prefer to ask now, so we both know what to expect. From what I heard today, I am more interested than before.' },
+  ];
+
+  // ---- Three rounds, with the same number of questions in each ----
+  const ROUNDS = ['Technical Round', 'Behavioral / Competency Round', 'Hiring Manager Round'];
+  // w says how large a part is inside its round. Parts with w 0 only fill up what is missing.
+  function choose(rounds, n) {
+    const seen = new Set();
+    return rounds.flatMap((parts, r) => {
+      const got = parts.map((s) => ({ ...s, left: s.items.filter(Boolean), take: [] }));
+      for (let total = 0; total < n;) {
+        const s = got.filter((x) => x.left.length).sort((a, b) => (a.take.length + 1) / (a.w || 1e-6) - (b.take.length + 1) / (b.w || 1e-6))[0];
+        if (!s) break;
+        const it = s.left.shift(), k = it.q.toLowerCase(); if (seen.has(k)) continue;
+        seen.add(k); s.take.push(it); total++;
+      }
+      return got.filter((s) => s.take.length).flatMap((s) => s.take.map((x) => ({ round: ROUNDS[r], part: s.t, q: x.q, a: x.a, tip: x.tip || '' })));
+    });
   }
 
   // ---- A question about one skill ----
@@ -159,7 +192,7 @@
     }
     return [...new Set(out)];
   }
-  function fromJob({ jd, jobTitle = '', company = '', resume = '', file = null, count = 30, now = new Date() }) {
+  function fromJob({ jd, jobTitle = '', company = '', resume = '', file = null, perRound = 10, now = new Date() }) {
     const { lines, terms } = A.findTerms(jd, jobTitle, company), P = words(resume) >= 40 ? person(resume, file, now) : null;
     const hard = terms.filter((t) => t.kind === 'hard' && !(t.generic && /(?:manager|engineer|analyst|developer|director|specialist|assistant|associate|coordinator|lead|nurse|teacher|officer|administrator|architect|consultant)s?$/i.test(t.label))), known = hard.filter((t) => !t.generic), scope = lines.filter((l) => !l.head && l.zone !== 'noise');
     const name = jobTitle || 'this role', at = company ? ' at ' + company : '', us = company || 'your team', top = prose(known).slice(0, 3);
@@ -194,13 +227,17 @@
       yrs ? { q: 'We ask for ' + yrs + '+ years of experience. How does yours compare?', a: P && P.y ? (P.years >= yrs ? 'My jobs add up to about ' + P.y + ' years, so I meet that. ' : 'My jobs add up to about ' + P.y + (P.y === 1 ? ' year' : ' years') + ', which is less than you ask for, and I want to be open about it. What I can offer is work that is close to this job. ') + tellAll(best(1)) : 'I have [number] years of experience in this kind of work. The most relevant part is [the job or project closest to this role]. Years are only one measure, so I am happy to go through an example in detail, and you can judge the level for yourself.' } : null,
       need && need.terms.some((t) => !t.have && !t.near && t.kind === 'hard' && !t.generic) ? (() => { const m = prose(need.terms.filter((t) => !t.have && !t.near && t.kind === 'hard' && !t.generic)).slice(0, 2); return { q: 'Your resume does not mention ' + joinAnd(m) + '. Is that a problem?', a: 'It is true that ' + joinAnd(m) + (m.length > 1 ? ' are' : ' is') + ' not on my resume, and I do not want to pretend otherwise. ' + (both.length ? 'I do have experience with ' + joinAnd(both) + ', and that gives me a good base. ' : '') + 'I would learn it on a real task with someone from the team, and I would expect to be useful after a few weeks. I can start reading before my first day.' }; })() : null,
     ];
-    const items = choose([
-      { t: 'Opening questions', w: 5, items: [...open.slice(0, 5), fit[0], open[5], fit[1]] },
+    const items = choose([[
       { t: 'Skills in the posting', w: 11, items: [...first, ...second] },
       { t: 'The daily work', w: 6, items: tasks },
-      { t: 'How you work', w: 6, items: [...soft.slice(0, 4).map((s) => softItem(s, P)), HARDER[0], HARDER[1], ...soft.slice(4, 9).map((s) => softItem(s, P)), ...EASY.slice(1)] },
-      { t: 'Closing questions', w: 2.4, items: [ASK(top[0], company), HARDER[3], HARDER[2], EASY[0], HARDER[4]] },
-    ], count);
+      { t: 'Practical questions', w: 0, items: PRACTICAL },
+    ], [
+      { t: 'What the posting asks for', w: 6, items: soft.filter((s) => asked.includes(s[0])).map((s) => softItem(s, P)) },
+      { t: 'Asked in most interviews', w: 5, items: [HARDER[0], HARDER[1], ...soft.filter((s) => !asked.includes(s[0])).slice(0, 5).map((s) => softItem(s, P)), ...EASY.slice(1), ...soft.filter((s) => !asked.includes(s[0])).slice(5).map((s) => softItem(s, P))] },
+    ], [
+      { t: 'You and this job', w: 7, items: [...open.slice(0, 5), fit[0], open[5], fit[1], ...MANAGER] },
+      { t: 'Before you finish', w: 3, items: [HARDER[3], ASK(top[0], company), HARDER[2], EASY[0], HARDER[4]] },
+    ]], perRound);
     return { items, skills: hard.length, duties: duties.length, person: P };
   }
 
@@ -213,7 +250,7 @@
     [/\b(?:resolv|troubleshoot|troubleshot|support|maintain|monitor|administer)\w*/i, (b) => 'Give me more detail on this line: "' + b + '". What was difficult about it?', 'Add the hardest case and how you solved it.', ['With work like this, I check the effect first, get people working again, and then look for the cause.', 'I write down the fix, so the same problem is quicker to solve next time.']],
     [/./, (b) => 'Can you tell me more about this line on your resume: "' + b + '"?', 'Add one detail that only you know.', ['In this kind of work, I make sure I know what a good result looks like before I start.', 'I keep the people who depend on it informed as I go.']],
   ];
-  function fromResume({ resume, file = null, count = 30, now = new Date() }) {
+  function fromResume({ resume, file = null, perRound = 10, now = new Date() }) {
     const P = person(resume, file, now), { jobs, me, skills } = P, shownSkills = strong(P, 4), all = () => true;
     const big = (n) => pick(P, all, n, (p) => skills.reduce((s, e) => s + (e.find(p.t).length ? 0.5 : 0), 0));
     const proven = skills.filter((s) => s.proof.length), tops = proven.slice(0, 1);
@@ -266,21 +303,25 @@
     ].filter(Boolean);
 
     const proof = SOFT.filter((s) => P.points.some((p) => s[3].test(p.t))), other = SOFT.filter((s) => !proof.includes(s));
-    const items = choose([
-      { t: 'Opening questions', w: 4, items: open },
-      { t: 'Your jobs', w: 4, items: [history[0], left[0], ...history.slice(1, 3), ...left.slice(1), ...history.slice(3)] },
-      { t: 'Lines on your resume', w: 8, items: lines },
-      { t: 'Your skills', w: 7, items: mix },
-      { t: 'Education and certifications', w: 2.6, items: study },
-      { t: 'How you work', w: 5, items: [...proof.slice(0, 4).map((s) => softItem(s, P)), HARDER[0], HARDER[1], ...proof.slice(4).map((s) => softItem(s, P)), ...EASY.slice(1), ...other.map((s) => softItem(s, P))] },
-      { t: 'Closing questions', w: 2.4, items: [ASK('', ''), { q: 'Why should we hire you?', a: say(shownSkills.length ? 'I bring real experience with ' + joinAnd(shownSkills.slice(0, 3)) + '.' : 'I bring experience I can show with examples.', tellAll(big(2)), 'I keep people informed and finish what I start, so you would see useful work early.') }, HARDER[3], HARDER[2], EASY[0], HARDER[4]] },
-    ], count);
+    const items = choose([[
+      { t: 'Your skills', w: 6, items: mix },
+      { t: 'Lines on your resume', w: 4, items: lines },
+      { t: 'Practical questions', w: 0, items: PRACTICAL },
+    ], [
+      { t: 'With examples from your resume', w: 6, items: proof.map((s) => softItem(s, P)) },
+      { t: 'Asked in most interviews', w: 4, items: [HARDER[0], HARDER[1], ...EASY.slice(1), ...other.map((s) => softItem(s, P))] },
+    ], [
+      { t: 'You and your experience', w: 4, items: [...open, { q: 'Why should we hire you?', a: say(shownSkills.length ? 'I bring real experience with ' + joinAnd(shownSkills.slice(0, 3)) + '.' : 'I bring experience I can show with examples.', tellAll(big(2)), 'I keep people informed and finish what I start, so you would see useful work early.') }, ...MANAGER] },
+      { t: 'Your jobs', w: 3, items: [left[0], history[0], ...left.slice(1), ...history.slice(1)] },
+      { t: 'Education and certifications', w: 1, items: study },
+      { t: 'Before you finish', w: 2, items: [HARDER[3], ASK('', ''), HARDER[2], EASY[0], HARDER[4]] },
+    ]], perRound);
     return { items, person: P, jobs: jobs.length, points: P.points.length, skills: skills.length };
   }
 
-  // Minutes, number of questions, and how to use the time.
-  const LENGTHS = { 15: 15, 30: 30, 45: 45, 60: 50 };
-  const plan = (min, n) => { const say1 = Math.round(min * 0.7), again = Math.round(min * 0.2), last = min - say1 - again; return [[say1, 'Say every answer out loud once, about ' + Math.round(say1 * 60 / n / 5) * 5 + ' seconds each. Tick the ones that feel easy.'], [again, 'Go back to the questions you did not tick.'], [last, 'Say "Tell me about yourself" again, and the questions you want to ask them.']]; };
-  const toText = (items, title) => { const out = [title]; let part = ''; items.forEach((x, i) => { if (x.part !== part) out.push('', (part = x.part).toUpperCase()); out.push('', (i + 1) + '. ' + x.q, x.a); }); return out.join('\n'); };
-  return { fromJob, fromResume, LENGTHS, plan, toText, words };
+  // Minutes of practice, and how many questions each of the three rounds gets. Never under 10.
+  const LENGTHS = { 30: 10, 45: 15, 60: 20 };
+  const plan = (min, n) => { const say1 = Math.round(min * 0.7), again = Math.max(1, Math.round(min * 0.2)), last = Math.max(1, min - say1 - again); return [[say1, 'Say every answer out loud once, about ' + Math.max(15, Math.round(say1 * 60 / n / 5) * 5) + ' seconds each. Press "Ready, next" when it feels easy.'], [again, 'Go through the ones you kept for later.'], [last, 'Say the two hardest answers once more.']]; };
+  const toText = (items, title) => { const out = [title]; let round = '', n = 0; items.forEach((x) => { if (x.round !== round) { out.push('', '', (round = x.round).toUpperCase()); n = 0; } out.push('', ++n + '. ' + x.q, x.a); }); return out.join('\n'); };
+  return { fromJob, fromResume, ROUNDS, LENGTHS, plan, toText, words };
 });

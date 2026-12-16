@@ -13,7 +13,7 @@ A static website: plain HTML, CSS and JavaScript with no build step.
 - `assets/career.js` runs the resume editor, the to-do list and the practice progress. All of it is saved in the browser only.
 - `ats-resume-checker.html` is the ATS Resume Checker tab. Tabs without a menu come from `tools` in `assets/site-data.js`.
 - `assets/ats-engine.js` holds the ATS rules (reading a resume and job posting, scoring, rewriting, page layout), and `assets/ats.js` runs the page. Skill names it knows are at the top of `ats-engine.js`. It loads pdf.js, mammoth, jsPDF and docx from jsDelivr when needed. Resumes stay in the browser, unless a visitor adds their own Anthropic API key for the optional AI rewrite. Never put a key in the code.
-- `prep-from-job-description.html` and `prep-from-resume.html` are the two interview prep tabs. `assets/prep-engine.js` holds the rules that turn a posting or a resume into questions and answers, `assets/prep-bank.js` holds the questions about skills (one line each, easy to add to), and `assets/prep.js` runs both pages, the timer and the downloads. Facts about the person come only from their resume, and anything else is a [blank] to fill in.
+- `prep-from-job-description.html` and `prep-from-resume.html` are the two interview prep tabs. `assets/prep-engine.js` holds the rules that turn a posting or a resume into questions and answers, `assets/prep-bank.js` holds the questions about skills (one line each, easy to add to), and `assets/prep.js` runs both pages, the timer and the downloads. Questions come in three rounds (Technical, Behavioral / Competency, Hiring Manager) with at least 10 each. Facts about the person come only from their resume, and anything else is a [blank] to fill in.
 - `assets/ats-io.js` is shared by the ATS checker and the prep tabs: reading and making PDF and DOCX files, and the optional Claude request.
 - `assets/site-data.js` lists every menu item, article and topic. The menus, sidebar and search all read from it.
 - `assets/main.js` builds the top bar, sidebar, Topics panel and search.
@@ -36,7 +36,7 @@ After adding or renaming pages, run `python3 scripts/seo.py`. It adds link-previ
 ## Add a technology topic
 Copy a `<section>` in one of the `technologies/` pages and change its `id`, `data-topic` and text. Add it to that area in `assets/site-data.js` so search finds it, and to the list in `technologies.html`.
 
-After changing a file in `assets/`, raise the `?v=25` number on the page links so returning visitors get the new version.
+After changing a file in `assets/`, raise the `?v=26` number on the page links so returning visitors get the new version.
 
 ## NEW labels
 New content shows a small NEW label for 2 days, and then the label disappears by itself. Give each new item its time in UTC, from `date -u +%Y-%m-%dT%H:%M:%SZ`:
