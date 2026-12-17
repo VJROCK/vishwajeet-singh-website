@@ -49,6 +49,18 @@ button{cursor:pointer}
 .wide .item button{width:28px;height:28px}
 .clouds .cols{columns:auto;display:grid;grid-template-columns:.7fr 1fr 1fr 1fr;gap:12px}
 .clouds section{margin:0!important}
+/* Topics menu: one column per group */
+.areas .cols{columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.areas section{margin:0!important}
+/* Menu entries that open in place */
+.more-items summary{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;font-weight:500;line-height:1.35;cursor:pointer;list-style:none}
+.more-items summary::-webkit-details-marker{display:none}
+.more-items summary::before{content:"";flex:none;width:6px;height:6px;margin:0 2px;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(-45deg)}
+.more-items[open]>summary::before{transform:rotate(45deg)}
+.more-items summary:hover{background:var(--accent-soft)}
+.more-items summary>span:last-child{margin-left:auto;font-size:12px;color:var(--muted)}
+.more-items[open]{margin-bottom:6px}
+.more-items .item{margin-left:12px;padding-left:4px;border-left:1.5px solid var(--accent-line)}
 /* Interview roles */
 .item em,.role em{display:inline-block;padding:1px 7px;border-radius:20px;background:#E4F4EA;color:#17603A;font-size:11.5px;font-style:normal;font-weight:600;white-space:nowrap}
 /* NEW label: main.js adds it and leaves it out after 2 days */
@@ -370,6 +382,26 @@ mark{padding:1px 4px;border-radius:4px;background:#FFF0C2;color:inherit}
 #p-a{max-width:76ch;color:var(--body);white-space:pre-wrap}
 @media (max-width:760px){.p-in{grid-template-columns:minmax(0,1fr)}.p-len label{flex:1 1 100%}.p-len span{width:100%}}
 
+/* ---------- Cloud services ---------- */
+h2.part{margin:12px 4px 0;font-size:18px;line-height:1.3}
+.finder{margin-top:18px}
+.finder input{width:100%;height:44px;padding:0 14px;border:1px solid #C9CDDC;border-radius:10px;background:#fff;font-size:16px}
+.finder .tags{margin:10px 0 8px}
+.finder [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card .finder .count{margin:0;padding:0}
+.svc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--bar) + 16px)}
+.card .svc h3{margin:0 0 2px}
+.card .svc p{margin:0;font-size:15px;line-height:1.5}
+.card .svc .status{display:inline-block;margin-top:6px;padding:2px 9px;border:1px solid #F4DC92;border-radius:7px;background:#FFFAEB;color:#7A3E06;font-size:13px}
+.svc .more{display:inline-block;margin-top:4px;font-size:14px;font-weight:600}
+.svc:target{box-shadow:0 0 0 8px var(--accent-soft);background:var(--accent-soft)}
+.card .path{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none}
+.card .path li{position:relative;margin:0;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.card .path .me{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:600}
+.path li:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 4px);top:50%;width:8px;height:8px;border:solid var(--accent);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.clouds-table td{font-size:14px}
+@media (max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- Search dialog ---------- */
 dialog{width:min(620px,calc(100vw - 24px));max-height:min(560px,80vh);margin:9vh auto auto;padding:0;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 70px rgba(20,24,60,.3);color:var(--ink);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
@@ -420,7 +452,9 @@ dialog::backdrop{background:rgba(22,24,40,.45)}
   .menus .menu.open>.pill{background:var(--accent)}
   .drop,.wide .drop{position:static;width:auto;max-height:none;margin-top:6px;padding:8px;box-shadow:none}
   .cols{columns:2 260px}
-  .clouds .cols{display:block;columns:auto}
+  .clouds .cols,.areas .cols{display:block;columns:auto}
+  .clouds section,.areas section{margin-bottom:12px!important}
+  .more-items summary{min-height:44px;font-size:15px}
   .item a,.wide .item a{padding:11px 10px;font-size:15px}
   .item button,.wide .item button{width:44px;height:44px}
 }

@@ -1,0 +1,114 @@
+## compute
+Virtual machines | Azure Virtual Machines | Amazon EC2 | Compute Engine
+Automatic scaling of servers | Azure Virtual Machine Scale Sets | Amazon EC2 Auto Scaling | Compute Engine
+Web app hosting | Azure App Service | AWS Elastic Beanstalk | App Engine; Cloud Run
+Serverless functions | Azure Functions | AWS Lambda | Cloud Run functions
+Batch jobs | Azure Batch | AWS Batch | Batch
+VMware in the cloud | Azure VMware Solution | Amazon Elastic VMware Service | Google Cloud VMware Engine
+## containers
+Managed Kubernetes | Azure Kubernetes Service (AKS) | Amazon Elastic Kubernetes Service (EKS) | Google Kubernetes Engine (GKE)
+Serverless containers | Azure Container Apps; Azure Container Instances | AWS Fargate | Cloud Run
+Container images | Azure Container Registry | Amazon Elastic Container Registry (ECR) | Artifact Registry
+## storage
+Object storage | Azure Blob Storage | Amazon S3 | Cloud Storage
+Archive storage | Azure Archive Storage | Amazon S3 Glacier storage classes | Cloud Storage
+Disks for servers | Azure Disk Storage | Amazon Elastic Block Store (EBS) | Persistent Disk; Hyperdisk
+Shared files | Azure Files | Amazon Elastic File System (EFS); Amazon FSx | Filestore
+NetApp files | Azure NetApp Files | Amazon FSx | Google Cloud NetApp Volumes
+Lustre for AI and HPC | Azure Managed Lustre | Amazon FSx | Managed Lustre
+Backup | Azure Backup | AWS Backup | Backup and DR Service
+Online data transfer | Azure Storage Mover | AWS DataSync | Storage Transfer Service
+Offline data transfer | Azure Data Box | AWS Data Transfer Terminal | Transfer Appliance
+## databases
+Managed relational database | Azure SQL Database; Azure Database for PostgreSQL; Azure Database for MySQL | Amazon RDS | Cloud SQL
+Cloud-native PostgreSQL | Azure HorizonDB | Amazon Aurora | AlloyDB for PostgreSQL
+Distributed SQL worldwide | - | Amazon Aurora DSQL | Spanner
+NoSQL at any scale | Azure Cosmos DB | Amazon DynamoDB | Firestore; Bigtable
+MongoDB compatible | Azure DocumentDB | Amazon DocumentDB | Firestore with MongoDB compatibility
+Cassandra | Azure Managed Instance for Apache Cassandra | Amazon Keyspaces | -
+In-memory cache | Azure Managed Redis | Amazon ElastiCache | Memorystore for Valkey
+Database migration | Azure Database Migration Service | AWS Database Migration Service | Database Migration Service
+## analytics
+Data warehouse | Microsoft Fabric; Azure Synapse Analytics | Amazon Redshift | BigQuery
+SQL on files | Microsoft Fabric | Amazon Athena | BigQuery
+Spark and big data | Azure Databricks; Azure HDInsight | Amazon EMR | Managed Service for Apache Spark
+Data pipelines | Azure Data Factory | AWS Glue | Cloud Data Fusion; Dataflow
+Event streams | Azure Event Hubs | Amazon Kinesis Data Streams | Pub/Sub
+Managed Kafka | Azure Event Hubs | Amazon Managed Streaming for Apache Kafka (MSK) | Managed Service for Apache Kafka
+Stream processing | Azure Stream Analytics | Amazon Managed Service for Apache Flink | Dataflow
+Reports and dashboards | Power BI | AWS Quick | Looker; Data Studio
+Data catalog and governance | Microsoft Purview | Amazon DataZone; AWS Lake Formation | Knowledge Catalog
+## ai
+Generative AI platform | Microsoft Foundry | Amazon Bedrock | Gemini Enterprise Agent Platform
+Run AI agents | Foundry Agent Service | Amazon Bedrock AgentCore | Agent Runtime
+Train your own models | Azure Machine Learning | Amazon SageMaker AI | Gemini Enterprise Agent Platform
+Search for AI answers (RAG) | Foundry IQ | Amazon Bedrock | Agent Search; RAG Engine
+AI safety | Foundry Safety | Amazon Bedrock | Model Armor
+Read documents | Azure Document Intelligence | Amazon Textract | Document AI
+Images | Azure Vision | Amazon Rekognition | Cloud Vision API
+Speech to text | Azure Speech | Amazon Transcribe | Speech-to-Text
+Text to speech | Azure Speech | Amazon Polly | Text-to-Speech
+Translation | Azure Translator | Amazon Translate | Cloud Translation
+Language analysis | Azure Language | Amazon Comprehend | Cloud Natural Language
+Chatbots | Azure AI Bot Service | Amazon Lex | Conversational Agents (Dialogflow CX)
+## networking
+Private network | Azure Virtual Network | Amazon VPC | Virtual Private Cloud (VPC)
+Load balancing | Azure Load Balancer; Azure Application Gateway | Elastic Load Balancing | Cloud Load Balancing
+Content delivery (CDN) | Azure Front Door | Amazon CloudFront | Cloud CDN
+DNS | Azure DNS | Amazon Route 53 | Cloud DNS
+Private line | Azure ExpressRoute | AWS Direct Connect | Cloud Interconnect
+VPN | Azure VPN Gateway | AWS VPN | Cloud VPN
+Network hub | Azure Virtual WAN | AWS Transit Gateway; AWS Cloud WAN | Network Connectivity Center
+Private access to services | Azure Private Link | AWS PrivateLink | Private Service Connect
+Outbound internet (NAT) | Azure NAT Gateway | Amazon VPC | Cloud NAT
+Network firewall | Azure Firewall | AWS Network Firewall | Cloud NGFW
+Web application firewall | Azure Web Application Firewall | AWS WAF | Cloud Armor
+DDoS protection | Azure DDoS Protection | AWS Shield | Cloud Armor
+Remote access to servers | Azure Bastion | AWS Systems Manager | Identity-Aware Proxy
+## security
+Employee sign-in | Microsoft Entra ID | AWS IAM Identity Center | Cloud Identity
+Access to resources | Microsoft Entra ID; Azure Resource Manager | AWS Identity and Access Management (IAM) | Identity and Access Management (IAM)
+Customer sign-in | Microsoft Entra External ID | Amazon Cognito | Identity Platform
+Managed Active Directory | Microsoft Entra Domain Services | AWS Directory Service | Managed Service for Microsoft Active Directory
+Encryption keys | Azure Key Vault | AWS Key Management Service (KMS) | Cloud Key Management Service
+Secrets | Azure Key Vault | AWS Secrets Manager | Secret Manager
+TLS certificates | Azure Key Vault | AWS Certificate Manager | Certificate Manager
+Security posture and threats | Microsoft Defender for Cloud | AWS Security Hub; Amazon GuardDuty | Security Command Center
+SIEM | Microsoft Sentinel | Amazon Security Lake | Google Security Operations
+Find sensitive data | Microsoft Purview | Amazon Macie | Sensitive Data Protection
+## integration
+Message queue | Azure Service Bus; Azure Queue Storage | Amazon Simple Queue Service (SQS) | Pub/Sub; Cloud Tasks
+Publish and subscribe | Azure Service Bus | Amazon Simple Notification Service (SNS) | Pub/Sub
+Event routing | Azure Event Grid | Amazon EventBridge | Eventarc
+Workflows | Azure Logic Apps | AWS Step Functions | Workflows
+API management | Azure API Management | Amazon API Gateway | Apigee; API Gateway
+Connect business apps | Azure Logic Apps | Amazon AppFlow | Application Integration
+## devops
+Build and release | Azure Pipelines | AWS CodePipeline; AWS CodeBuild | Cloud Build; Cloud Deploy
+Git repositories | Azure Repos | AWS CodeCommit | Secure Source Manager
+Packages | Azure Artifacts | AWS CodeArtifact | Artifact Registry
+Infrastructure as code | Azure Resource Manager | AWS CloudFormation | Infrastructure Manager
+Settings and feature flags | Azure App Configuration | AWS AppConfig | Firebase
+Resilience tests | Azure Chaos Studio | AWS Fault Injection Service | -
+Command line in the browser | Azure Cloud Shell | AWS CloudShell | Cloud Shell
+## monitoring
+Metrics and alerts | Azure Monitor | Amazon CloudWatch | Cloud Monitoring
+Logs | Azure Monitor | Amazon CloudWatch | Cloud Logging
+Request tracing | Azure Monitor | AWS X-Ray | Cloud Trace
+Audit trail | Azure Monitor | AWS CloudTrail | Cloud Audit Logs
+Rules for resources | Azure Policy | AWS Config; AWS Organizations | Organization Policy Service
+Organize accounts | Azure Resource Manager | AWS Organizations | Resource Manager
+Advice on cost and safety | Azure Advisor | AWS Trusted Advisor | Recommender
+Cost management | Microsoft Cost Management | AWS Billing and Cost Management | Cloud Billing
+Patch servers | Azure Update Manager | AWS Systems Manager | VM Manager
+## migration
+Plan a migration | Azure Catalyst | AWS Transform | Migration Center
+Move servers | Azure Catalyst | AWS Transform MGN | Migrate to Virtual Machines
+Disaster recovery | Azure Site Recovery | AWS Elastic Disaster Recovery | Backup and DR Service
+Cloud in your data center | Azure Local | AWS Outposts | Google Distributed Cloud
+## iot
+Connect devices | Azure IoT Hub | AWS IoT Core | -
+Run code on devices | Azure IoT Edge | AWS IoT Greengrass | -
+## specialized
+Quantum computing | Azure Quantum | Amazon Braket | -
+Health data | Azure Health Data Services | AWS HealthLake | Cloud Healthcare API

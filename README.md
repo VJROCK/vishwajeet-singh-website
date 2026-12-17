@@ -4,7 +4,8 @@ A static website: plain HTML, CSS and JavaScript with no build step.
 
 ## Files
 - `index.html` is the home page: about, expertise, experience, writing, credentials and contact.
-- `technologies.html` lists every technology topic, and `technologies/*.html` holds one page per area.
+- `technologies.html` is the Topics page, and `technologies/*.html` holds one page per area. Each area has a `group` in `assets/site-data.js` (Cloud platforms, AI and data, Architecture, Software engineering, Operations and security, Industry). The Topics menu shows the groups in that order, with the topics of each area from A to Z. The file addresses kept their old names so that links still work.
+- `cloud-services.html` compares Azure, AWS and Google Cloud, and `cloud/*.html` lists the services of each one. `scripts/cloud.py` builds these four pages, so do not edit them by hand. `assets/cloud.js` runs the find box and category buttons.
 - `architecture.html` is the Architecture page, and `architecture/*.html` holds the Azure, AWS and GCP reference architectures.
 - `articles.html` is the articles page, with topic filters and search.
 - `articles/*.html` holds one page per article.
@@ -36,7 +37,14 @@ After adding or renaming pages, run `python3 scripts/seo.py`. It adds link-previ
 ## Add a technology topic
 Copy a `<section>` in one of the `technologies/` pages and change its `id`, `data-topic` and text. Add it to that area in `assets/site-data.js` so search finds it, and to the list in `technologies.html`.
 
-After changing a file in `assets/`, raise the `?v=26` number on the page links so returning visitors get the new version.
+After changing a file in `assets/`, raise the `?v=27` number on the page links so returning visitors get the new version.
+
+## Add or change a cloud service
+1. Edit the list in `scripts/cloud/azure.txt`, `aws.txt` or `gcp.txt`. One line is one service: `Name | one-line explanation | step > step > *this service > step | status note`. The star marks the service itself, and the status note is optional (for example a retirement date).
+2. The comparison table comes from `scripts/cloud/compare.txt`. Use the same names as in the lists.
+3. Run `python3 scripts/cloud.py && python3 scripts/seo.py`.
+
+Names and status notes were last checked in December 2026 against the official product lists and the AWS lifecycle page (https://docs.aws.amazon.com/general/latest/gr/service-lifecycle.html).
 
 ## NEW labels
 New content shows a small NEW label for 2 days, and then the label disappears by itself. Give each new item its time in UTC, from `date -u +%Y-%m-%dT%H:%M:%SZ`:

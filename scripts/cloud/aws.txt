@@ -1,0 +1,253 @@
+## compute
+Amazon EC2 | Virtual servers in many sizes, on demand. | Users > Load balancer > *EC2 instances > Amazon RDS
+Amazon EC2 Auto Scaling | Adds and removes servers as the load changes. | CloudWatch metric > *Auto Scaling group > EC2 in three zones
+AWS Lambda | Runs code when an event happens, with no servers. | File in S3 > *Lambda > DynamoDB
+AWS Elastic Beanstalk | Upload your code and AWS sets up the servers. | Code upload > *Elastic Beanstalk > EC2 and load balancer
+Amazon Lightsail | Simple virtual servers at a fixed monthly price. | Visitor > *Lightsail server > WordPress site
+AWS Batch | Runs batch jobs at any scale. | Job queue > *AWS Batch > Containers on Spot > Results in S3
+EC2 Image Builder | Builds and tests standard server images. | Base image > *Image Builder > Golden image > Auto Scaling group
+AWS Outposts | AWS hardware and services in your own data center. | Factory apps > *Outposts rack > AWS Region
+AWS Local Zones | AWS compute placed close to large cities. | Local users > *Local Zone > AWS Region
+AWS Wavelength | AWS compute inside mobile networks for very low delay. | 5G phone > *Wavelength Zone > AWS Region
+AWS Parallel Computing Service | Managed clusters for scientific computing with Slurm. | Researcher > *Parallel Computing Service > Compute nodes > FSx for Lustre
+AWS ParallelCluster | Open-source tool that builds HPC clusters. | Cluster settings file > *ParallelCluster > Head node > Compute nodes
+AWS Serverless Application Repository | Library of ready serverless apps. | Find an app > *Serverless Application Repository > Deploy to Lambda
+AWS App Runner | Runs a web app from code or a container. | Git repository > *App Runner > Public web address | Closed to new customers. Announced March 31, 2026.
+
+## containers
+Amazon Elastic Container Service (ECS) | AWS's own way to run and scale containers. | Load balancer > *ECS service > Aurora
+Amazon Elastic Kubernetes Service (EKS) | Managed Kubernetes. | Users > Load balancer > *EKS > Aurora and S3
+AWS Fargate | Runs containers without servers to manage. | ECS or EKS task > *Fargate > Amazon RDS
+Amazon Elastic Container Registry (ECR) | Private store for container images. | CodeBuild > *ECR > Image scan > ECS
+Red Hat OpenShift Service on AWS (ROSA) | Managed OpenShift on AWS. | Developers > *ROSA cluster > AWS services
+AWS App2Container | Turns existing .NET and Java apps into containers. | App on a server > *App2Container > ECR > ECS
+
+## storage
+Amazon S3 | Object storage for any amount of data. | App > *S3 > Event > Lambda
+Amazon S3 Glacier storage classes | Very low-cost archive for data you rarely read. | S3 bucket > Lifecycle rule > *S3 Glacier
+Amazon Elastic Block Store (EBS) | Block disks for EC2. | EC2 instance > *EBS volume > Snapshot
+Amazon Elastic File System (EFS) | Shared Linux file system that grows by itself. | Many EC2 or Lambda > *EFS > Shared files
+Amazon FSx | Managed Windows, NetApp ONTAP, OpenZFS and Lustre file systems. | Windows servers > *FSx > Backup
+AWS Storage Gateway | Lets on-premises apps use AWS storage. | Office server > *Storage Gateway > S3
+AWS Backup | One place to back up AWS services. | EBS, RDS and DynamoDB > *AWS Backup > Vault in another account
+
+## databases
+Amazon RDS | Managed MySQL, PostgreSQL, MariaDB, SQL Server, Oracle and Db2. | App on ECS > *RDS > Standby in a second zone
+Amazon Aurora | Faster MySQL and PostgreSQL compatible database built by AWS. | App > *Aurora writer > Read replicas
+Amazon Aurora DSQL | Serverless distributed SQL that stays available across regions. | App in two regions > *Aurora DSQL > One consistent database
+Amazon DynamoDB | Serverless key-value database with fast response at any scale. | API Gateway > Lambda > *DynamoDB > Streams
+Amazon ElastiCache | In-memory cache for Valkey, Redis OSS and Memcached. | App > *ElastiCache > Amazon RDS on a miss
+Amazon MemoryDB | Durable in-memory database for very fast apps. | Game server > *MemoryDB > Durable log across zones
+Amazon DocumentDB | Document database compatible with MongoDB. | MongoDB app > *DocumentDB > Read replicas
+Amazon Keyspaces | Serverless database compatible with Apache Cassandra. | Cassandra app > *Keyspaces > Table that scales
+Amazon Neptune | Graph database for connected data. | Transactions > *Neptune > Fraud links
+Amazon Timestream | Time-series database for metrics and sensors. | Sensors > *Timestream for InfluxDB > Grafana | Timestream for LiveAnalytics is closed to new customers.
+Oracle Database@AWS | Oracle Exadata inside AWS data centers. | App on EC2 > Private network > *Oracle Database@AWS
+
+## analytics
+Amazon SageMaker | One workspace for data, analytics and AI. | S3 and Redshift > *SageMaker Unified Studio > Queries and models
+Amazon Athena | Runs SQL directly on files in S3. | Files in S3 > Glue catalog > *Athena > Quick dashboard
+Amazon Redshift | Data warehouse for fast SQL on large data. | S3 > Glue > *Redshift > Quick dashboard
+AWS Glue | Serverless data integration and data catalog. | Databases > *Glue job > S3 tables > Athena
+Amazon EMR | Managed Spark, Hive and other big data tools. | Raw data in S3 > *EMR Spark job > Clean data in S3
+Amazon Kinesis Data Streams | Takes in live data streams. | Clickstream > *Kinesis Data Streams > Flink > DynamoDB
+Amazon Data Firehose | Delivers streaming data to storage with no code. | App logs > *Data Firehose > S3 > Athena
+Amazon Managed Service for Apache Flink | Analyzes streams as they arrive. | Kinesis > *Managed Flink > Alerts
+Amazon Managed Streaming for Apache Kafka (MSK) | Managed Kafka clusters. | Producers > *MSK > Consumers on ECS
+AWS Lake Formation | Sets up a data lake and controls who sees which rows. | S3 data lake > *Lake Formation permissions > Athena and Redshift
+Amazon OpenSearch Service | Search and log analytics. | Logs > Data Firehose > *OpenSearch > Dashboards
+AWS Quick | Dashboards, AI answers and automation for business users, formerly Amazon QuickSight. | Redshift > *AWS Quick > Business users
+Amazon DataZone | Catalog to find, share and govern data. | Data producers > *DataZone catalog > Approved access > Analysts
+AWS Clean Rooms | Companies analyze joint data without showing raw data. | Retailer and brand data > *Clean Rooms > Shared result only
+AWS Entity Resolution | Matches records that belong to the same person or item. | CRM and store data > *Entity Resolution > One customer ID
+AWS Data Exchange | Subscribes to third-party data sets. | Data provider > *Data Exchange > S3 > Athena | Support ends February 28, 2028. Use AWS Marketplace.
+Amazon CloudSearch | Older managed search service. | Website > *CloudSearch > Results | Closed to new customers. Use OpenSearch Service.
+
+## ai
+Amazon Bedrock | Foundation models from many companies through one API. | App > *Bedrock > Guardrails > Answer
+Amazon Bedrock AgentCore | Runs and secures AI agents at scale, with any framework. | User > *AgentCore Runtime > Tools and memory > Completed task
+Amazon Nova | Amazon's own family of foundation models. | Prompt or image > *Nova on Bedrock > Text, image or speech
+Amazon Nova Act | Agents that do tasks in a web browser. | Task > *Nova Act > Website steps > Result
+Claude Platform on AWS | Anthropic's own platform with AWS billing and sign-in. | App > IAM > *Claude Platform on AWS > Answer
+Amazon SageMaker AI | Builds, trains and deploys machine learning models. | Data in S3 > *SageMaker AI training > Endpoint > App
+Kiro | AI coding tool that works from a written spec. | Requirement > *Kiro > Code and tests > Pull request
+Amazon Q Developer | AI assistant for building and operating on AWS. | Question > *Q Developer > Code or advice | IDE plugins end support April 30, 2027. Use Kiro.
+Amazon Q Business | AI assistant over company documents. | Company documents > *Q Business > Employee answer | Closed to new customers. Announced June 30, 2026.
+Amazon Kendra | Search over company documents. | SharePoint and S3 > *Kendra > Answers | Closed to new customers. Announced June 30, 2026.
+Amazon Textract | Reads text, tables and forms from documents. | Scanned form in S3 > *Textract > Lambda > Database
+Amazon Rekognition | Finds objects, faces and text in images and video. | Photo in S3 > *Rekognition > Labels > App
+Amazon Comprehend | Finds sentiment, names and key phrases in text. | Reviews > *Comprehend > Sentiment > Dashboard
+Amazon Comprehend Medical | Finds conditions and medicines in clinical notes. | Clinical note > *Comprehend Medical > Coded data
+Amazon Transcribe | Speech to text. | Call recording > *Transcribe > Text > Bedrock summary
+Amazon Polly | Text to lifelike speech. | Article text > *Polly > Audio in S3 > Listener
+Amazon Translate | Translates text between languages. | Product page > *Translate > Local language page
+Amazon Lex | Voice and text chatbots. | Caller > *Lex > Lambda > Order status
+Amazon Personalize | Real-time recommendations. | Click history > *Personalize > Suggested products
+Amazon Fraud Detector | Scores events for online fraud. | New account > *Fraud Detector > Approve or review | Closed to new customers. Announced October 7, 2025.
+Amazon Forecast | Forecasts from time-series data. | Sales history > *Forecast > Demand plan | Closed to new customers. Use SageMaker Canvas.
+AWS Greenlight | Rules that control what an AI agent's tools may do. | Coding agent > *Greenlight policy > Allowed tool call
+AWS Deep Learning AMIs | Server images with AI frameworks installed. | *Deep Learning AMI > GPU instance > Training job
+AWS Deep Learning Containers | Container images with AI frameworks installed. | *Deep Learning Container > SageMaker AI or EKS > Model
+
+## networking
+Amazon VPC | Your private network in AWS. | Internet > Load balancer > *VPC private subnet > Database subnet
+Elastic Load Balancing | Spreads traffic across healthy servers, containers or functions. | Users > *Application Load Balancer > ECS in three zones
+Amazon CloudFront | Content delivery network that serves files close to users. | User > *CloudFront > S3 or load balancer
+Amazon Route 53 | DNS, domain names and health-based routing. | Browser > *Route 53 > CloudFront
+Amazon API Gateway | Publishes, secures and limits APIs. | Mobile app > *API Gateway > Lambda > DynamoDB
+AWS Direct Connect | Private line from your data center to AWS. | Data center > *Direct Connect > Transit Gateway > VPCs
+AWS VPN | Encrypted connection over the internet, for sites and people. | Office router > *Site-to-Site VPN > VPC
+AWS Transit Gateway | Central hub that connects many VPCs and offices. | VPCs and VPN > *Transit Gateway > Shared services VPC
+AWS Cloud WAN | One managed global network with central rules. | Offices and regions > *Cloud WAN > VPCs
+AWS PrivateLink | Reaches services through a private address. | App in a VPC > *Interface endpoint > AWS or partner service
+Amazon VPC Lattice | Connects and secures service-to-service calls. | Service A > *VPC Lattice > Service B in another account
+AWS Global Accelerator | Fixed addresses that route users over the AWS network. | Users worldwide > *Global Accelerator > Nearest healthy region
+Amazon Application Recovery Controller (ARC) | Moves traffic away from a failing zone or region. | Region failure > *ARC routing control > Second region | The readiness check is closed to new customers.
+AWS Cloud Map | Names and finds the parts of an application. | Service A > *Cloud Map > Address of service B
+AWS Interconnect | Managed private connections from AWS to other clouds. | VPC > *Interconnect > Network in another cloud
+AWS RTB Fabric | Private network for real-time advertising auctions. | Ad exchange > *RTB Fabric > Bidders
+
+## security
+AWS Identity and Access Management (IAM) | Decides who can do what in AWS. | App role > *IAM policy > S3 bucket
+AWS IAM Identity Center | Single sign-on to AWS accounts and apps. | Employee > *IAM Identity Center > Role in each account
+Amazon Cognito | Sign-up and sign-in for your app's users. | Mobile user > *Cognito > Token > API Gateway
+AWS Directory Service | Managed Microsoft Active Directory. | *Managed Microsoft AD > Windows servers > Users | Simple AD is closed to new customers.
+Amazon Verified Permissions | Central permission rules for your own apps. | User request > App > *Verified Permissions > Allow or deny
+AWS Verified Access | Access to company apps without a VPN. | Employee laptop > *Verified Access > Internal app
+AWS Key Management Service (KMS) | Creates and controls encryption keys. | S3 and RDS > *KMS key > Encrypted data
+AWS CloudHSM | Dedicated hardware for your keys. | App > *CloudHSM > Signing
+AWS Secrets Manager | Stores and rotates passwords and API keys. | Lambda > *Secrets Manager > RDS password
+AWS Certificate Manager | Free public TLS certificates that renew themselves. | *Certificate Manager > CloudFront or load balancer > HTTPS
+AWS Private Certificate Authority | Issues private certificates inside your company. | *Private CA > Internal services > Trusted connection
+AWS Signer | Signs code so only trusted code runs. | Build > *Signer > Lambda checks the signature
+AWS Payment Cryptography | Card payment encryption without your own hardware. | Payment app > *Payment Cryptography > PIN and card checks
+AWS WAF | Blocks common web attacks and bots. | Internet > CloudFront > *AWS WAF rules > App
+AWS Shield | Protects against DDoS attacks. | Attack traffic > *Shield > CloudFront > App
+AWS Network Firewall | Inspects and filters traffic for a VPC. | VPC > *Network Firewall > Internet
+AWS Firewall Manager | Applies firewall rules across all accounts. | Security team > *Firewall Manager > WAF in every account
+AWS Network Security Manager | Automates network security rules across the company. | Policy > *Network Security Manager > All networks
+Amazon GuardDuty | Detects threats from logs and behavior. | CloudTrail and DNS logs > *GuardDuty > Finding > Security Hub
+AWS Security Hub | One view of security issues in all accounts. | GuardDuty and Inspector > *Security Hub > Ranked risks > Team
+Amazon Inspector | Scans servers, containers and functions for weaknesses. | EC2, ECR and Lambda > *Inspector > Findings > Patch
+Amazon Macie | Finds personal data in S3. | S3 buckets > *Macie > Sensitive data report
+Amazon Detective | Helps find the cause of a security finding. | GuardDuty finding > *Detective > Timeline > Cause
+Amazon Security Lake | Collects security logs in one standard format. | Logs from all accounts > *Security Lake > SIEM or Athena
+AWS Security Incident Response | Help from AWS during a security event. | Security event > *Incident Response > AWS experts
+AWS Continuum | Finds, tests and helps fix security risks from design to production. | Code and running apps > *Continuum > Proven risks > Fix
+AWS Audit Manager | Collects evidence for audits. | AWS usage > *Audit Manager > Evidence > Auditor | Closed to new customers. Announced March 31, 2026.
+AWS Assurance | Checks workloads against SOC 2, NIST and other frameworks. | Resources > *Assurance > Evidence and tasks > Auditor
+AWS Artifact | Downloads AWS compliance reports. | Auditor request > *Artifact > SOC report
+
+## integration
+Amazon Simple Queue Service (SQS) | Message queue that separates parts of a system. | Order API > *SQS > Lambda worker
+Amazon Simple Notification Service (SNS) | Sends one message to many receivers. | Event > *SNS topic > Email, SQS and Lambda
+Amazon EventBridge | Event bus that routes events by rules, also on a schedule. | Order created > *EventBridge > Billing and shipping
+AWS Step Functions | Visual workflows that connect services. | Order > *Step Functions > Check, pay, ship
+Amazon MQ | Managed ActiveMQ and RabbitMQ. | Existing app > *Amazon MQ > Other app
+Amazon Managed Workflows for Apache Airflow (MWAA) | Managed Airflow for data pipelines. | Schedule > *MWAA > Glue > Redshift
+Amazon AppFlow | Moves data between SaaS apps and AWS with no code. | Salesforce > *AppFlow > S3
+AWS AppSync | Managed GraphQL APIs with live updates. | Mobile app > *AppSync > DynamoDB
+AWS B2B Data Interchange | Converts EDI business documents. | Supplier EDI file > *B2B Data Interchange > JSON in S3
+Amazon Simple Workflow Service (SWF) | Older service for coordinating long tasks. | Workflow starter > *SWF > Workers
+AWS AppFabric | Collects security data from SaaS apps. | SaaS apps > *AppFabric > Security tool
+
+## devops
+AWS CloudFormation | Creates AWS resources from a template. | Template in Git > *CloudFormation > Network, servers and database
+AWS Cloud Development Kit (CDK) | Defines infrastructure in Python, TypeScript and other languages. | Code > *CDK > CloudFormation > Resources
+AWS Serverless Application Model (SAM) | Short templates and tools for serverless apps. | Template > *SAM > Lambda and API Gateway
+AWS CodeCommit | Private Git repositories. | Developer > *CodeCommit > CodePipeline
+AWS CodeBuild | Builds and tests code. | Git push > *CodeBuild > Image in ECR
+AWS CodeDeploy | Rolls out new versions safely. | New version > *CodeDeploy > EC2, ECS or Lambda
+AWS CodePipeline | Connects build, test and release steps. | Git push > *CodePipeline > Build > Deploy
+AWS CodeArtifact | Private store for code packages. | Build > *CodeArtifact > Other projects
+AWS CloudShell | Command line in the browser. | Browser > *CloudShell > AWS CLI > Resources
+AWS Fault Injection Service | Breaks things on purpose to test resilience. | Experiment > *Fault Injection > Stop instances > Check recovery
+AWS X-Ray | Follows a request through all services. | API call > *X-Ray trace > Slow step found
+AWS Cloud Control API | One standard API for AWS and partner resources. | Terraform > *Cloud Control API > Resources
+AWS MCP Server | Safe access to AWS APIs for AI agents. | AI agent > *AWS MCP Server > AWS APIs
+AWS Device Farm | Tests apps on real phones and browsers. | App build > *Device Farm > Real devices > Report
+AWS Cloud9 | Older code editor in the browser. | Browser > *Cloud9 > EC2 | Closed to new customers since July 2024.
+
+## monitoring
+Amazon CloudWatch | Metrics, logs, alarms and dashboards. | EC2 and Lambda > *CloudWatch > Alarm > SNS
+AWS CloudTrail | Records who did what in your account. | API call > *CloudTrail > S3 > Audit | CloudTrail Lake is closed to new customers.
+AWS Config | Tracks settings and checks them against rules. | Resource change > *Config rule > Not compliant > Fix
+AWS Systems Manager | Runs, patches and connects to servers safely. | Operator > *Systems Manager > Servers with no open SSH
+AWS AppConfig | Releases settings and feature flags safely. | New setting > *AppConfig > Gradual rollout > App
+AWS Organizations | Groups accounts and sets limits for all of them. | Company > *Organizations > Accounts with guardrails
+AWS Control Tower | Sets up a safe multi-account environment. | New team > *Control Tower > Account with rules and logs
+AWS Service Catalog | Approved products that teams can launch themselves. | Platform team > *Service Catalog > Developer launches
+AWS Trusted Advisor | Checks cost, security and limits. | Account > *Trusted Advisor > Recommendations
+AWS Compute Optimizer | Recommends the right size for servers. | Usage data > *Compute Optimizer > Smaller instance > Savings
+AWS Billing and Cost Management | Bills, budgets and cost reports. | Usage > *Cost Management > Budget alert > Owner
+AWS Well-Architected Tool | Reviews a workload against best practices. | Workload > *Well-Architected review > Risks > Plan
+AWS Health | News about events that affect your resources. | AWS event > *Health > EventBridge > On-call team
+AWS Resilience Hub | Checks whether an app meets its recovery goals. | App > *Resilience Hub > Gaps > Fix
+AWS License Manager | Tracks software licenses. | Servers > *License Manager > License limit
+AWS Resource Access Manager | Shares resources between accounts. | Network account > *Resource Access Manager > App accounts
+AWS Resource Explorer | Finds resources in every region. | Search > *Resource Explorer > Resource list
+AWS Launch Wizard | Guided setup for SAP, SQL Server and other large apps. | Answers > *Launch Wizard > Sized environment
+Amazon Managed Grafana | Managed Grafana dashboards. | CloudWatch and Prometheus > *Managed Grafana > Operations screen
+Amazon Managed Service for Prometheus | Managed metrics for containers. | EKS > *Managed Prometheus > Grafana
+AWS DevOps Agent | AI agent that investigates and helps prevent incidents. | Alarm > *DevOps Agent > Root cause > Engineer
+Amazon DevOps Guru | Finds unusual behavior with machine learning. | Metrics > *DevOps Guru > Finding | Support ends September 29, 2027. Use CloudWatch or DevOps Agent.
+
+## migration
+AWS Transform | AI agents that move and modernize servers, mainframes and code. | Old .NET or VMware > *AWS Transform > Plan and new code > AWS
+AWS Transform MGN | Copies servers to AWS and starts them on EC2. | On-premises server > *MGN replication > EC2
+AWS Database Migration Service | Moves databases with little downtime. | Oracle > *Database Migration Service > Aurora PostgreSQL
+AWS Schema Conversion Tool | Converts a database schema to another engine. | Oracle schema > *Schema Conversion Tool > PostgreSQL schema
+AWS DataSync | Fast online copy of files to AWS. | NAS share > *DataSync > S3 or EFS
+AWS Transfer Family | Managed SFTP, FTPS and FTP into S3. | Partner > SFTP > *Transfer Family > S3
+AWS Data Transfer Terminal | A secure site where you bring disks and upload fast. | Your disks > *Data Transfer Terminal > S3
+Amazon Elastic VMware Service | Runs VMware Cloud Foundation inside your VPC. | On-premises VMware > *Elastic VMware Service > AWS services
+AWS Elastic Disaster Recovery | Keeps a low-cost copy of servers ready to start. | Primary site > *Elastic Disaster Recovery > EC2 in a disaster
+AWS Mainframe Modernization | Moves mainframe apps to AWS. | Mainframe > *Mainframe Modernization > Java on AWS | Managed and self-managed runtimes are closed to new customers. See AWS Transform.
+AWS Migration Hub | Tracks migrations in one place. | Migration tools > *Migration Hub > Status | Closed to new customers. Announced November 7, 2025.
+AWS Application Discovery Service | Finds what runs in your data center. | Servers > *Discovery Service > Inventory | Closed to new customers. Announced October 7, 2025.
+
+## apps
+AWS Amplify | Builds and hosts web and mobile apps. | Git push > *Amplify > Website and backend
+Amazon Connect Customer | Cloud contact center. | Customer call > *Connect Customer > Lex > Agent
+Amazon Connect Decisions | AI help for supply chain planning. | Stock and orders > *Connect Decisions > Supply plan
+Amazon Connect Health | AI agents for healthcare staff. | Patient contact > *Connect Health > Care team
+Amazon Connect Talent | AI help for hiring and evaluating candidates. | Applications > *Connect Talent > Recruiter
+Amazon Simple Email Service (SES) | Sends and receives email at scale. | App > *SES > Customer inbox
+AWS End User Messaging | Sends SMS, push and WhatsApp messages. | App > *End User Messaging > Phone
+Amazon Chime SDK | Adds voice, video and chat to your app. | Web app > *Chime SDK > Video call
+Amazon Location Service | Maps, search, routes and tracking. | Delivery app > *Location Service > Route
+Amazon WorkSpaces | Virtual desktops in the cloud. | Employee device > *WorkSpaces > Company apps
+Amazon WorkSpaces Applications | Streams desktop apps to a browser, formerly AppStream 2.0. | Browser > *WorkSpaces Applications > Desktop app
+Amazon WorkSpaces Secure Browser | Locked-down browser for internal sites. | Contractor > *Secure Browser > Internal website | Closed to new customers. Announced September 29, 2026.
+AWS Wickr | Encrypted messages, calls and file sharing. | Field team > *Wickr > Office team
+AWS App Studio | Builds internal business apps from plain language. | Description > *App Studio > Working app
+AWS Marketplace | Buys and sells software that runs on AWS. | Vendor > *Marketplace > Your account
+Amazon WorkMail | Company email and calendar. | Employee > *WorkMail > Mailbox | Support ends March 31, 2027.
+
+## iot
+AWS IoT Core | Connects devices to AWS securely. | Sensors > *IoT Core > Rule > Lambda and S3
+AWS IoT Greengrass | Runs cloud code on local devices. | Machine > *Greengrass device > IoT Core
+AWS IoT Device Management | Registers, organizes and updates devices. | Device fleet > *Device Management > Software update
+AWS IoT Device Defender | Checks the security of devices. | Device settings > *Device Defender audit > Alert | The Detect feature is closed to new customers.
+AWS IoT SiteWise | Collects and models data from factory equipment. | Factory equipment > *IoT SiteWise > Dashboard
+AWS IoT TwinMaker | Digital twins of buildings and factories. | IoT SiteWise > *TwinMaker > 3D view
+AWS IoT FleetWise | Collects data from vehicles. | Vehicles > *IoT FleetWise > S3 | Closed to new customers. Announced March 31, 2026.
+FreeRTOS | Small operating system for microcontrollers. | Sensor chip > *FreeRTOS > IoT Core
+
+## specialized
+AWS Elemental MediaConvert | Converts video files for every screen. | Video in S3 > *MediaConvert > CloudFront > Viewers
+AWS Elemental MediaLive | Prepares live video for broadcast and streaming. | Camera feed > *MediaLive > MediaPackage > CloudFront
+AWS Elemental MediaPackage | Packages and protects live video. | MediaLive > *MediaPackage > CloudFront > Players
+AWS Elemental MediaTailor | Puts personal ads into video streams. | Video stream > *MediaTailor > Viewer with own ads
+AWS Elemental MediaConnect | Carries live video reliably. | Stadium > *MediaConnect > Broadcaster
+Amazon Interactive Video Service (IVS) | Live streaming with chat for your app. | Streamer > *IVS > Viewers
+AWS Deadline Cloud | Managed render farm for film and design. | 3D scene > *Deadline Cloud > Finished frames
+Amazon GameLift Servers | Hosts multiplayer game servers. | Players > *GameLift Servers > Game session
+Amazon GameLift Streams | Streams games to any device. | Game build > *GameLift Streams > Browser player
+AWS HealthLake | Stores health records in FHIR format. | Hospital records > *HealthLake > Athena and AI
+AWS HealthImaging | Stores medical images. | Scanner > *HealthImaging > Viewer
+AWS HealthOmics | Stores and analyzes genomic data. | DNA sequencer > *HealthOmics > Research results
+Amazon Braket | Try quantum computers from several makers. | Python code > *Braket > Quantum computer > Result
+AWS Ground Station | Antennas as a service for satellites. | Satellite > *Ground Station > S3
+AWS Telco Network Builder | Deploys mobile networks on AWS. | Network plan > *Telco Network Builder > 5G network
+Amazon Managed Blockchain | Access to blockchain networks. | App > *Managed Blockchain > Ethereum | Support ends September 29, 2027.

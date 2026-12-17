@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Event-driven architecture and messaging — Vishwajeet Singh</title>
+<title>Events and messaging — Vishwajeet Singh</title>
 <meta name="description" content="How systems communicate through events, streams and queues, and when to use each product.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=26">
+<link rel="stylesheet" href="../assets/style.css?v=27">
 <!-- seo:start -->
 <link rel="canonical" href="https://vjrock.github.io/vishwajeet-singh-website/technologies/messaging.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vishwajeet Singh">
-<meta property="og:title" content="Event-driven architecture and messaging — Vishwajeet Singh">
+<meta property="og:title" content="Events and messaging — Vishwajeet Singh">
 <meta property="og:description" content="How systems communicate through events, streams and queues, and when to use each product.">
 <meta property="og:url" content="https://vjrock.github.io/vishwajeet-singh-website/technologies/messaging.html">
 <meta name="twitter:card" content="summary">
@@ -26,8 +26,8 @@
 <aside class="side" id="side" aria-label="Site pages"></aside>
 <main class="main">
 <header class="card">
-<div class="meta"><a href="../technologies.html">All technologies</a><span class="chip">7 topics</span></div>
-<h1>Event-driven architecture and messaging</h1>
+<div class="meta"><a href="../technologies.html">All topics</a><span class="chip">7 topics</span></div>
+<h1>Events and messaging</h1>
 <p class="lede">How systems communicate through events, streams and queues, and when to use each product.</p>
 </header>
 <section class="card" id="event-driven-architecture" data-topic="Event-driven architecture">
@@ -79,12 +79,12 @@
 <div class="liner"><p><b>1-LINER:</b><span>For trading data, keep order per instrument, detect gaps by sequence number, and keep the raw log so any state can be rebuilt.</span></p></div>
 <ul><li><strong>Partition by instrument or account</strong> to keep order and scale out.</li><li><strong>Separate event time from processing time</strong> and decide how to treat late data.</li><li><strong>Conflate for screens.</strong> People need the latest price, not every tick, while the log keeps all of them.</li><li><strong>Watch the 99th percentile.</strong> Averages hide the spikes that matter at market open.</li></ul>
 </section>
-<div class="card next"><div><small>Next technology</small><a href="observability.html">Observability and reliability</a></div><a class="btn fill" href="../technologies.html">All technologies</a></div>
+<div class="card next"><div><small>Next area</small><a href="backend.html">Backend engineering</a></div><a class="btn fill" href="../technologies.html">All topics</a></div>
 </main>
 <aside class="rail" id="rail" aria-label="Topics"></aside>
 </div>
 <footer class="footer">© 2026 Vishwajeet Singh · Phoenix, Arizona</footer>
-<script src="../assets/site-data.js?v=26"></script>
-<script src="../assets/main.js?v=26"></script>
+<script src="../assets/site-data.js?v=27"></script>
+<script src="../assets/main.js?v=27"></script>
 </body>
 </html>

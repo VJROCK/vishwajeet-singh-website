@@ -1,0 +1,227 @@
+## compute
+Compute Engine | Virtual machines in many sizes, on demand. | Users > Cloud Load Balancing > *Compute Engine > Cloud SQL
+App Engine | Runs web apps without servers, the first Google Cloud service. | Browser > *App Engine > Firestore
+Batch | Runs batch jobs at any scale. | Input in Cloud Storage > *Batch > Spot VMs > Results
+Cloud GPUs | Graphics processors for AI and graphics. | Training job > *GPU VMs > Model in Cloud Storage
+Cloud TPU | Google's own chips for AI models. | Training data > *Cloud TPU > Trained model > Endpoint
+AI Hypercomputer | Chips, network, storage and software tuned together for AI. | Large model > *AI Hypercomputer > Training and serving
+Cluster Director | Sets up and manages large AI and HPC clusters. | Cluster plan > *Cluster Director > GPU cluster
+Cluster Toolkit | Open-source tool that deploys HPC and AI clusters. | Blueprint file > *Cluster Toolkit > Slurm cluster
+Google Cloud VMware Engine | Runs your VMware environment on Google Cloud. | On-premises VMware > *VMware Engine > BigQuery
+VM Manager | Patches and manages many VMs. | VM fleet > *VM Manager > Patched servers
+Shielded VM | Virtual machines that check they started safely. | Verified boot > *Shielded VM > App
+Confidential Computing | Keeps data encrypted while it is being used. | Sensitive data > *Confidential VM > Result
+Workload Manager | Checks SAP and SQL Server setups against best practices. | SAP system > *Workload Manager > Findings > Fix
+Capacity Planner | Shows and forecasts your compute use. | Usage history > *Capacity Planner > Reservation
+
+## containers
+Google Kubernetes Engine (GKE) | Managed Kubernetes, from the company that created it. | Users > Cloud Load Balancing > *GKE > Spanner
+Cloud Run | Runs any container or code, and scales to zero. | HTTPS request > *Cloud Run > Cloud SQL
+Cloud Run functions | Small functions that react to events, formerly Cloud Functions. | File in Cloud Storage > *Cloud Run function > Firestore
+Artifact Registry | Private store for container images and packages. | Cloud Build > *Artifact Registry > Scan > GKE
+Container-Optimized OS | Small, secure system image for containers. | *Container-Optimized OS > GKE node > Pods
+Buildpacks | Turns source code into a container without a Dockerfile. | Source code > *Buildpacks > Image > Cloud Run
+Cloud Service Mesh | Secures and watches traffic between services. | Service A > *Cloud Service Mesh > Service B
+Config Sync | Keeps clusters equal to the files in Git. | Git repository > *Config Sync > All clusters
+Policy Controller | Enforces rules on Kubernetes clusters. | New deployment > *Policy Controller > Allow or deny
+Backup for GKE | Backs up and restores Kubernetes apps. | GKE app and data > *Backup for GKE > Restore
+
+## storage
+Cloud Storage | Object storage for any amount of data. | App > *Cloud Storage > Eventarc > Cloud Run
+Persistent Disk | Reliable block disks for VMs. | Compute Engine > *Persistent Disk > Snapshot
+Hyperdisk | Newer block storage where you set speed and size separately. | Database VM > *Hyperdisk > Snapshot
+Local SSD | Very fast temporary disk inside the server. | VM > *Local SSD > Cache or scratch data
+Filestore | Managed file shares for Linux apps. | GKE pods > *Filestore > Shared files
+Google Cloud NetApp Volumes | Managed NetApp file storage. | Windows and SAP > *NetApp Volumes > Snapshots
+Managed Lustre | Parallel file system for AI and HPC. | Cloud Storage > *Managed Lustre > GPU cluster
+Backup and DR Service | Central backup and recovery. | VMs and databases > *Backup and DR > Vault > Restore
+Storage Transfer Service | Moves data from other clouds or data centers. | Amazon S3 > *Storage Transfer Service > Cloud Storage
+Transfer Appliance | A physical device for shipping very large data sets. | Data center > *Transfer Appliance > Courier > Cloud Storage
+Cloud FTP | Managed SFTP and FTP file transfers. | Partner > *Cloud FTP > Cloud Storage
+
+## databases
+Cloud SQL | Managed MySQL, PostgreSQL and SQL Server. | Cloud Run > *Cloud SQL > Standby in a second zone
+AlloyDB for PostgreSQL | Fast PostgreSQL-compatible database for demanding apps. | GKE app > *AlloyDB > Read pool > Analytics
+AlloyDB Omni | AlloyDB you can run anywhere. | Your data center > *AlloyDB Omni > Local app
+Spanner | Relational database that scales worldwide and stays consistent. | Apps in many regions > *Spanner > One consistent database
+Spanner Omni | Spanner you run in your own environment. | Your data center > *Spanner Omni > Local app
+Bigtable | Low-latency NoSQL for very large data. | Sensors > Dataflow > *Bigtable > Live dashboard
+Firestore | Serverless document database with live sync. | Mobile app > *Firestore > Live update on every device
+Firestore with MongoDB compatibility | Runs MongoDB apps on Firestore. | MongoDB app > *Firestore > Automatic scaling
+Memorystore for Valkey | Managed in-memory cache. | App > *Memorystore > Cloud SQL on a miss
+Memorystore for Redis Cluster | Managed Redis cluster for large caches. | App > *Memorystore for Redis Cluster > Session data
+Memorystore for Memcached | Managed Memcached. | App > *Memorystore for Memcached > Database on a miss | Shuts down January 31, 2029. Use Valkey.
+Database Migration Service | Moves databases to Google Cloud with little downtime. | Oracle > *Database Migration Service > AlloyDB
+Database Center | One view of the health of all databases. | All databases > *Database Center > Risks > Fix
+
+## analytics
+BigQuery | Serverless data warehouse that runs SQL on huge data. | Sources > Datastream > *BigQuery > Looker
+Looker | Business intelligence with one shared set of definitions. | BigQuery > *Looker model > Dashboards
+Data Studio | Free dashboards and reports, formerly Looker Studio. | Sheets or BigQuery > *Data Studio > Shared report
+Dataflow | Processes streams and batches with Apache Beam. | Pub/Sub > *Dataflow > BigQuery
+Pub/Sub | Global messaging for events and streams. | Apps > *Pub/Sub > Dataflow and Cloud Run
+Managed Service for Apache Spark | Managed Spark and Hadoop, formerly Dataproc. | Cloud Storage > *Managed Spark > BigQuery
+Managed Service for Apache Kafka | Managed Kafka clusters. | Producers > *Managed Kafka > Dataflow
+Managed Service for Apache Airflow | Schedules data pipelines, formerly Cloud Composer. | Schedule > *Managed Airflow > Spark job > BigQuery
+Lakehouse | Open tables on Cloud Storage for many engines, formerly BigLake. | Cloud Storage > *Lakehouse tables > BigQuery and Spark
+Knowledge Catalog | Finds and governs data and AI assets, formerly Dataplex Universal Catalog. | All data > *Knowledge Catalog > Analysts and agents
+Cloud Data Fusion | Builds data pipelines by drag and drop. | SAP and SQL > *Data Fusion > BigQuery
+Dataform | Manages SQL transformations in BigQuery like code. | Raw tables > *Dataform > Clean tables > Looker
+Datastream | Copies database changes as they happen. | Oracle or MySQL > *Datastream > BigQuery
+Dataproc Metastore | Managed Hive metastore for table definitions. | Spark and Hive > *Metastore > Tables in Cloud Storage
+Cortex Framework | Ready data models for SAP, Salesforce and marketing data. | SAP > *Cortex Framework > BigQuery > Looker
+Earth Engine | Analyzes satellite images of the planet. | Satellite images > *Earth Engine > Map of change
+Data Agent Kit | Helps coding agents work with your data. | Coding agent > *Data Agent Kit > BigQuery
+Pub/Sub Lite | Lower-cost, zonal messaging. | Apps > *Pub/Sub Lite > Dataflow | Turned down January 31, 2027. Use Pub/Sub or Managed Kafka.
+
+## ai
+Gemini Enterprise Agent Platform | Builds, runs and governs AI models and agents, formerly Vertex AI. | App > *Agent Platform > Gemini model > Answer
+Gemini Enterprise | AI assistant and search for employees. | Company data > *Gemini Enterprise > Employee
+Model Garden | Catalog of more than 200 models. | Compare models > *Model Garden > Endpoint > App
+Agent Development Kit (ADK) | Open-source kit for coding agents. | Python code > *ADK agent > Agent Runtime
+Agent Studio | Designs prompts and agents without code. | Idea > *Agent Studio > Tested agent
+Agent Runtime | Runs agents in production. | User > *Agent Runtime > Tools > Completed task
+Agent Gateway | Controls which tools and systems agents can reach. | Agent > *Agent Gateway > Approved tools
+Agent Search | Search and answers over your content, formerly Vertex AI Search. | Documents > *Agent Search > Answer with sources
+RAG Engine | Grounds model answers in your documents. | Documents > *RAG Engine > Gemini > Answer
+Vector Search | Finds similar items among billions. | Embeddings > *Vector Search > Closest matches
+Agent Platform Workbench | Managed Jupyter notebooks. | Data scientist > *Workbench > BigQuery
+Colab Enterprise | Shared notebooks with company security. | Team > *Colab Enterprise > BigQuery and models
+Document AI | Reads and sorts documents. | Invoice PDF > *Document AI > Fields > BigQuery
+Cloud Vision API | Recognizes objects and text in images. | Photo > *Vision API > Labels > App
+Video Intelligence API | Finds objects and scenes in video. | Video > *Video Intelligence > Labels > Search
+Speech-to-Text | Turns speech into text. | Call audio > *Speech-to-Text > Gemini summary
+Text-to-Speech | Turns text into natural speech. | Reply text > *Text-to-Speech > Phone caller
+Cloud Translation | Translates text and documents. | Web page > *Translation > Local language page
+Cloud Natural Language | Finds meaning and names in text. | Reviews > *Natural Language > Sentiment
+Conversational Agents (Dialogflow CX) | Builds voice and chat agents. | Caller > *Conversational Agent > Order system
+Dialogflow ES | Standard, simpler chatbot builder. | Website chat > *Dialogflow ES > Reply
+Customer Experience Insights | Learns from contact center conversations. | Call transcripts > *CX Insights > Topics and quality
+Agent Assist | Gives live help to contact center staff. | Live call > *Agent Assist > Suggested answer
+AI Commerce Search | Search and recommendations for online stores. | Shopper > *Commerce Search > Products
+Enterprise Knowledge Graph | Joins records about the same thing. | Customer lists > *Knowledge Graph > One clean record
+Deep Learning VM Images | VM images with AI frameworks installed. | *Deep Learning VM > GPU > Training job
+Deep Learning Containers | Container images with AI frameworks installed. | *Deep Learning Container > GKE > Model
+
+## networking
+Virtual Private Cloud (VPC) | Your private network, global by default. | Internet > Load balancer > *VPC > Subnets in many regions
+Cloud Load Balancing | One global address that spreads traffic. | Users worldwide > *Cloud Load Balancing > Nearest healthy region
+Cloud CDN | Serves content close to users. | User > *Cloud CDN > Cloud Storage
+Media CDN | CDN for video streaming. | Viewer > *Media CDN > Video in Cloud Storage
+Cloud DNS | Fast, reliable DNS hosting. | Browser > *Cloud DNS > Load balancer
+Cloud Domains | Registers and manages domain names. | *Cloud Domains > Cloud DNS > Website
+Cloud Interconnect | Private line from your data center to Google. | Data center > *Cloud Interconnect > VPC
+Cloud VPN | Encrypted connection over the internet. | Office router > IPsec tunnel > *Cloud VPN > VPC
+Cloud Router | Exchanges routes with your network. | Office network > BGP > *Cloud Router > VPC
+Network Connectivity Center | Central hub for VPCs and offices. | Offices and VPCs > *Connectivity Center hub > Shared services
+Cloud NAT | Lets private servers reach the internet safely. | Private VM > *Cloud NAT > Internet API
+Cloud Armor | Blocks web attacks and DDoS. | Internet > *Cloud Armor > Load balancer > App
+Cloud NGFW | Firewall rules close to every VM, with deep inspection. | VM > *Cloud NGFW > Other VM or internet
+Cloud IDS | Detects attacks inside your network. | Network traffic > *Cloud IDS > Alert > Security team
+Secure Web Proxy | Controls outgoing web traffic. | Server > *Secure Web Proxy > Allowed websites
+Secure Access Connect | Connects partner security services to your network. | User traffic > *Secure Access Connect > Security check > App
+Network Security Integration | Adds third-party security tools to your network. | VPC traffic > *Security Integration > Partner firewall
+Private Service Connect | Reaches services through a private address. | App in a VPC > *Private Service Connect > Cloud SQL
+VPC Service Controls | A fence around services that stops data leaks. | Request > *Service perimeter > BigQuery
+Service Directory | Finds and names services. | Service A > *Service Directory > Address of service B
+Service Extensions | Adds custom code to load balancers and CDN. | Request > *Service Extensions > Changed header > App
+Network Intelligence Center | Shows, tests and explains the network. | Connection problem > *Network Intelligence Center > Cause
+Network Service Tiers | Choose Google's network or lower-cost internet routing. | User > *Premium or Standard Tier > VM
+
+## security
+Identity and Access Management (IAM) | Decides who can do what on which resource. | Service account > *IAM role > Cloud Storage
+Cloud Identity | Manages company users, groups and devices. | Employee > *Cloud Identity > Google Cloud and apps
+Identity Platform | Sign-in for your app's customers. | Customer > *Identity Platform > Token > App
+Identity-Aware Proxy | Access to apps by identity, without a VPN. | Employee > *Identity-Aware Proxy > Internal app
+Managed Service for Microsoft Active Directory | Active Directory run by Google. | *Managed Microsoft AD > Windows VMs > Users
+Access Context Manager | Rules based on device, place and user. | Device and location > *Access Context Manager > Allow or deny
+Chrome Enterprise Premium | Zero-trust access through the browser. | Employee's Chrome > *Chrome Enterprise Premium > Company app
+Cloud Key Management Service | Creates and controls encryption keys. | Cloud Storage > *Cloud KMS key > Encrypted data
+Secret Manager | Stores passwords and API keys. | Cloud Run > *Secret Manager > Database password
+Certificate Manager | Issues and renews TLS certificates. | *Certificate Manager > Load balancer > HTTPS
+Certificate Authority Service | Issues private certificates. | *CA Service > Internal services > Trusted connection
+Sensitive Data Protection | Finds and masks personal data. | BigQuery table > *Sensitive Data Protection > Masked data
+Security Command Center | Finds risks and threats across the cloud. | All projects > *Security Command Center > Ranked risks > Team
+Google Security Operations | SIEM and automated response for security teams. | Logs > *Google SecOps > Case > Automated response
+Model Armor | Checks prompts and answers of AI apps. | Prompt > *Model Armor > Gemini > Checked answer
+Fraud Defense | Stops bots and fraud, and includes reCAPTCHA. | Sign-up form > *Fraud Defense score > Allow or challenge
+Web Risk | Checks whether a link is dangerous. | Link > *Web Risk > Safe or blocked
+Binary Authorization | Lets only trusted images run. | Signed image > *Binary Authorization > GKE
+Artifact Analysis | Scans images and packages for weaknesses. | New image > *Artifact Analysis > Findings
+Assured Open Source Software | Open-source packages checked by Google. | *Assured OSS > Cloud Build > App
+Assured Workloads | Sets up projects that follow compliance rules. | Regulated project > *Assured Workloads > Data stays in region
+Audit Manager | Checks your setup against compliance frameworks. | Projects > *Audit Manager > Evidence > Auditor
+Access Transparency | Logs when Google staff touch your data. | Google support > *Access Transparency log > You
+Access Approval | Google staff must ask before reaching your data. | Support request > *Access Approval > You allow or deny
+
+## integration
+Eventarc | Sends events from many sources to your code. | File uploaded > *Eventarc > Cloud Run
+Workflows | Runs steps across services in order. | Order > *Workflows > Check, pay, ship
+Cloud Tasks | Queues work to run later at a steady pace. | Web app > *Cloud Tasks > Cloud Run worker
+Cloud Scheduler | Runs jobs on a schedule. | Every night > *Cloud Scheduler > Cloud Run job
+Apigee | Full API management for companies and partners. | Partner app > *Apigee > Backend APIs
+API Gateway | Simple, managed entry point for serverless APIs. | Mobile app > *API Gateway > Cloud Run
+Cloud Endpoints | Protects and watches APIs with your own proxy. | App > *Endpoints proxy > API on GKE
+Application Integration | Connects business apps with little code. | Salesforce order > *Application Integration > SAP
+Integration Connectors | Ready connections to business apps and databases. | Workflow > *Integration Connectors > ServiceNow
+
+## devops
+Cloud Build | Builds and tests code. | Git push > *Cloud Build > Artifact Registry
+Cloud Deploy | Releases to GKE and Cloud Run in stages. | Image > *Cloud Deploy > Test > Production
+Infrastructure Manager | Runs Terraform as a managed service. | Terraform in Git > *Infrastructure Manager > Resources
+Config Connector | Manages Google Cloud resources through Kubernetes. | Kubernetes file > *Config Connector > Cloud SQL
+Secure Source Manager | Private Git repositories. | Developer > *Secure Source Manager > Cloud Build
+Cloud Workstations | Ready-to-code cloud workstations. | New developer > *Cloud Workstations > Code and tools
+Cloud Shell | Command line in the browser. | Browser > *Cloud Shell > gcloud > Resources
+Google Cloud CLI | Commands to manage Google Cloud. | Script > *gcloud > Resources
+Cloud Code | Google Cloud tools inside your code editor. | VS Code > *Cloud Code > GKE or Cloud Run
+Developer Connect | Connects Google Cloud to GitHub and GitLab. | GitHub > *Developer Connect > Cloud Build
+App Hub | Groups resources by application. | Projects > *App Hub > One application view
+Application Design Center | Designs and shares application templates. | Design > *Application Design Center > Terraform > Deployed app
+Cloud Source Repositories | Older private Git hosting. | Developer > *Source Repositories > Cloud Build | Closed to new customers since June 2024. Use Secure Source Manager.
+
+## monitoring
+Cloud Monitoring | Metrics, dashboards and alerts. | Apps and VMs > *Cloud Monitoring > Alert > On-call team
+Cloud Logging | Collects and searches logs. | All services > *Cloud Logging > BigQuery
+Cloud Trace | Follows a request through services. | API call > *Cloud Trace > Slow step found
+Cloud Profiler | Shows which code uses CPU and memory. | Running app > *Cloud Profiler > Slow function
+Error Reporting | Groups and counts application errors. | App error > *Error Reporting > Developer
+Cloud Audit Logs | Records who did what. | Admin action > *Cloud Audit Logs > Auditor
+Personalized Service Health | Shows Google incidents that affect you. | Google incident > *Service Health > Alert
+Cloud Hub | One view of health, cost and changes for your apps. | Applications > *Cloud Hub > What needs attention
+Resource Manager | Organizes folders and projects. | Organization > *Resource Manager > Folders > Projects
+Organization Policy Service | Sets limits for all projects. | Company rule > *Organization Policy > Every project
+Cloud Asset Inventory | Lists all resources and their history. | All projects > *Asset Inventory > Search and audit
+Policy Intelligence | Finds access that is too broad. | IAM roles > *Policy Intelligence > Smaller role
+Recommender | Suggests savings and improvements. | Usage data > *Recommender > Smaller VM > Savings
+Cloud Billing | Bills, budgets and cost reports. | Usage > *Cloud Billing > Budget alert > Owner
+Cloud Quotas | Views and raises service limits. | Growing app > *Cloud Quotas > Higher limit
+Service Catalog | Approved solutions for your teams. | Platform team > *Service Catalog > Developer launches
+Gemini Cloud Assist | AI help to design, run and fix cloud apps. | Problem > *Gemini Cloud Assist > Likely cause > Engineer
+Carbon Footprint | Shows emissions from your cloud use. | Usage > *Carbon Footprint > Report
+
+## migration
+Migration Center | Finds, plans and prices your move to Google Cloud. | Data center > *Migration Center > Plan and cost
+Migrate to Virtual Machines | Copies servers to Compute Engine. | VMware server > *Migrate to VMs > Compute Engine
+Migrate to Containers | Turns VMs into containers. | VM app > *Migrate to Containers > GKE
+Mainframe Assessment Tool | Studies mainframe code before a move. | Mainframe code > *Assessment Tool > Plan
+Mainframe Connector | Moves mainframe data to Google Cloud. | Mainframe > *Mainframe Connector > BigQuery
+Dual Run | Runs old and new systems side by side to compare results. | Mainframe and new app > *Dual Run > Same results?
+Google Distributed Cloud | Google Cloud in your data center, with or without internet. | Factory or agency > *Distributed Cloud > Local apps and AI
+GKE Multi-Cloud | Manages Kubernetes clusters in other clouds. | EKS and AKS clusters > *GKE fleet > One view
+
+## apps
+Firebase | Tools and hosting for mobile and web apps. | Mobile app > *Firebase > Firestore and sign-in
+Google Cloud CCaaS | Cloud contact center. | Customer call > *CCaaS > AI or person
+Google Cloud Marketplace | Ready software from Google and partners. | Vendor > *Marketplace > Your project
+
+## specialized
+Cloud Healthcare API | Stores and exchanges health data in FHIR, HL7 and DICOM. | Hospital system > *Healthcare API > BigQuery
+Anti Money Laundering AI | Finds suspicious bank activity. | Bank transactions > *AML AI > Risk score > Investigator
+Cloud Talent Solution | Job search with machine learning. | Job seeker > *Talent Solution > Matching jobs
+Manufacturing Data Engine | Collects and explains factory data. | Machines > *Manufacturing Data Engine > BigQuery
+Telecom Network Automation | Automates mobile networks. | Network plan > *Network Automation > 5G sites
+Live Stream API | Prepares live video for streaming. | Camera feed > *Live Stream API > Media CDN > Viewers
+Transcoder API | Converts video files for every screen. | Video file > *Transcoder API > Media CDN
+Video Stitcher API | Puts ads into video streams. | Video and ads > *Video Stitcher > Viewer
+Blockchain Node Engine | Managed blockchain nodes. | App > *Node Engine > Ethereum

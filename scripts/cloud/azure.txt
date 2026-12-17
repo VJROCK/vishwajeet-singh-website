@@ -1,0 +1,204 @@
+## compute
+Azure Virtual Machines | Windows and Linux servers you control, created in minutes. | Users > Load Balancer > *Virtual Machines > Managed Disks
+Azure Virtual Machine Scale Sets | A group of identical VMs that grows and shrinks with the load. | Users > Load Balancer > *VM Scale Set > Azure SQL Database
+Azure App Service | Runs web apps and APIs without managing servers. | Browser > Front Door > *App Service > Azure SQL Database
+Azure Functions | Runs small pieces of code when an event happens, and you pay per use. | File upload > Event Grid > *Azure Functions > Cosmos DB
+Azure Static Web Apps | Hosts a static or single-page site worldwide, with an API behind it. | GitHub push > Build > *Static Web Apps > Azure Functions API
+Azure Batch | Runs thousands of parallel jobs on a pool of VMs. | Input files > *Azure Batch > VM pool > Results in Blob Storage
+Azure Compute Fleet | Launches a mix of VM sizes, standard and Spot, with one request. | Capacity request > *Compute Fleet > Spot and standard VMs > Batch job
+Azure Spot Virtual Machines | Spare Azure capacity at a deep discount, for work that can be interrupted. | Job queue > *Spot VMs > Checkpoint in Blob Storage
+Azure Dedicated Host | A physical server used only by your company. | License or compliance rule > *Dedicated Host > Your VMs
+Azure VMware Solution | Runs your VMware environment on Azure hardware without changing it. | On-premises VMware > ExpressRoute > *Azure VMware Solution > Azure services
+Azure VM Image Builder | Builds patched, standard VM images in a pipeline. | Base image > *VM Image Builder > Compute Gallery > Scale sets
+Azure Virtual Desktop | Windows desktops and apps delivered from the cloud. | Employee device > Entra ID sign-in > *Azure Virtual Desktop > Profiles in Azure Files
+Azure Spring Apps | Managed hosting for Spring Boot applications. | Spring Boot app > *Azure Spring Apps > Azure Database for MySQL | Retires March 31, 2028. Use Container Apps or AKS.
+
+## containers
+Azure Kubernetes Service (AKS) | Managed Kubernetes for running many containers. | Users > Application Gateway > *AKS > Cosmos DB
+Azure Container Apps | Serverless containers that scale to zero, with no cluster to manage. | HTTP or queue event > *Container Apps > Service Bus > Azure SQL Database
+Azure Container Instances | Starts a single container in seconds. | Pipeline step > *Container Instances > Output in Azure Files
+Azure Container Registry | Private store for container images. | GitHub Actions > *Container Registry > Image scan > AKS
+Azure Kubernetes Fleet Manager | Manages and updates many AKS clusters together. | Platform team > *Fleet Manager > AKS clusters in several regions
+Azure Red Hat OpenShift | OpenShift run jointly by Microsoft and Red Hat. | Developers > *Azure Red Hat OpenShift > Containers > Azure Storage
+Azure Container Storage | Persistent volumes for containers that keep data. | AKS pod > *Container Storage > NVMe or Elastic SAN
+
+## storage
+Azure Blob Storage | Object storage for files, images, backups and logs. | App > *Blob Storage > Event Grid > Azure Functions
+Azure Data Lake Storage | Blob Storage with folders and fine access control, built for analytics. | Data Factory > *Data Lake Storage > Databricks > Power BI
+Azure Files | Managed file shares that servers and PCs can mount. | On-premises server > Azure File Sync > *Azure Files > Cloud VMs
+Azure Disk Storage | Block disks attached to virtual machines. | Virtual machine > *Disk Storage > Snapshot
+Azure NetApp Files | High-performance enterprise file storage, powered by NetApp. | SAP or HPC servers > *Azure NetApp Files > Snapshots
+Azure Elastic SAN | A shared storage area network in the cloud. | VMs and containers > iSCSI > *Elastic SAN > Volume groups
+Azure Managed Lustre | Parallel file system for high-performance computing and AI training. | Blob Storage > *Managed Lustre > GPU or HPC cluster
+Azure Queue Storage | Simple, low-cost message queue inside a storage account. | Web app > *Queue Storage > Worker function
+Azure Table Storage | Simple key-value store for large amounts of structured data. | App > *Table Storage > Lookup by key
+Azure Archive Storage | Lowest-cost Blob tier for data you rarely read. | Blob hot tier > Lifecycle rule > *Archive tier
+Azure Backup | One backup service for VMs, databases and files. | VMs and databases > *Azure Backup > Recovery Services vault > Restore
+Azure Data Box | A physical device for shipping very large data sets to Azure. | Data center > *Data Box device > Courier > Blob Storage
+Azure Storage Mover | Moves file shares to Azure over the network. | NAS share > *Storage Mover > Azure Files or Blob
+Azure Storage Actions | Runs rules over billions of blobs without code. | Condition on blobs > *Storage Actions > Tag, move or delete
+Azure Storage Discovery | Shows usage and trends across all your storage accounts. | Storage accounts > *Storage Discovery > Cost and security decisions
+Azure Data Share | Shares data sets with other organizations. | Your data lake > *Data Share > Partner's data lake | Being retired. No new accounts.
+
+## databases
+Azure SQL Database | Managed SQL Server database that patches and backs up itself. | App Service > Private endpoint > *Azure SQL Database > Replica in a second region
+Azure SQL Managed Instance | Nearly full SQL Server, managed, for moving existing databases. | On-premises SQL Server > Database Migration Service > *SQL Managed Instance
+SQL Server on Azure Virtual Machines | Full SQL Server on a VM when you need control of the system. | App server > *SQL Server on VM > Second VM in an availability group
+Azure Cosmos DB | Globally distributed NoSQL database with very fast reads and writes. | Mobile app > API > *Cosmos DB > Change feed to Functions
+Azure DocumentDB | Managed document database compatible with MongoDB. | MongoDB app > *Azure DocumentDB > Vector and text search
+Azure Database for PostgreSQL | Managed PostgreSQL with high availability. | Container Apps > *Azure Database for PostgreSQL > Read replica
+Azure Database for MySQL | Managed MySQL with high availability. | WordPress on App Service > *Azure Database for MySQL > Backups
+Azure HorizonDB | New cloud-native PostgreSQL service with separate compute and storage. | High-volume app > *HorizonDB > Shared storage > Read replicas
+Azure Managed Redis | In-memory cache that makes apps faster. | App > *Azure Managed Redis > Azure SQL Database on a miss
+Azure Managed Instance for Apache Cassandra | Managed Cassandra clusters, also joined to your own. | On-premises Cassandra > *Managed Cassandra > Applications
+Azure Database Migration Service | Moves databases to Azure with little downtime. | Source database > *Database Migration Service > Azure SQL or PostgreSQL
+
+## analytics
+Microsoft Fabric | One platform for data engineering, warehousing, real-time data and reports. | Source systems > OneLake > *Fabric warehouse > Power BI
+Azure Databricks | Apache Spark platform for data engineering and machine learning. | Data Lake Storage > *Azure Databricks > Delta tables > Power BI
+Azure Synapse Analytics | Data warehouse and Spark analytics in one workspace. | Data Factory > Data Lake Storage > *Synapse Analytics > Power BI
+Azure Data Factory | Builds pipelines that copy and transform data. | SAP, SQL and files > *Data Factory > Data Lake Storage > Databricks
+Azure Stream Analytics | Runs SQL queries on live data streams. | IoT Hub > *Stream Analytics > Power BI live dashboard
+Azure Event Hubs | Takes in millions of events per second and speaks Kafka. | Apps and devices > *Event Hubs > Stream Analytics > Data Lake Storage
+Azure Data Explorer | Very fast queries over logs and time-series data, using KQL. | Event Hubs > *Data Explorer > Dashboards
+Azure HDInsight | Managed Hadoop, Spark, HBase and Kafka clusters. | Data Lake Storage > *HDInsight cluster > Hive tables
+Azure Analysis Services | Managed semantic models that reports share. | Data warehouse > *Analysis Services model > Excel and Power BI
+Power BI | Turns data into interactive reports and dashboards. | Fabric or SQL > Semantic model > *Power BI > Business users
+Power BI Embedded | Puts Power BI reports inside your own application. | Your web app > *Power BI Embedded > Customer sees the report
+Microsoft Purview | Finds, classifies and governs data across the company. | Databases and files > *Purview scan > Catalog and labels > Data owners
+Microsoft Graph Data Connect | Copies selected Microsoft 365 data into Azure for analysis. | Microsoft 365 > *Graph Data Connect > Data Lake Storage > Databricks
+Microsoft Planetary Computer Pro | Stores and analyzes satellite and map data. | Satellite images > *Planetary Computer Pro > Analysis > Map app
+
+## ai
+Microsoft Foundry | The main platform for building AI apps and agents on Azure. | Web app > *Microsoft Foundry > Model and tools > Answer
+Azure OpenAI in Foundry Models | OpenAI models with Azure security and private networking. | App > API Management > *Azure OpenAI > Answer
+Foundry Models | Catalog of models from OpenAI, Meta, Mistral, Microsoft and others. | Compare models > *Foundry Models > Deploy endpoint > App
+Foundry Agent Service | Builds and runs agents that use tools and company data. | User request > *Agent Service > Tools and APIs > Completed task
+Foundry IQ | Search and grounding for AI, formerly Azure AI Search. | Documents > *Foundry IQ index > Azure OpenAI > Answer with sources
+Foundry Tools | Ready-made AI for vision, speech, language and documents. | App > *Foundry Tools API > Text, labels or speech
+Azure Machine Learning | Trains, deploys and monitors your own models. | Data lake > *Azure Machine Learning > Model registry > Online endpoint
+Azure Document Intelligence | Reads text, tables and fields from forms and PDFs. | Invoice PDF > *Document Intelligence > JSON fields > Finance system
+Azure Content Understanding | Turns documents, images, audio and video into structured data. | Mixed files > *Content Understanding > Structured data > Agent
+Azure Vision | Reads text and recognizes objects in images. | Photo in Blob Storage > *Azure Vision > Tags and text > Search
+Azure Speech | Speech to text, text to speech and live translation. | Call audio > *Azure Speech > Transcript > Summary by a model
+Azure Language | Finds meaning, names and personal data in text. | Support tickets > *Azure Language > Sentiment and topics > Dashboard
+Azure Translator | Translates text and documents between languages. | Web page > *Translator > Localized page
+Foundry Safety | Blocks harmful content and prompt attacks in AI apps. | User prompt > *Foundry Safety > Model > Safe answer
+Azure AI Video Indexer | Finds people, topics and words in video. | Video file > *Video Indexer > Transcript and scenes > Search
+Azure AI Custom Vision | Trains a small image classifier with your own pictures. | Labeled photos > *Custom Vision > Model > Factory camera | Retirement announced.
+Azure AI Bot Service | Connects a bot to Teams, web chat and other channels. | Teams user > *Bot Service > Agent or bot code > Reply
+Azure AI Immersive Reader | Helps people read with text to speech and simple layout. | Web text > *Immersive Reader > Read aloud
+Health Bot | Builds virtual assistants for healthcare organizations. | Patient question > *Health Bot > Triage steps > Nurse
+Microsoft Security Copilot | AI assistant for security teams. | Sentinel alert > *Security Copilot > Summary and next steps > Analyst
+
+## networking
+Azure Virtual Network | Your private network in Azure. | Internet > Firewall > *Virtual Network > Private subnets
+Azure Load Balancer | Spreads TCP and UDP traffic across healthy servers. | Clients > *Load Balancer > VMs in three zones
+Azure Application Gateway | Web load balancer that routes by address path and can block attacks. | Browser > *Application Gateway with WAF > App servers
+Azure Front Door | Global entry point with CDN, routing and web protection. | Users worldwide > *Front Door > Nearest healthy region > App Service
+Azure Traffic Manager | Sends users to the best region through DNS. | DNS lookup > *Traffic Manager > Region A or Region B
+Azure DNS | Hosts your public and private DNS zones. | Browser > *Azure DNS > Front Door
+Azure VPN Gateway | Encrypted connection from your office to Azure over the internet. | Office router > IPsec tunnel > *VPN Gateway > Virtual Network
+Azure ExpressRoute | Private line from your data center to Azure. | Data center > Network provider > *ExpressRoute > Hub network
+Azure Virtual WAN | Connects many branches, users and networks through Microsoft's backbone. | Branches and users > *Virtual WAN hub > Virtual networks
+Azure Private Link | Reaches Azure services through a private address. | App in a network > *Private endpoint > Azure SQL Database
+Azure NAT Gateway | Gives private servers one safe way out to the internet. | Private subnet > *NAT Gateway > Internet API
+Azure Firewall | Managed network firewall for all traffic in and out. | Spoke networks > *Azure Firewall in the hub > Internet
+Azure Firewall Manager | Manages many firewalls and their rules in one place. | Security team > *Firewall Manager > Firewalls in every region
+Azure Web Application Firewall | Blocks common web attacks such as SQL injection. | Internet > Front Door > *Web Application Firewall > Web app
+Azure DDoS Protection | Absorbs floods of traffic meant to take a site down. | Attack traffic > *DDoS Protection > Public IP > App
+Azure Bastion | Safe RDP and SSH through the browser, with no public IP on the VM. | Administrator's browser > *Azure Bastion > Private VM
+Azure Virtual Network Manager | Connects and secures many virtual networks from one place. | Network team > *Virtual Network Manager > All virtual networks
+Azure Route Server | Exchanges routes between network appliances and Azure. | Network appliance > BGP > *Route Server > Virtual Network
+Azure Network Watcher | Tools to test, log and fix network problems. | Connection problem > *Network Watcher > Flow logs and tests > Fix
+Azure Multicloud Interconnect | Managed private connection between Azure and other clouds. | Azure network > *Multicloud Interconnect > Network in another cloud
+Azure Content Delivery Network | Caches files close to users. | User > *CDN edge > Blob Storage | The classic CDN retires September 30, 2027. Use Front Door.
+
+## security
+Microsoft Entra ID | Sign-in and access for people and apps, formerly Azure Active Directory. | Employee > *Entra ID with MFA > Conditional Access > Apps
+Microsoft Entra External ID | Sign-in for customers and partners. | Customer > *External ID > Token > Your app
+Microsoft Entra Domain Services | Managed domain controllers for older apps. | Entra ID > *Domain Services > Domain-joined VMs
+Microsoft Entra Verified ID | Digital proof of identity that the person holds. | Issuer > *Verified ID credential > Person's wallet > Verifier
+Azure Key Vault | Safe store for secrets, keys and certificates. | App with managed identity > *Key Vault > Database password or key
+Azure Cloud HSM | Hardware for keys that only you control. | App > *Cloud HSM > Signing and encryption
+Microsoft Defender for Cloud | Finds weak settings and threats across Azure, AWS and Google Cloud. | Cloud resources > *Defender for Cloud > Alerts and score > Security team
+Microsoft Sentinel | Cloud SIEM that collects security logs and finds attacks. | Logs from all systems > *Sentinel > Incident > Automated response
+Microsoft Defender External Attack Surface Management | Shows what your company exposes to the internet. | Company domains > *External scan > Unknown assets > Fix
+Azure Information Protection | Labels and encrypts sensitive documents. | Document > *Sensitivity label > Encrypted file > Allowed reader
+Microsoft Azure Attestation | Proves that a server runs trusted software before it gets secrets. | Confidential VM > *Attestation > Key Vault releases the key
+Azure confidential ledger | Tamper-proof record for important events. | App > *Confidential ledger > Auditor checks the proof
+Artifact Signing | Signs software so users can trust it. | Build pipeline > *Artifact Signing > Signed installer > Users
+Azure Enclave | Isolated environments for workloads with strict compliance needs. | Regulated team > *Azure Enclave > Sensitive workload
+Azure Adaptive Virtual Patching | Protects resources before a software patch is installed. | New vulnerability > *Virtual patch > Protected workload > Real patch later
+
+## integration
+Azure Service Bus | Reliable message queues and topics for business systems. | Order app > *Service Bus queue > Billing and shipping apps
+Azure Event Grid | Delivers events to whoever subscribes to them. | Blob created > *Event Grid > Azure Functions
+Azure Logic Apps | Builds workflows with ready connectors and little code. | New email > *Logic Apps > Approval in Teams > SAP
+Azure API Management | Front door for your APIs: security, limits, docs and analytics. | Partner app > *API Management > Backend APIs
+Azure Web PubSub | Real-time messages to browsers over WebSockets. | Server event > *Web PubSub > Live page
+Azure SignalR Service | Real-time updates for .NET web apps. | .NET app > *SignalR Service > Connected browsers
+Azure Notification Hubs | Push notifications to millions of phones. | Backend > *Notification Hubs > Apple and Google push > Phones
+Azure Communication Services | Adds calls, chat, SMS and email to an app. | Web app > *Communication Services > Customer's phone or email | Some parts are being retired and have been closed to new customers since October 23, 2026.
+Azure Health Data Services | Stores and exchanges health data in FHIR and DICOM formats. | Hospital system > *Health Data Services > Analytics
+
+## devops
+Azure DevOps | Boards, code, pipelines and tests in one suite. | Work item > Code > *Azure DevOps > Deployed app
+Azure Boards | Plans and tracks work. | Idea > *Azure Boards > Sprint > Pull request
+Azure Repos | Private Git repositories. | Developer > *Azure Repos > Review > Pipeline
+Azure Pipelines | Builds, tests and deploys to any cloud. | Git push > *Azure Pipelines > Test > App Service
+Azure Test Plans | Manual and exploratory test management. | Requirement > *Test Plans > Tester > Bug in Boards
+Azure Artifacts | Private feed for packages such as NuGet, npm and Maven. | Build > *Azure Artifacts > Other projects
+GitHub Enterprise | GitHub for companies, with code, actions and security. | Pull request > *GitHub Actions > Azure
+GitHub Copilot | AI assistant that writes and explains code. | Developer's editor > *GitHub Copilot > Suggested code > Review
+GitHub Advanced Security | Finds secrets and weak code before release. | Pull request > *Code scanning > Fix > Merge
+Azure App Configuration | Central place for app settings and feature flags. | Release manager > *App Configuration > Running apps
+Azure App Testing | Load tests and browser tests at large scale. | Pipeline > *App Testing > Virtual users > Results
+Azure DevTest Labs | Low-cost test machines with limits and auto shutdown. | Tester > *DevTest Labs > VM from a template
+Microsoft Dev Box | Ready-to-code cloud workstations. | New developer > *Dev Box > Code and tools | Retires September 18, 2028. Use Windows 365.
+Azure Deployment Environments | App environments created from templates. | Developer > *Deployment Environments > Test environment | Retires February 22, 2027.
+Azure Chaos Studio | Breaks things on purpose to test resilience. | Experiment > *Chaos Studio > Stop a zone > Check recovery
+
+## monitoring
+Azure Monitor | Collects metrics, logs and traces from everything in Azure. | Apps and resources > *Azure Monitor > Alert > On-call team
+Azure Managed Grafana | Grafana dashboards run by Microsoft. | Azure Monitor and Prometheus > *Managed Grafana > Operations screen
+Azure Resource Manager | The layer that creates and manages every Azure resource. | Bicep or Terraform > *Resource Manager > Resources
+Azure Policy | Checks and enforces rules on resources. | New resource > *Azure Policy > Allow, deny or fix
+Azure Blueprints | Packages of rules and templates for new environments. | Platform team > *Blueprint > New subscription | Retires January 31, 2027. Use deployment stacks.
+Azure Advisor | Personal advice on cost, security and reliability. | Your resources > *Advisor > Recommendations > Savings
+Microsoft Cost Management | Tracks, budgets and reduces cloud spending. | Usage data > *Cost Management > Budget alert > Owner
+Azure Automation | Runs scripts and routine tasks on a schedule. | Schedule > *Automation runbook > Stop test VMs
+Azure Update Manager | Patches Windows and Linux servers everywhere. | Servers > *Update Manager > Maintenance window > Patched
+Azure Lighthouse | Lets a service provider manage many customers safely. | Service provider > *Lighthouse > Customer subscriptions
+Azure Managed Applications | Offers a ready solution that the publisher maintains. | Publisher > *Managed Application > Customer subscription
+Azure Cloud Shell | Command line in the browser, with tools installed. | Browser > *Cloud Shell > Azure CLI > Resources
+Azure Copilot | AI assistant for running and understanding Azure. | Question > *Azure Copilot > Answer or action in the portal
+Azure SRE Agent | AI agent that investigates incidents and suggests fixes. | Alert > *SRE Agent > Root cause > Engineer approves the fix
+Azure Automanage | Applies best-practice settings to VMs. | VMs > *Automanage > Backup and monitoring on | Retires September 30, 2027.
+
+## migration
+Azure Catalyst | Finds, plans and runs your move to Azure, formerly Azure Migrate. | Data center servers > *Azure Catalyst > Plan and cost > Azure VMs
+Azure Site Recovery | Copies servers to another region and fails over in a disaster. | Primary region > *Site Recovery > Second region
+Azure Infrastructure Resiliency Manager | Sets resilience goals and checks that you meet them. | Resilience goal > *Resiliency Manager > Gaps > Fix
+Azure Resource Mover | Moves resources between Azure regions. | Region A > *Resource Mover > Region B
+Azure Arc | Manages servers, Kubernetes and databases that live outside Azure. | On-premises and other clouds > *Azure Arc > Policy and Monitor
+Azure Local | Runs Azure services on hardware in your own building. | Factory site > *Azure Local > Local VMs and AKS > Azure portal
+Azure Stack Hub | A private Azure in your data center, also without internet. | Disconnected site > *Azure Stack Hub > Local apps
+Azure Stack Edge | Microsoft device that processes data on site with AI. | Cameras > *Azure Stack Edge > Local result > Blob Storage
+
+## iot
+Azure IoT Hub | Connects and manages large numbers of devices. | Sensors > *IoT Hub > Stream Analytics > Alert
+Azure IoT Edge | Runs cloud code on a device near the machine. | Machine > *IoT Edge module > IoT Hub
+Azure IoT Operations | Collects factory data at the edge, based on Kubernetes and MQTT. | Factory equipment > *IoT Operations > Event Hubs > Fabric
+Azure IoT Central | Ready-made application for connecting devices. | Devices > *IoT Central > Dashboard and rules
+Azure Digital Twins | Live model of a building, factory or network. | IoT Hub > *Digital Twins > Simulation and 3D view
+Azure Sphere | Secure chip, system and cloud service for devices. | Device with Sphere chip > *Azure Sphere > Secure updates
+Azure Maps | Maps, search, routes and traffic for apps. | Delivery app > *Azure Maps > Route and arrival time
+
+## specialized
+Azure Quantum | Try quantum hardware and software from several providers. | Q# program > *Azure Quantum > Quantum computer > Result
+Microsoft Energy Data Services | Data platform for energy companies. | Seismic and well data > *Energy Data Services > Geoscience apps
+Azure Operator Nexus | Platform for mobile network operators. | Mobile network functions > *Operator Nexus > Operator's sites
+Azure Open Datasets | Public data sets ready for machine learning. | *Open Datasets > Azure Machine Learning > Better model
+Azure Lab Services | Virtual computer labs for classes and training. | Teacher > *Lab Services > Student VMs | Retires June 28, 2027.
+Azure Fluid Relay | Real-time co-editing inside apps. | Two editors > *Fluid Relay > Same document | Retires June 2, 2027.

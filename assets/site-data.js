@@ -813,8 +813,9 @@ window.SITE = {
   ],
   "technologies": [
     {
-      "t": "Microsoft Azure",
-      "title": "Microsoft Azure",
+      "t": "Azure essentials",
+      "title": "Azure essentials",
+      "group": "Cloud platforms",
       "u": "technologies/azure.html",
       "summary": "How Azure fits together, every Azure service on this site, and the matching services on AWS and Google Cloud.",
       "topics": [
@@ -841,8 +842,103 @@ window.SITE = {
       ]
     },
     {
-      "t": "Amazon Web Services (AWS)",
-      "title": "Amazon Web Services (AWS)",
+      "t": "Azure infrastructure and networking",
+      "title": "Azure infrastructure and networking",
+      "group": "Cloud platforms",
+      "u": "technologies/azure-infrastructure.html",
+      "summary": "Compute, networks and recovery on Azure: the parts every workload stands on.",
+      "topics": [
+        {
+          "t": "Azure Virtual Machines (VMs)",
+          "id": "azure-virtual-machines-vms"
+        },
+        {
+          "t": "Azure App Service",
+          "id": "azure-app-service"
+        },
+        {
+          "t": "Azure Virtual Desktop (AVD), formerly Windows Virtual Desktop (WVD)",
+          "id": "azure-virtual-desktop-avd-formerly-windows-virtual-desktop-wvd"
+        },
+        {
+          "t": "Virtual networks (VNets)",
+          "id": "virtual-networks-vnets"
+        },
+        {
+          "t": "Network security groups (NSGs)",
+          "id": "network-security-groups-nsgs"
+        },
+        {
+          "t": "User-defined routes (UDRs)",
+          "id": "user-defined-routes-udrs"
+        },
+        {
+          "t": "Azure Load Balancer",
+          "id": "azure-load-balancer"
+        },
+        {
+          "t": "Hybrid connectivity",
+          "id": "hybrid-connectivity"
+        },
+        {
+          "t": "High availability (HA)",
+          "id": "high-availability-ha"
+        },
+        {
+          "t": "Disaster recovery (DR)",
+          "id": "disaster-recovery-dr"
+        },
+        {
+          "t": "Recovery Services vault",
+          "id": "recovery-services-vault"
+        }
+      ]
+    },
+    {
+      "t": "Azure data and analytics",
+      "title": "Azure data and analytics",
+      "group": "Cloud platforms",
+      "u": "technologies/azure-data.html",
+      "summary": "How data gets from source systems to a trusted report on Azure, one service at a time.",
+      "topics": [
+        {
+          "t": "Azure Data Factory (ADF)",
+          "id": "azure-data-factory-adf"
+        },
+        {
+          "t": "Azure Synapse Analytics",
+          "id": "azure-synapse-analytics"
+        },
+        {
+          "t": "Azure Data Lake Storage Gen2 (ADLS Gen2)",
+          "id": "azure-data-lake-storage-gen2-adls-gen2"
+        },
+        {
+          "t": "Azure Databricks",
+          "id": "azure-databricks"
+        },
+        {
+          "t": "Azure Blob Storage",
+          "id": "azure-blob-storage"
+        },
+        {
+          "t": "Azure Monitor",
+          "id": "azure-monitor"
+        },
+        {
+          "t": "Kusto Query Language (KQL)",
+          "id": "kusto-query-language-kql"
+        },
+        {
+          "t": "Power BI",
+          "id": "power-bi"
+        }
+      ]
+    },
+    {
+      "t": "AWS essentials",
+      "title": "AWS essentials",
+      "group": "Cloud platforms",
       "u": "technologies/aws.html",
       "summary": "How AWS fits together and the core services behind most systems built on it.",
       "topics": [
@@ -905,8 +1001,9 @@ window.SITE = {
       ]
     },
     {
-      "t": "Google Cloud (GCP)",
-      "title": "Google Cloud Platform (GCP)",
+      "t": "Google Cloud essentials",
+      "title": "Google Cloud essentials",
+      "group": "Cloud platforms",
       "u": "technologies/gcp.html",
       "summary": "How Google Cloud fits together, its data engineering services, and the ones you need to run applications.",
       "topics": [
@@ -937,332 +1034,9 @@ window.SITE = {
       ]
     },
     {
-      "t": "Enterprise architecture",
-      "title": "Architecture and enterprise technologies",
-      "u": "technologies/enterprise-architecture.html",
-      "summary": "The architecture disciplines: what each one decides, and how they connect.",
-      "topics": [
-        {
-          "t": "Cloud architecture",
-          "id": "cloud-architecture"
-        },
-        {
-          "t": "Enterprise architecture",
-          "id": "enterprise-architecture"
-        },
-        {
-          "t": "Solution architecture",
-          "id": "solution-architecture"
-        },
-        {
-          "t": "Cloud migration",
-          "id": "cloud-migration"
-        },
-        {
-          "t": "Data platform architecture",
-          "id": "data-platform-architecture"
-        },
-        {
-          "t": "API architecture",
-          "id": "api-architecture"
-        },
-        {
-          "t": "Healthcare data systems",
-          "id": "healthcare-data-systems"
-        },
-        {
-          "t": "Data engineering",
-          "id": "data-engineering"
-        },
-        {
-          "t": "Operational intelligence",
-          "id": "operational-intelligence"
-        },
-        {
-          "t": "Scalability and performance engineering",
-          "id": "scalability-and-performance-engineering"
-        },
-        {
-          "t": "Technical grooming and refinement",
-          "id": "technical-grooming-and-refinement"
-        },
-        {
-          "t": "Technology evaluation and proofs of concept (POCs)",
-          "id": "technology-evaluation-and-proofs-of-concept-pocs"
-        },
-        {
-          "t": "Code review and deployment readiness",
-          "id": "code-review-and-deployment-readiness"
-        },
-        {
-          "t": "Feature-level technical estimation",
-          "id": "feature-level-technical-estimation"
-        },
-        {
-          "t": "Inbound and outbound data integration",
-          "id": "inbound-and-outbound-data-integration"
-        }
-      ]
-    },
-    {
-      "t": "DevOps and automation",
-      "title": "DevOps and automation",
-      "u": "technologies/cloud-devops.html",
-      "summary": "Containers, infrastructure as code and the pipelines that deliver changes safely.",
-      "topics": [
-        {
-          "t": "Docker",
-          "id": "docker"
-        },
-        {
-          "t": "Kubernetes",
-          "id": "kubernetes"
-        },
-        {
-          "t": "Infrastructure as code (IaC)",
-          "id": "infrastructure-as-code-iac"
-        },
-        {
-          "t": "Terraform",
-          "id": "terraform"
-        },
-        {
-          "t": "CI/CD pipelines",
-          "id": "ci-cd-pipelines"
-        },
-        {
-          "t": "Jenkins",
-          "id": "jenkins"
-        },
-        {
-          "t": "GitHub Actions",
-          "id": "github-actions"
-        },
-        {
-          "t": "Azure DevOps",
-          "id": "azure-devops"
-        },
-        {
-          "t": "ARM templates",
-          "id": "arm-templates"
-        },
-        {
-          "t": "Bicep",
-          "id": "bicep"
-        },
-        {
-          "t": "Helm charts and configuration management",
-          "id": "helm-charts-and-configuration-management"
-        },
-        {
-          "t": "DevSecOps and secure development (secure SDLC)",
-          "id": "devsecops-and-secure-development-secure-sdlc"
-        },
-        {
-          "t": "AWS CloudFormation and CDK",
-          "id": "aws-cloudformation-and-cdk"
-        },
-        {
-          "t": "GitHub Copilot",
-          "id": "github-copilot"
-        }
-      ]
-    },
-    {
-      "t": "Azure data",
-      "title": "Azure data and analytics",
-      "u": "technologies/azure-data.html",
-      "summary": "How data gets from source systems to a trusted report on Azure, one service at a time.",
-      "topics": [
-        {
-          "t": "Azure Data Factory (ADF)",
-          "id": "azure-data-factory-adf"
-        },
-        {
-          "t": "Azure Synapse Analytics",
-          "id": "azure-synapse-analytics"
-        },
-        {
-          "t": "Azure Data Lake Storage Gen2 (ADLS Gen2)",
-          "id": "azure-data-lake-storage-gen2-adls-gen2"
-        },
-        {
-          "t": "Azure Databricks",
-          "id": "azure-databricks"
-        },
-        {
-          "t": "Azure Blob Storage",
-          "id": "azure-blob-storage"
-        },
-        {
-          "t": "Azure Monitor",
-          "id": "azure-monitor"
-        },
-        {
-          "t": "Kusto Query Language (KQL)",
-          "id": "kusto-query-language-kql"
-        },
-        {
-          "t": "Power BI",
-          "id": "power-bi"
-        }
-      ]
-    },
-    {
-      "t": "Databases",
-      "title": "Databases",
-      "u": "technologies/data.html",
-      "summary": "Relational and NoSQL stores: how each one works inside and what to decide before choosing.",
-      "topics": [
-        {
-          "t": "PostgreSQL",
-          "id": "postgresql"
-        },
-        {
-          "t": "SQL Server",
-          "id": "sql-server"
-        },
-        {
-          "t": "Oracle Database",
-          "id": "oracle-database"
-        },
-        {
-          "t": "NoSQL databases",
-          "id": "nosql-databases"
-        },
-        {
-          "t": "Database performance",
-          "id": "database-performance"
-        },
-        {
-          "t": "Azure SQL Database",
-          "id": "azure-sql-database"
-        },
-        {
-          "t": "Azure SQL Managed Instance",
-          "id": "azure-sql-managed-instance"
-        },
-        {
-          "t": "Azure Cosmos DB",
-          "id": "azure-cosmos-db"
-        },
-        {
-          "t": "Cerner database platforms",
-          "id": "cerner-database-platforms"
-        },
-        {
-          "t": "IBM Db2",
-          "id": "ibm-db2"
-        }
-      ]
-    },
-    {
-      "t": "Azure infrastructure",
-      "title": "Azure infrastructure and networking",
-      "u": "technologies/azure-infrastructure.html",
-      "summary": "Compute, networks and recovery on Azure: the parts every workload stands on.",
-      "topics": [
-        {
-          "t": "Azure Virtual Machines (VMs)",
-          "id": "azure-virtual-machines-vms"
-        },
-        {
-          "t": "Azure App Service",
-          "id": "azure-app-service"
-        },
-        {
-          "t": "Azure Virtual Desktop (AVD), formerly Windows Virtual Desktop (WVD)",
-          "id": "azure-virtual-desktop-avd-formerly-windows-virtual-desktop-wvd"
-        },
-        {
-          "t": "Virtual networks (VNets)",
-          "id": "virtual-networks-vnets"
-        },
-        {
-          "t": "Network security groups (NSGs)",
-          "id": "network-security-groups-nsgs"
-        },
-        {
-          "t": "User-defined routes (UDRs)",
-          "id": "user-defined-routes-udrs"
-        },
-        {
-          "t": "Azure Load Balancer",
-          "id": "azure-load-balancer"
-        },
-        {
-          "t": "Hybrid connectivity",
-          "id": "hybrid-connectivity"
-        },
-        {
-          "t": "High availability (HA)",
-          "id": "high-availability-ha"
-        },
-        {
-          "t": "Disaster recovery (DR)",
-          "id": "disaster-recovery-dr"
-        },
-        {
-          "t": "Recovery Services vault",
-          "id": "recovery-services-vault"
-        }
-      ]
-    },
-    {
-      "t": "Identity and security",
-      "title": "Identity and security",
-      "u": "technologies/identity-security.html",
-      "summary": "Who can sign in, what they can reach, and how data stays protected and provable.",
-      "topics": [
-        {
-          "t": "Microsoft Entra ID (Azure Active Directory)",
-          "id": "microsoft-entra-id-azure-active-directory"
-        },
-        {
-          "t": "Azure AD B2C",
-          "id": "azure-ad-b2c"
-        },
-        {
-          "t": "Multi-factor authentication (MFA)",
-          "id": "multi-factor-authentication-mfa"
-        },
-        {
-          "t": "Identity governance",
-          "id": "identity-governance"
-        },
-        {
-          "t": "Role-based access control (RBAC)",
-          "id": "role-based-access-control-rbac"
-        },
-        {
-          "t": "Rights management",
-          "id": "rights-management"
-        },
-        {
-          "t": "Information protection",
-          "id": "information-protection"
-        },
-        {
-          "t": "SSL/TLS certificate management",
-          "id": "ssl-tls-certificate-management"
-        },
-        {
-          "t": "Compliance and security governance",
-          "id": "compliance-and-security-governance"
-        },
-        {
-          "t": "OAuth 2.0, OpenID Connect (OIDC) and JWT",
-          "id": "oauth-2-0-openid-connect-oidc-and-jwt"
-        },
-        {
-          "t": "Cryptography and PKI",
-          "id": "cryptography-and-pki"
-        }
-      ]
-    },
-    {
-      "t": "AI",
+      "t": "AI engineering",
       "title": "AI engineering",
+      "group": "AI and data",
       "u": "technologies/ai.html",
       "summary": "Language models, retrieval, agents and the engineering that makes them safe and dependable in production.",
       "topics": [
@@ -1393,8 +1167,201 @@ window.SITE = {
       ]
     },
     {
-      "t": "Backend",
+      "t": "Databases",
+      "title": "Databases",
+      "group": "AI and data",
+      "u": "technologies/data.html",
+      "summary": "Relational and NoSQL stores: how each one works inside and what to decide before choosing.",
+      "topics": [
+        {
+          "t": "PostgreSQL",
+          "id": "postgresql"
+        },
+        {
+          "t": "SQL Server",
+          "id": "sql-server"
+        },
+        {
+          "t": "Oracle Database",
+          "id": "oracle-database"
+        },
+        {
+          "t": "NoSQL databases",
+          "id": "nosql-databases"
+        },
+        {
+          "t": "Database performance",
+          "id": "database-performance"
+        },
+        {
+          "t": "Azure SQL Database",
+          "id": "azure-sql-database"
+        },
+        {
+          "t": "Azure SQL Managed Instance",
+          "id": "azure-sql-managed-instance"
+        },
+        {
+          "t": "Azure Cosmos DB",
+          "id": "azure-cosmos-db"
+        },
+        {
+          "t": "Cerner database platforms",
+          "id": "cerner-database-platforms"
+        },
+        {
+          "t": "IBM Db2",
+          "id": "ibm-db2"
+        }
+      ]
+    },
+    {
+      "t": "Enterprise and solution architecture",
+      "title": "Enterprise and solution architecture",
+      "group": "Architecture",
+      "u": "technologies/enterprise-architecture.html",
+      "summary": "The architecture disciplines: what each one decides, and how they connect.",
+      "topics": [
+        {
+          "t": "Cloud architecture",
+          "id": "cloud-architecture"
+        },
+        {
+          "t": "Enterprise architecture",
+          "id": "enterprise-architecture"
+        },
+        {
+          "t": "Solution architecture",
+          "id": "solution-architecture"
+        },
+        {
+          "t": "Cloud migration",
+          "id": "cloud-migration"
+        },
+        {
+          "t": "Data platform architecture",
+          "id": "data-platform-architecture"
+        },
+        {
+          "t": "API architecture",
+          "id": "api-architecture"
+        },
+        {
+          "t": "Healthcare data systems",
+          "id": "healthcare-data-systems"
+        },
+        {
+          "t": "Data engineering",
+          "id": "data-engineering"
+        },
+        {
+          "t": "Operational intelligence",
+          "id": "operational-intelligence"
+        },
+        {
+          "t": "Scalability and performance engineering",
+          "id": "scalability-and-performance-engineering"
+        },
+        {
+          "t": "Technical grooming and refinement",
+          "id": "technical-grooming-and-refinement"
+        },
+        {
+          "t": "Technology evaluation and proofs of concept (POCs)",
+          "id": "technology-evaluation-and-proofs-of-concept-pocs"
+        },
+        {
+          "t": "Code review and deployment readiness",
+          "id": "code-review-and-deployment-readiness"
+        },
+        {
+          "t": "Feature-level technical estimation",
+          "id": "feature-level-technical-estimation"
+        },
+        {
+          "t": "Inbound and outbound data integration",
+          "id": "inbound-and-outbound-data-integration"
+        }
+      ]
+    },
+    {
+      "t": "Distributed systems and patterns",
+      "title": "Distributed systems and patterns",
+      "group": "Architecture",
+      "u": "technologies/architecture.html",
+      "summary": "Patterns for splitting systems up, connecting them, and keeping them running when parts fail.",
+      "topics": [
+        {
+          "t": "Microservices",
+          "id": "microservices"
+        },
+        {
+          "t": "Distributed systems",
+          "id": "distributed-systems"
+        },
+        {
+          "t": "Resilience and high availability",
+          "id": "resilience-and-high-availability"
+        },
+        {
+          "t": "Enterprise integration",
+          "id": "enterprise-integration"
+        },
+        {
+          "t": "Legacy modernization",
+          "id": "legacy-modernization"
+        },
+        {
+          "t": "Asynchronous workflows",
+          "id": "asynchronous-workflows"
+        },
+        {
+          "t": "High-performance data processing",
+          "id": "high-performance-data-processing"
+        }
+      ]
+    },
+    {
+      "t": "Events and messaging",
+      "title": "Events and messaging",
+      "group": "Architecture",
+      "u": "technologies/messaging.html",
+      "summary": "How systems communicate through events, streams and queues, and when to use each product.",
+      "topics": [
+        {
+          "t": "Event-driven architecture",
+          "id": "event-driven-architecture"
+        },
+        {
+          "t": "Apache Kafka",
+          "id": "apache-kafka"
+        },
+        {
+          "t": "RabbitMQ",
+          "id": "rabbitmq"
+        },
+        {
+          "t": "Azure Service Bus",
+          "id": "azure-service-bus"
+        },
+        {
+          "t": "Azure Event Grid",
+          "id": "azure-event-grid"
+        },
+        {
+          "t": "BullMQ",
+          "id": "bullmq"
+        },
+        {
+          "t": "Real-time financial event processing",
+          "id": "real-time-financial-event-processing"
+        }
+      ]
+    },
+    {
+      "t": "Backend engineering",
       "title": "Backend engineering",
+      "group": "Software engineering",
       "u": "technologies/backend.html",
       "summary": "The languages and frameworks behind services and APIs, and how a request moves through each one.",
       "topics": [
@@ -1441,80 +1408,152 @@ window.SITE = {
       ]
     },
     {
-      "t": "Software architecture",
-      "title": "Architecture and distributed systems",
-      "u": "technologies/architecture.html",
-      "summary": "Patterns for splitting systems up, connecting them, and keeping them running when parts fail.",
+      "t": "Frontend engineering",
+      "title": "Frontend engineering",
+      "group": "Software engineering",
+      "u": "technologies/frontend.html",
+      "summary": "How a modern web interface is rendered, structured, styled and kept fast.",
       "topics": [
         {
-          "t": "Microservices",
-          "id": "microservices"
+          "t": "React",
+          "id": "react"
         },
         {
-          "t": "Distributed systems",
-          "id": "distributed-systems"
+          "t": "Next.js",
+          "id": "next-js"
         },
         {
-          "t": "Resilience and high availability",
-          "id": "resilience-and-high-availability"
+          "t": "Server-side rendering (SSR)",
+          "id": "server-side-rendering-ssr"
         },
         {
-          "t": "Enterprise integration",
-          "id": "enterprise-integration"
+          "t": "Component-driven architecture",
+          "id": "component-driven-architecture"
         },
         {
-          "t": "Legacy modernization",
-          "id": "legacy-modernization"
+          "t": "State management",
+          "id": "state-management"
         },
         {
-          "t": "Asynchronous workflows",
-          "id": "asynchronous-workflows"
+          "t": "Frontend performance",
+          "id": "frontend-performance"
         },
         {
-          "t": "High-performance data processing",
-          "id": "high-performance-data-processing"
+          "t": "TypeScript and JavaScript",
+          "id": "typescript-and-javascript"
+        },
+        {
+          "t": "HTML5 and CSS3",
+          "id": "html5-and-css3"
+        },
+        {
+          "t": "Tailwind CSS",
+          "id": "tailwind-css"
         }
       ]
     },
     {
-      "t": "Messaging",
-      "title": "Event-driven architecture and messaging",
-      "u": "technologies/messaging.html",
-      "summary": "How systems communicate through events, streams and queues, and when to use each product.",
+      "t": "Computer science fundamentals",
+      "title": "Computer science fundamentals",
+      "group": "Software engineering",
+      "u": "technologies/cs-fundamentals.html",
+      "summary": "Algorithms, data structures and the reasoning behind systems that stay fast as they grow.",
       "topics": [
         {
-          "t": "Event-driven architecture",
-          "id": "event-driven-architecture"
+          "t": "Algorithms",
+          "id": "algorithms"
         },
         {
-          "t": "Apache Kafka",
-          "id": "apache-kafka"
+          "t": "Data structures",
+          "id": "data-structures"
         },
         {
-          "t": "RabbitMQ",
-          "id": "rabbitmq"
+          "t": "Time complexity analysis",
+          "id": "time-complexity-analysis"
         },
         {
-          "t": "Azure Service Bus",
-          "id": "azure-service-bus"
+          "t": "Performance optimization",
+          "id": "performance-optimization"
         },
         {
-          "t": "Azure Event Grid",
-          "id": "azure-event-grid"
+          "t": "Scalability design",
+          "id": "scalability-design"
         },
         {
-          "t": "BullMQ",
-          "id": "bullmq"
-        },
-        {
-          "t": "Real-time financial event processing",
-          "id": "real-time-financial-event-processing"
+          "t": "Latency, throughput and reliability trade-offs",
+          "id": "latency-throughput-and-reliability-trade-offs"
         }
       ]
     },
     {
-      "t": "Observability",
+      "t": "DevOps and automation",
+      "title": "DevOps and automation",
+      "group": "Operations and security",
+      "u": "technologies/cloud-devops.html",
+      "summary": "Containers, infrastructure as code and the pipelines that deliver changes safely.",
+      "topics": [
+        {
+          "t": "Docker",
+          "id": "docker"
+        },
+        {
+          "t": "Kubernetes",
+          "id": "kubernetes"
+        },
+        {
+          "t": "Infrastructure as code (IaC)",
+          "id": "infrastructure-as-code-iac"
+        },
+        {
+          "t": "Terraform",
+          "id": "terraform"
+        },
+        {
+          "t": "CI/CD pipelines",
+          "id": "ci-cd-pipelines"
+        },
+        {
+          "t": "Jenkins",
+          "id": "jenkins"
+        },
+        {
+          "t": "GitHub Actions",
+          "id": "github-actions"
+        },
+        {
+          "t": "Azure DevOps",
+          "id": "azure-devops"
+        },
+        {
+          "t": "ARM templates",
+          "id": "arm-templates"
+        },
+        {
+          "t": "Bicep",
+          "id": "bicep"
+        },
+        {
+          "t": "Helm charts and configuration management",
+          "id": "helm-charts-and-configuration-management"
+        },
+        {
+          "t": "DevSecOps and secure development (secure SDLC)",
+          "id": "devsecops-and-secure-development-secure-sdlc"
+        },
+        {
+          "t": "AWS CloudFormation and CDK",
+          "id": "aws-cloudformation-and-cdk"
+        },
+        {
+          "t": "GitHub Copilot",
+          "id": "github-copilot"
+        }
+      ]
+    },
+    {
+      "t": "Observability and reliability",
       "title": "Observability and reliability",
+      "group": "Operations and security",
       "u": "technologies/observability.html",
       "summary": "Seeing what production is doing, defining what good looks like, and responding when it is not.",
       "topics": [
@@ -1565,8 +1604,9 @@ window.SITE = {
       ]
     },
     {
-      "t": "Linux",
-      "title": "Linux and systems troubleshooting",
+      "t": "Linux troubleshooting",
+      "title": "Linux troubleshooting",
+      "group": "Operations and security",
       "u": "technologies/linux.html",
       "summary": "What to check, in what order, when a server or a process misbehaves.",
       "topics": [
@@ -1597,116 +1637,62 @@ window.SITE = {
       ]
     },
     {
-      "t": "Frontend",
-      "title": "Frontend engineering",
-      "u": "technologies/frontend.html",
-      "summary": "How a modern web interface is rendered, structured, styled and kept fast.",
+      "t": "Identity and security",
+      "title": "Identity and security",
+      "group": "Operations and security",
+      "u": "technologies/identity-security.html",
+      "summary": "Who can sign in, what they can reach, and how data stays protected and provable.",
       "topics": [
         {
-          "t": "React",
-          "id": "react"
+          "t": "Microsoft Entra ID (Azure Active Directory)",
+          "id": "microsoft-entra-id-azure-active-directory"
         },
         {
-          "t": "Next.js",
-          "id": "next-js"
+          "t": "Azure AD B2C",
+          "id": "azure-ad-b2c"
         },
         {
-          "t": "Server-side rendering (SSR)",
-          "id": "server-side-rendering-ssr"
+          "t": "Multi-factor authentication (MFA)",
+          "id": "multi-factor-authentication-mfa"
         },
         {
-          "t": "Component-driven architecture",
-          "id": "component-driven-architecture"
+          "t": "Identity governance",
+          "id": "identity-governance"
         },
         {
-          "t": "State management",
-          "id": "state-management"
+          "t": "Role-based access control (RBAC)",
+          "id": "role-based-access-control-rbac"
         },
         {
-          "t": "Frontend performance",
-          "id": "frontend-performance"
+          "t": "Rights management",
+          "id": "rights-management"
         },
         {
-          "t": "TypeScript and JavaScript",
-          "id": "typescript-and-javascript"
+          "t": "Information protection",
+          "id": "information-protection"
         },
         {
-          "t": "HTML5 and CSS3",
-          "id": "html5-and-css3"
+          "t": "SSL/TLS certificate management",
+          "id": "ssl-tls-certificate-management"
         },
         {
-          "t": "Tailwind CSS",
-          "id": "tailwind-css"
+          "t": "Compliance and security governance",
+          "id": "compliance-and-security-governance"
+        },
+        {
+          "t": "OAuth 2.0, OpenID Connect (OIDC) and JWT",
+          "id": "oauth-2-0-openid-connect-oidc-and-jwt"
+        },
+        {
+          "t": "Cryptography and PKI",
+          "id": "cryptography-and-pki"
         }
       ]
     },
     {
-      "t": "Retail",
-      "title": "Retail technology",
-      "u": "technologies/retail.html",
-      "summary": "The core systems behind stores and digital commerce, and how they connect.",
-      "topics": [
-        {
-          "t": "Point of sale (POS)",
-          "id": "point-of-sale-pos"
-        },
-        {
-          "t": "Inventory management",
-          "id": "inventory-management"
-        },
-        {
-          "t": "Order management (OMS)",
-          "id": "order-management-oms"
-        },
-        {
-          "t": "Merchandising",
-          "id": "merchandising"
-        },
-        {
-          "t": "Supply chain",
-          "id": "supply-chain"
-        },
-        {
-          "t": "Omnichannel commerce",
-          "id": "omnichannel-commerce"
-        }
-      ]
-    },
-    {
-      "t": "CS fundamentals",
-      "title": "Computer science fundamentals",
-      "u": "technologies/cs-fundamentals.html",
-      "summary": "Algorithms, data structures and the reasoning behind systems that stay fast as they grow.",
-      "topics": [
-        {
-          "t": "Algorithms",
-          "id": "algorithms"
-        },
-        {
-          "t": "Data structures",
-          "id": "data-structures"
-        },
-        {
-          "t": "Time complexity analysis",
-          "id": "time-complexity-analysis"
-        },
-        {
-          "t": "Performance optimization",
-          "id": "performance-optimization"
-        },
-        {
-          "t": "Scalability design",
-          "id": "scalability-design"
-        },
-        {
-          "t": "Latency, throughput and reliability trade-offs",
-          "id": "latency-throughput-and-reliability-trade-offs"
-        }
-      ]
-    },
-    {
-      "t": "Bank Holding Company (BHC)",
-      "title": "Bank Holding Company (BHC)",
+      "t": "Banking (Bank Holding Company, BHC)",
+      "title": "Banking (Bank Holding Company, BHC)",
+      "group": "Industry",
       "u": "technologies/bhc.html",
       "summary": "How U.S. bank holding companies are organized, regulated, supervised and measured, with the rules in force in December 2026.",
       "topics": [
@@ -1869,6 +1855,39 @@ window.SITE = {
         {
           "t": "Federal Reserve Supervisory Frameworks and Guidance",
           "id": "federal-reserve-supervisory-frameworks-and-guidance"
+        }
+      ]
+    },
+    {
+      "t": "Retail",
+      "title": "Retail",
+      "group": "Industry",
+      "u": "technologies/retail.html",
+      "summary": "The core systems behind stores and digital commerce, and how they connect.",
+      "topics": [
+        {
+          "t": "Point of sale (POS)",
+          "id": "point-of-sale-pos"
+        },
+        {
+          "t": "Inventory management",
+          "id": "inventory-management"
+        },
+        {
+          "t": "Order management (OMS)",
+          "id": "order-management-oms"
+        },
+        {
+          "t": "Merchandising",
+          "id": "merchandising"
+        },
+        {
+          "t": "Supply chain",
+          "id": "supply-chain"
+        },
+        {
+          "t": "Omnichannel commerce",
+          "id": "omnichannel-commerce"
         }
       ]
     }
@@ -2827,5 +2846,254 @@ window.SITE = {
         }
       ]
     }
-  ]
+  ],
+  "cloud": [
+    {
+      "t": "Azure services",
+      "title": "Azure services",
+      "u": "cloud/azure.html",
+      "added": "2026-12-17T01:28:04Z",
+      "summary": "177 Microsoft Azure services, each with a one-line explanation and an architecture example.",
+      "topics": [
+        {
+          "t": "Compute",
+          "id": "compute",
+          "services": "Azure Virtual Machines|Azure Virtual Machine Scale Sets|Azure App Service|Azure Functions|Azure Static Web Apps|Azure Batch|Azure Compute Fleet|Azure Spot Virtual Machines|Azure Dedicated Host|Azure VMware Solution|Azure VM Image Builder|Azure Virtual Desktop|Azure Spring Apps"
+        },
+        {
+          "t": "Containers",
+          "id": "containers",
+          "services": "Azure Kubernetes Service (AKS)|Azure Container Apps|Azure Container Instances|Azure Container Registry|Azure Kubernetes Fleet Manager|Azure Red Hat OpenShift|Azure Container Storage"
+        },
+        {
+          "t": "Storage",
+          "id": "storage",
+          "services": "Azure Blob Storage|Azure Data Lake Storage|Azure Files|Azure Disk Storage|Azure NetApp Files|Azure Elastic SAN|Azure Managed Lustre|Azure Queue Storage|Azure Table Storage|Azure Archive Storage|Azure Backup|Azure Data Box|Azure Storage Mover|Azure Storage Actions|Azure Storage Discovery|Azure Data Share"
+        },
+        {
+          "t": "Databases",
+          "id": "databases",
+          "services": "Azure SQL Database|Azure SQL Managed Instance|SQL Server on Azure Virtual Machines|Azure Cosmos DB|Azure DocumentDB|Azure Database for PostgreSQL|Azure Database for MySQL|Azure HorizonDB|Azure Managed Redis|Azure Managed Instance for Apache Cassandra|Azure Database Migration Service"
+        },
+        {
+          "t": "Data and analytics",
+          "id": "analytics",
+          "services": "Microsoft Fabric|Azure Databricks|Azure Synapse Analytics|Azure Data Factory|Azure Stream Analytics|Azure Event Hubs|Azure Data Explorer|Azure HDInsight|Azure Analysis Services|Power BI|Power BI Embedded|Microsoft Purview|Microsoft Graph Data Connect|Microsoft Planetary Computer Pro"
+        },
+        {
+          "t": "AI and machine learning",
+          "id": "ai",
+          "services": "Microsoft Foundry|Azure OpenAI in Foundry Models|Foundry Models|Foundry Agent Service|Foundry IQ|Foundry Tools|Azure Machine Learning|Azure Document Intelligence|Azure Content Understanding|Azure Vision|Azure Speech|Azure Language|Azure Translator|Foundry Safety|Azure AI Video Indexer|Azure AI Custom Vision|Azure AI Bot Service|Azure AI Immersive Reader|Health Bot|Microsoft Security Copilot"
+        },
+        {
+          "t": "Networking",
+          "id": "networking",
+          "services": "Azure Virtual Network|Azure Load Balancer|Azure Application Gateway|Azure Front Door|Azure Traffic Manager|Azure DNS|Azure VPN Gateway|Azure ExpressRoute|Azure Virtual WAN|Azure Private Link|Azure NAT Gateway|Azure Firewall|Azure Firewall Manager|Azure Web Application Firewall|Azure DDoS Protection|Azure Bastion|Azure Virtual Network Manager|Azure Route Server|Azure Network Watcher|Azure Multicloud Interconnect|Azure Content Delivery Network"
+        },
+        {
+          "t": "Security and identity",
+          "id": "security",
+          "services": "Microsoft Entra ID|Microsoft Entra External ID|Microsoft Entra Domain Services|Microsoft Entra Verified ID|Azure Key Vault|Azure Cloud HSM|Microsoft Defender for Cloud|Microsoft Sentinel|Microsoft Defender External Attack Surface Management|Azure Information Protection|Microsoft Azure Attestation|Azure confidential ledger|Artifact Signing|Azure Enclave|Azure Adaptive Virtual Patching"
+        },
+        {
+          "t": "Integration and messaging",
+          "id": "integration",
+          "services": "Azure Service Bus|Azure Event Grid|Azure Logic Apps|Azure API Management|Azure Web PubSub|Azure SignalR Service|Azure Notification Hubs|Azure Communication Services|Azure Health Data Services"
+        },
+        {
+          "t": "Developer tools and DevOps",
+          "id": "devops",
+          "services": "Azure DevOps|Azure Boards|Azure Repos|Azure Pipelines|Azure Test Plans|Azure Artifacts|GitHub Enterprise|GitHub Copilot|GitHub Advanced Security|Azure App Configuration|Azure App Testing|Azure DevTest Labs|Microsoft Dev Box|Azure Deployment Environments|Azure Chaos Studio"
+        },
+        {
+          "t": "Monitoring and management",
+          "id": "monitoring",
+          "services": "Azure Monitor|Azure Managed Grafana|Azure Resource Manager|Azure Policy|Azure Blueprints|Azure Advisor|Microsoft Cost Management|Azure Automation|Azure Update Manager|Azure Lighthouse|Azure Managed Applications|Azure Cloud Shell|Azure Copilot|Azure SRE Agent|Azure Automanage"
+        },
+        {
+          "t": "Migration and hybrid cloud",
+          "id": "migration",
+          "services": "Azure Catalyst|Azure Site Recovery|Azure Infrastructure Resiliency Manager|Azure Resource Mover|Azure Arc|Azure Local|Azure Stack Hub|Azure Stack Edge"
+        },
+        {
+          "t": "Internet of Things (IoT)",
+          "id": "iot",
+          "services": "Azure IoT Hub|Azure IoT Edge|Azure IoT Operations|Azure IoT Central|Azure Digital Twins|Azure Sphere|Azure Maps"
+        },
+        {
+          "t": "Media, industry and specialized",
+          "id": "specialized",
+          "services": "Azure Quantum|Microsoft Energy Data Services|Azure Operator Nexus|Azure Open Datasets|Azure Lab Services|Azure Fluid Relay"
+        }
+      ]
+    },
+    {
+      "t": "AWS services",
+      "title": "AWS services",
+      "u": "cloud/aws.html",
+      "added": "2026-12-17T01:28:04Z",
+      "summary": "224 Amazon Web Services (AWS) services, each with a one-line explanation and an architecture example.",
+      "topics": [
+        {
+          "t": "Compute",
+          "id": "compute",
+          "services": "Amazon EC2|Amazon EC2 Auto Scaling|AWS Lambda|AWS Elastic Beanstalk|Amazon Lightsail|AWS Batch|EC2 Image Builder|AWS Outposts|AWS Local Zones|AWS Wavelength|AWS Parallel Computing Service|AWS ParallelCluster|AWS Serverless Application Repository|AWS App Runner"
+        },
+        {
+          "t": "Containers",
+          "id": "containers",
+          "services": "Amazon Elastic Container Service (ECS)|Amazon Elastic Kubernetes Service (EKS)|AWS Fargate|Amazon Elastic Container Registry (ECR)|Red Hat OpenShift Service on AWS (ROSA)|AWS App2Container"
+        },
+        {
+          "t": "Storage",
+          "id": "storage",
+          "services": "Amazon S3|Amazon S3 Glacier storage classes|Amazon Elastic Block Store (EBS)|Amazon Elastic File System (EFS)|Amazon FSx|AWS Storage Gateway|AWS Backup"
+        },
+        {
+          "t": "Databases",
+          "id": "databases",
+          "services": "Amazon RDS|Amazon Aurora|Amazon Aurora DSQL|Amazon DynamoDB|Amazon ElastiCache|Amazon MemoryDB|Amazon DocumentDB|Amazon Keyspaces|Amazon Neptune|Amazon Timestream|Oracle Database@AWS"
+        },
+        {
+          "t": "Data and analytics",
+          "id": "analytics",
+          "services": "Amazon SageMaker|Amazon Athena|Amazon Redshift|AWS Glue|Amazon EMR|Amazon Kinesis Data Streams|Amazon Data Firehose|Amazon Managed Service for Apache Flink|Amazon Managed Streaming for Apache Kafka (MSK)|AWS Lake Formation|Amazon OpenSearch Service|AWS Quick|Amazon DataZone|AWS Clean Rooms|AWS Entity Resolution|AWS Data Exchange|Amazon CloudSearch"
+        },
+        {
+          "t": "AI and machine learning",
+          "id": "ai",
+          "services": "Amazon Bedrock|Amazon Bedrock AgentCore|Amazon Nova|Amazon Nova Act|Claude Platform on AWS|Amazon SageMaker AI|Kiro|Amazon Q Developer|Amazon Q Business|Amazon Kendra|Amazon Textract|Amazon Rekognition|Amazon Comprehend|Amazon Comprehend Medical|Amazon Transcribe|Amazon Polly|Amazon Translate|Amazon Lex|Amazon Personalize|Amazon Fraud Detector|Amazon Forecast|AWS Greenlight|AWS Deep Learning AMIs|AWS Deep Learning Containers"
+        },
+        {
+          "t": "Networking",
+          "id": "networking",
+          "services": "Amazon VPC|Elastic Load Balancing|Amazon CloudFront|Amazon Route 53|Amazon API Gateway|AWS Direct Connect|AWS VPN|AWS Transit Gateway|AWS Cloud WAN|AWS PrivateLink|Amazon VPC Lattice|AWS Global Accelerator|Amazon Application Recovery Controller (ARC)|AWS Cloud Map|AWS Interconnect|AWS RTB Fabric"
+        },
+        {
+          "t": "Security and identity",
+          "id": "security",
+          "services": "AWS Identity and Access Management (IAM)|AWS IAM Identity Center|Amazon Cognito|AWS Directory Service|Amazon Verified Permissions|AWS Verified Access|AWS Key Management Service (KMS)|AWS CloudHSM|AWS Secrets Manager|AWS Certificate Manager|AWS Private Certificate Authority|AWS Signer|AWS Payment Cryptography|AWS WAF|AWS Shield|AWS Network Firewall|AWS Firewall Manager|AWS Network Security Manager|Amazon GuardDuty|AWS Security Hub|Amazon Inspector|Amazon Macie|Amazon Detective|Amazon Security Lake|AWS Security Incident Response|AWS Continuum|AWS Audit Manager|AWS Assurance|AWS Artifact"
+        },
+        {
+          "t": "Integration and messaging",
+          "id": "integration",
+          "services": "Amazon Simple Queue Service (SQS)|Amazon Simple Notification Service (SNS)|Amazon EventBridge|AWS Step Functions|Amazon MQ|Amazon Managed Workflows for Apache Airflow (MWAA)|Amazon AppFlow|AWS AppSync|AWS B2B Data Interchange|Amazon Simple Workflow Service (SWF)|AWS AppFabric"
+        },
+        {
+          "t": "Developer tools and DevOps",
+          "id": "devops",
+          "services": "AWS CloudFormation|AWS Cloud Development Kit (CDK)|AWS Serverless Application Model (SAM)|AWS CodeCommit|AWS CodeBuild|AWS CodeDeploy|AWS CodePipeline|AWS CodeArtifact|AWS CloudShell|AWS Fault Injection Service|AWS X-Ray|AWS Cloud Control API|AWS MCP Server|AWS Device Farm|AWS Cloud9"
+        },
+        {
+          "t": "Monitoring and management",
+          "id": "monitoring",
+          "services": "Amazon CloudWatch|AWS CloudTrail|AWS Config|AWS Systems Manager|AWS AppConfig|AWS Organizations|AWS Control Tower|AWS Service Catalog|AWS Trusted Advisor|AWS Compute Optimizer|AWS Billing and Cost Management|AWS Well-Architected Tool|AWS Health|AWS Resilience Hub|AWS License Manager|AWS Resource Access Manager|AWS Resource Explorer|AWS Launch Wizard|Amazon Managed Grafana|Amazon Managed Service for Prometheus|AWS DevOps Agent|Amazon DevOps Guru"
+        },
+        {
+          "t": "Migration and hybrid cloud",
+          "id": "migration",
+          "services": "AWS Transform|AWS Transform MGN|AWS Database Migration Service|AWS Schema Conversion Tool|AWS DataSync|AWS Transfer Family|AWS Data Transfer Terminal|Amazon Elastic VMware Service|AWS Elastic Disaster Recovery|AWS Mainframe Modernization|AWS Migration Hub|AWS Application Discovery Service"
+        },
+        {
+          "t": "Business and app services",
+          "id": "apps",
+          "services": "AWS Amplify|Amazon Connect Customer|Amazon Connect Decisions|Amazon Connect Health|Amazon Connect Talent|Amazon Simple Email Service (SES)|AWS End User Messaging|Amazon Chime SDK|Amazon Location Service|Amazon WorkSpaces|Amazon WorkSpaces Applications|Amazon WorkSpaces Secure Browser|AWS Wickr|AWS App Studio|AWS Marketplace|Amazon WorkMail"
+        },
+        {
+          "t": "Internet of Things (IoT)",
+          "id": "iot",
+          "services": "AWS IoT Core|AWS IoT Greengrass|AWS IoT Device Management|AWS IoT Device Defender|AWS IoT SiteWise|AWS IoT TwinMaker|AWS IoT FleetWise|FreeRTOS"
+        },
+        {
+          "t": "Media, industry and specialized",
+          "id": "specialized",
+          "services": "AWS Elemental MediaConvert|AWS Elemental MediaLive|AWS Elemental MediaPackage|AWS Elemental MediaTailor|AWS Elemental MediaConnect|Amazon Interactive Video Service (IVS)|AWS Deadline Cloud|Amazon GameLift Servers|Amazon GameLift Streams|AWS HealthLake|AWS HealthImaging|AWS HealthOmics|Amazon Braket|AWS Ground Station|AWS Telco Network Builder|Amazon Managed Blockchain"
+        }
+      ]
+    },
+    {
+      "t": "Google Cloud services",
+      "title": "Google Cloud services",
+      "u": "cloud/gcp.html",
+      "added": "2026-12-17T01:28:04Z",
+      "summary": "200 Google Cloud (GCP) services, each with a one-line explanation and an architecture example.",
+      "topics": [
+        {
+          "t": "Compute",
+          "id": "compute",
+          "services": "Compute Engine|App Engine|Batch|Cloud GPUs|Cloud TPU|AI Hypercomputer|Cluster Director|Cluster Toolkit|Google Cloud VMware Engine|VM Manager|Shielded VM|Confidential Computing|Workload Manager|Capacity Planner"
+        },
+        {
+          "t": "Containers",
+          "id": "containers",
+          "services": "Google Kubernetes Engine (GKE)|Cloud Run|Cloud Run functions|Artifact Registry|Container-Optimized OS|Buildpacks|Cloud Service Mesh|Config Sync|Policy Controller|Backup for GKE"
+        },
+        {
+          "t": "Storage",
+          "id": "storage",
+          "services": "Cloud Storage|Persistent Disk|Hyperdisk|Local SSD|Filestore|Google Cloud NetApp Volumes|Managed Lustre|Backup and DR Service|Storage Transfer Service|Transfer Appliance|Cloud FTP"
+        },
+        {
+          "t": "Databases",
+          "id": "databases",
+          "services": "Cloud SQL|AlloyDB for PostgreSQL|AlloyDB Omni|Spanner|Spanner Omni|Bigtable|Firestore|Firestore with MongoDB compatibility|Memorystore for Valkey|Memorystore for Redis Cluster|Memorystore for Memcached|Database Migration Service|Database Center"
+        },
+        {
+          "t": "Data and analytics",
+          "id": "analytics",
+          "services": "BigQuery|Looker|Data Studio|Dataflow|Pub/Sub|Managed Service for Apache Spark|Managed Service for Apache Kafka|Managed Service for Apache Airflow|Lakehouse|Knowledge Catalog|Cloud Data Fusion|Dataform|Datastream|Dataproc Metastore|Cortex Framework|Earth Engine|Data Agent Kit|Pub/Sub Lite"
+        },
+        {
+          "t": "AI and machine learning",
+          "id": "ai",
+          "services": "Gemini Enterprise Agent Platform|Gemini Enterprise|Model Garden|Agent Development Kit (ADK)|Agent Studio|Agent Runtime|Agent Gateway|Agent Search|RAG Engine|Vector Search|Agent Platform Workbench|Colab Enterprise|Document AI|Cloud Vision API|Video Intelligence API|Speech-to-Text|Text-to-Speech|Cloud Translation|Cloud Natural Language|Conversational Agents (Dialogflow CX)|Dialogflow ES|Customer Experience Insights|Agent Assist|AI Commerce Search|Enterprise Knowledge Graph|Deep Learning VM Images|Deep Learning Containers"
+        },
+        {
+          "t": "Networking",
+          "id": "networking",
+          "services": "Virtual Private Cloud (VPC)|Cloud Load Balancing|Cloud CDN|Media CDN|Cloud DNS|Cloud Domains|Cloud Interconnect|Cloud VPN|Cloud Router|Network Connectivity Center|Cloud NAT|Cloud Armor|Cloud NGFW|Cloud IDS|Secure Web Proxy|Secure Access Connect|Network Security Integration|Private Service Connect|VPC Service Controls|Service Directory|Service Extensions|Network Intelligence Center|Network Service Tiers"
+        },
+        {
+          "t": "Security and identity",
+          "id": "security",
+          "services": "Identity and Access Management (IAM)|Cloud Identity|Identity Platform|Identity-Aware Proxy|Managed Service for Microsoft Active Directory|Access Context Manager|Chrome Enterprise Premium|Cloud Key Management Service|Secret Manager|Certificate Manager|Certificate Authority Service|Sensitive Data Protection|Security Command Center|Google Security Operations|Model Armor|Fraud Defense|Web Risk|Binary Authorization|Artifact Analysis|Assured Open Source Software|Assured Workloads|Audit Manager|Access Transparency|Access Approval"
+        },
+        {
+          "t": "Integration and messaging",
+          "id": "integration",
+          "services": "Eventarc|Workflows|Cloud Tasks|Cloud Scheduler|Apigee|API Gateway|Cloud Endpoints|Application Integration|Integration Connectors"
+        },
+        {
+          "t": "Developer tools and DevOps",
+          "id": "devops",
+          "services": "Cloud Build|Cloud Deploy|Infrastructure Manager|Config Connector|Secure Source Manager|Cloud Workstations|Cloud Shell|Google Cloud CLI|Cloud Code|Developer Connect|App Hub|Application Design Center|Cloud Source Repositories"
+        },
+        {
+          "t": "Monitoring and management",
+          "id": "monitoring",
+          "services": "Cloud Monitoring|Cloud Logging|Cloud Trace|Cloud Profiler|Error Reporting|Cloud Audit Logs|Personalized Service Health|Cloud Hub|Resource Manager|Organization Policy Service|Cloud Asset Inventory|Policy Intelligence|Recommender|Cloud Billing|Cloud Quotas|Service Catalog|Gemini Cloud Assist|Carbon Footprint"
+        },
+        {
+          "t": "Migration and hybrid cloud",
+          "id": "migration",
+          "services": "Migration Center|Migrate to Virtual Machines|Migrate to Containers|Mainframe Assessment Tool|Mainframe Connector|Dual Run|Google Distributed Cloud|GKE Multi-Cloud"
+        },
+        {
+          "t": "Business and app services",
+          "id": "apps",
+          "services": "Firebase|Google Cloud CCaaS|Google Cloud Marketplace"
+        },
+        {
+          "t": "Media, industry and specialized",
+          "id": "specialized",
+          "services": "Cloud Healthcare API|Anti Money Laundering AI|Cloud Talent Solution|Manufacturing Data Engine|Telecom Network Automation|Live Stream API|Transcoder API|Video Stitcher API|Blockchain Node Engine"
+        }
+      ]
+    }
+  ],
+  "cloudHub": {
+    "t": "All cloud services",
+    "u": "cloud-services.html",
+    "added": "2026-12-17T01:28:04Z"
+  }
 };
